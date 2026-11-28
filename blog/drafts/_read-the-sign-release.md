@@ -53,3 +53,40 @@ path in the files. Take off the `DRAFT &middot; not published` label
 and the whole `draft-note` box. Item into `blog/feed.xml` and a visible
 `li` into `blog/index.html`, both by hand. `git mv` out of drafts and
 delete the draft in the same change, then rebuild the drafts index.
+
+## The hub
+
+`blog/drafts/read-the-sign.html`, previewed at `/r/run/`. Built on the
+shape of `blog/the-crossings.html`: lede, five spans, nothing else.
+
+It publishes on 1 December with the first piece, because both social
+posts point at it and the second one has nothing else to point at.
+
+**No card yet.** It carries no `og:image` and no `twitter:card`, rather
+than pointing at nothing. If a square card is made it goes in at
+`blog/images/read-the-sign.jpg`, 1254 square, with `twitter:card`
+`summary` like the other five.
+
+**Each morning, swap one entry from pending to live.** The entry is
+
+```html
+<h3><span class="when">One &middot;</span> <span class="pending">TITLE</span></h3>
+<span class="when-live">Tuesday 1 December</span>
+```
+
+and becomes
+
+```html
+<h3><span class="when">One &middot;</span> <a href="/blog/SLUG.html">TITLE</a></h3>
+```
+
+Delete the `when-live` line with it. That is one edit on each of 1, 2,
+3, 4 and 7 December, and it is what makes the page worth returning to
+rather than four dead links on day one.
+
+**Social, agreed 28 November.** Two posts, not five. Tuesday 1
+December announces the run and points at the hub. Monday 7 December
+says it is complete, points at the hub again and names the pieces most
+likely to land cold. Days two, three and four publish quietly to the
+site and the feed. Paul: posting every day would annoy the people who
+already follow us, and they are served by the feed in any case.
