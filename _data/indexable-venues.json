@@ -4267,14 +4267,6 @@
    "kind": "live"
   },
   {
-   "slug": "bell-and-crown-london",
-   "name": "Bell & Crown",
-   "city": "London",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "the-white-horse-slough",
    "name": "The White Horse",
    "city": "Slough",
@@ -7317,6 +7309,14 @@
   {
    "slug": "kill-the-cat-london",
    "name": "Kill The Cat",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "ghost"
+  },
+  {
+   "slug": "pickwicks-london",
+   "name": "Pickwicks",
    "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
