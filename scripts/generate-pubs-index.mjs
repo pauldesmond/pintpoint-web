@@ -138,7 +138,15 @@ html = html.replace(new RegExp(`${ITEMLIST_START}[\\s\\S]*?${ITEMLIST_END}`), it
 
 // The two counts in the page's own prose, kept true by the same run that
 // writes the list. A hand-typed total on a generated page is a lie waiting.
+// The catalogue figures are the app's, not this page's. /pubs/ used to quote
+// its own 23 countries as though that were our coverage; it is 82, and the
+// 23 is how many have a venue with three fresh taps in it. Both numbers are
+// true and only one of them answers "do you cover Germany".
+const counts = JSON.parse(readFileSync(join(__dirname, '..', 'ai', 'counts.json'), 'utf8'));
+
 html = html
+  .replace(/<span data-count="catalogue-venues">[^<]*<\/span>/g, `<span data-count="catalogue-venues">${num(counts.venues_live)}</span>`)
+  .replace(/<span data-count="catalogue-countries">[^<]*<\/span>/g, `<span data-count="catalogue-countries">${num(counts.countries)}</span>`)
   .replace(/<span data-count="venues">[^<]*<\/span>/g, `<span data-count="venues">${num(venues.length)}</span>`)
   .replace(/<span data-count="countries">[^<]*<\/span>/g, `<span data-count="countries">${num(countries.length)}</span>`)
   .replace(/<!-- JUMP:START -->[\s\S]*?<!-- JUMP:END -->/, `<!-- JUMP:START -->\n        ${jump}\n        <!-- JUMP:END -->`);

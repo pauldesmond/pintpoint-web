@@ -402,8 +402,10 @@ const totalVenues = venues.length;
 
 // Machine-readable headline figures, regenerated nightly from source so the
 // AI-discovery layer (llms.txt, ai/*.json) can be reconciled against ground
-// truth instead of drifting. venues_live + beers are counted here; countries
-// is stable and stays hand-maintained in the prose files.
+// truth instead of drifting. venues_live, countries and beers are all
+// counted here. countries was hand-maintained until 28 November 2026, when
+// /pubs/ needed it: that page was quoting the 23 countries it has pages for
+// as though it were our coverage, against a real 82.
 //   The prose IS now auto-rewritten from these numbers — see
 //   rewriteHeadlineStats() below. The note that used to live here said to wire
 //   that up "when the gap is material". It became material: the pages read
@@ -414,6 +416,7 @@ await import('node:fs/promises').then(({ writeFile }) => writeFile(
   new URL('../ai/counts.json', import.meta.url),
   JSON.stringify({
     venues_live: totalVenues,
+    countries: new Set(venues.map((v) => v.country_code).filter(Boolean)).size,
     beers: beerCount,
     generated_at: TODAY,
     source: 'nightly Supabase count via scripts/generate-sitemap.mjs',
