@@ -38,7 +38,7 @@ const RELEASED = new Map([
   ['asked',  'nobody-asked-for-most-of-it'],
   ['dickens', 'dickens-drank-here'],
   ['hogarth', 'the-beer-in-the-picture'],
-  ['xmas',   'a-cask-called-father-christmas'],
+  ['xmas',   'a-cask-christened-father-christmas'],
   ['oldtom', 'not-named-after-the-cat'],
   ['albion', 'the-golden-hind-a-boots-kit-and-a-plastic-dustbin'],
 ]);
