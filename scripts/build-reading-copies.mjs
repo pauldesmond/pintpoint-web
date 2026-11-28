@@ -36,7 +36,7 @@ const RELEASED = new Map([
   ['1779',   'established-1779'],
   ['six',    'everything-good-starts-at-six'],
   ['asked',  'nobody-asked-for-most-of-it'],
-  ['dickens', 'dickens-drank-here'],
+  ['dickens', 'what-the-dickens-did-he-drink-and-where'],
   ['hogarth', 'the-beer-in-the-picture'],
   ['xmas',   'a-cask-christened-father-christmas'],
   ['oldtom', 'not-named-after-the-cat'],
