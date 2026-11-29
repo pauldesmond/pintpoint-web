@@ -97,11 +97,17 @@ loose in the background. Same palette, same no-text rule.
 ## Alternative two, the other end of the story
 
 Sonoma, 1976. The New Albion label itself, close and slightly askew on a brown
-bottle: a galleon under sail crossing dry golden California hills, which is the
-piece's own opening image, "sailing through hills, which no ship can do".
-Nothing else in frame but the bottle and a wall of bare warehouse board. This is
-the one composition where the ship is correct, because it is on the label rather
-than in Scotland. No readable text on the label beyond the ship, and in
+bottle. Nothing else in frame but the bottle and a wall of bare warehouse board.
+This is the one composition where the ship is correct, because it is on the
+label rather than in Scotland.
+
+**Do not describe the label from memory.** This brief said "a galleon under sail
+crossing dry golden California hills", and the piece's lede said the ship was
+"sailing through hills, which no ship can do". Paul opened the Smithsonian
+record on 29 November 2026 and photographed the bottle: a ship under sail on
+open water with a sunburst behind it, trees at either edge, a flat horizon and
+no hills at all. The lede was corrected the same morning. si.edu returns 403 to
+us and serves him, so the artwork is his to look at, not ours to picture. No readable text on the label beyond the ship, and in
 particular no brewery name, no New Albion lettering and no ABV.
 
 ## What happened, 29 November 2026
