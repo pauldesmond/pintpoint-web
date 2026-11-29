@@ -40,7 +40,6 @@ const RELEASED = new Map([
   ['hogarth', 'calverts-best-in-hogarths-beer-street'],
   ['xmas',   'a-cask-christened-father-christmas'],
   ['oldtom', 'old-tom-strong-ale-sweet-gin-and-a-cat'],
-  ['albion', 'the-golden-hind-a-boots-kit-and-a-plastic-dustbin'],
 ]);
 
 /* Drafts cross-link each other at the address the piece WILL have. That is a

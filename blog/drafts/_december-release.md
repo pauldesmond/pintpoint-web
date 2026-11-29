@@ -63,7 +63,11 @@ right; the stripping happens at promote.
 | Wed 2 Dec | Dickens | its Hogarth block | Father Christmas → Dickens; the crawl paragraph below |
 | Thu 3 Dec | Hogarth | its Old Tom block | Dickens → Hogarth |
 | Fri 4 Dec | Old Tom | nothing | Hogarth → Old Tom |
-| Mon 7 Dec | Golden Hind | nothing | the Crossing the Pond block, below |
+
+**Golden Hind went out early, on Sunday 29 November.** Paul: "let's just
+push this one now, I won't worry about the socials, that gives us space
+before we start on the Christmassy set." It held no forward links and
+nothing held one to it, so it could go on its own. No social post.
 
 Hogarth's own Dickens block needs no holding, because Dickens is live
 the day before it.
@@ -111,8 +115,8 @@ hub. A reader still gets there in one hop: Golden Hind's companion is
 The Return Crossing, which carries the "Companion essays in Crossing
 the Pond" line like the other four.
 
-On 7 December, in `blog/the-crossings.html`, after the
-`<p class="credit no-end">` line:
+**Done on 29 November**, when the piece went out early. In
+`blog/the-crossings.html`, after the `<p class="credit no-end">` line:
 
 ```html
     <div class="also">
@@ -131,8 +135,12 @@ style block: the shared rule, the `> b:first-child` label rule and the
 `p` rule. One stylesheet edit, reusable, and it keeps the look
 identical to a companion block.
 
-Then run `node scripts/sync-date-modified.mjs`, which takes the hub's
-`dateModified` from git rather than by hand.
+`sync-date-modified.mjs` took the hub's `dateModified` from git.
+
+The Return Crossing also gained Golden Hind as a **companion block of its
+own**, separate from the `series-links` list of the five. That list is the
+series and Golden Hind is not in it; a companion block satisfies rule 3's
+symmetry without claiming membership.
 
 ## On the day the Dickens essay publishes
 

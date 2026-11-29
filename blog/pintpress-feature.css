@@ -305,21 +305,21 @@ p.lede.no-drop::first-letter { float: none; font-size: inherit; line-height: inh
 .faq-item p { margin: 10px 0 0; font-size: 1rem; }
 
 /* ---------- 25. End matter: hairline lists, no panels ---------- */
-.sources, .series-links, .companion, .disclosure, .revision-note {
+.sources, .series-links, .companion, .also, .disclosure, .revision-note {
   margin-top: 2.4em; padding: 14px 0 0; border: 0; border-top: 1px solid var(--rule); background: none;
   font-family: var(--sans); font-size: 0.8rem; line-height: 1.6; color: var(--muted); clear: both;
 }
 .faq + .sources { border-top: 0; }
 .sources > strong, .sources h2, .sources h3, .series-links .series-label,
-.companion > b:first-child, .companion > strong:first-child, .revision-note > strong:first-child {
+.companion > b:first-child, .companion > strong:first-child, .also > b:first-child, .revision-note > strong:first-child {
   display: block; font-family: var(--sans); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em;
   text-transform: uppercase; color: var(--muted); margin: 0 0 8px; padding: 0;
 }
 .sources h2::before { content: none; }
 .sources ul, .series-links ul { list-style: none; margin: 0; padding: 0; }
 .sources li, .series-links li { padding: 7px 0; margin: 0; border-bottom: 1px dotted var(--rule); }
-.sources p, .companion p, .disclosure p, .revision-note p { font-size: inherit; line-height: inherit; color: inherit; margin-bottom: 8px; }
-.series-links li strong, .companion strong, .companion b, .revision-note strong { color: var(--ink); }
+.sources p, .companion p, .also p, .disclosure p, .revision-note p { font-size: inherit; line-height: inherit; color: inherit; margin-bottom: 8px; }
+.series-links li strong, .companion strong, .companion b, .also b, .revision-note strong { color: var(--ink); }
 /* .companion carries the same marker on a series page; the rule was scoped to
    .series-links only, so the span rendered unstyled and ran straight into the
    date before it: "(26 Oct)you are here". Found in review, 25 Oct 2026. */
