@@ -63,7 +63,7 @@ right; the stripping happens at promote.
 | Wed 2 Dec | Dickens | its Hogarth block | Father Christmas → Dickens; the crawl paragraph below |
 | Thu 3 Dec | Hogarth | its Old Tom block | Dickens → Hogarth |
 | Fri 4 Dec | Old Tom | nothing | Hogarth → Old Tom |
-| Mon 7 Dec | Golden Hind | nothing | nothing |
+| Mon 7 Dec | Golden Hind | nothing | the Crossing the Pond block, below |
 
 Hogarth's own Dickens block needs no holding, because Dickens is live
 the day before it.
@@ -78,6 +78,53 @@ moves a file, `scripts/promote-draft.mjs` should refuse to continue if
 any companion link in the page points at a `/blog/*.html` that is not
 in `blog/`. That is the whole of the rule above, enforced, and it also
 catches the next piece that is written with a forward link in it.
+
+## Golden Hind and Crossing the Pond, agreed 29 November
+
+Paul: Golden Hind really is a prologue to Crossing the Pond. All five
+essays there are commercial traffic from 1975 on and Jeffrey House
+carried most of it. Golden Hind is the one where what crosses is
+knowledge and nothing is being sold.
+
+**It is not called a prologue and it is not an essay.** Paul: five
+essays is cleaner, do it silently, and keep it separate at the bottom
+so it is not competing with House. So the hub keeps "Five essays" in
+the subtitle, all four metas and the JSON-LD description, the House
+credit line stays exactly as it is, and the block sits **below** that
+credit, last on the page.
+
+**Not a companion block.** `check-editorial-layout` rule 3 reads
+`companion`, `sibling`, `series-links`, `read-next`, `part`,
+`essay-card`, `arc-cell` and `path-persona`, and requires anything
+linked from one to link back. This is a sideways pointer rather than a
+companion set, and Golden Hind is deliberately not a member, so it uses
+a class the rule does not read and Golden Hind gains no link to the
+hub. A reader still gets there in one hop: Golden Hind's companion is
+The Return Crossing, which carries the "Companion essays in Crossing
+the Pond" line like the other four.
+
+On 7 December, in `blog/the-crossings.html`, after the
+`<p class="credit no-end">` line:
+
+```html
+    <div class="also">
+      <b>You may also be interested in</b>
+      <p><a href="/blog/the-golden-hind-a-boots-kit-and-a-plastic-dustbin.html">The Golden Hind, a Boots Kit and a Plastic Dustbin</a><br />Before any of this was a trade, a British home brewing book was teaching Americans to brew. Jack McAuliffe learned on a kit from a Glasgow chemist and opened New Albion in Sonoma in 1976. Dave Line&rsquo;s last book sent Cascade west in its recipes, and within a decade the hop crossed the other way.</p>
+    </div>
+```
+
+Cascade never grew in Britain, so nothing here says the hop came home.
+"Crossed the other way" is the form to use. Paul, 29 November, on a
+section heading in Golden Hind that read "The hop goes home".
+
+And add `.also` to the three selector lists that already carry
+`.companion` in `blog/pintpress-feature.css`, rather than a page-local
+style block: the shared rule, the `> b:first-child` label rule and the
+`p` rule. One stylesheet edit, reusable, and it keeps the look
+identical to a companion block.
+
+Then run `node scripts/sync-date-modified.mjs`, which takes the hub's
+`dateModified` from git rather than by hand.
 
 ## On the day the Dickens essay publishes
 
