@@ -265,11 +265,11 @@ function renderStadiumPage(stadium, venues) {
     <h1>Beer near <em>${escapeHtml(stadium.stadium)}</em></h1>
     <p class="subtitle">${escapeHtml(stadium.city)} · ${counter}, sorted by straight-line distance from the ground</p>
 
-    <p>Bars, pubs, breweries, taprooms and bottle shops within ${RADIUS_KM} km of ${escapeHtml(stadium.stadium)}, sorted by straight-line distance from the ground. Tap any venue for the full PINtPOINT page, or hit <strong>Walk →</strong> for true Google Maps walking directions — handy when the river, the freeway or the stadium fence is in the way.</p>
+    <p>Bars, pubs, breweries, taprooms and bottle shops within ${RADIUS_KM} km of ${escapeHtml(stadium.stadium)}, sorted by straight-line distance from the ground. Tap any venue for the full PINtPOINT page, or hit <strong>Walk →</strong> for true Google Maps walking directions, handy when the river, the freeway or the stadium fence is in the way.</p>
 
     <div class="bwc-venue-list">
 ${venues.length === 0
-  ? `      <div class="empty-state">No PINtPOINT venues catalogued near this stadium yet. Open the PINtPOINT app near the ground and add what you find — we'll fold it in.</div>`
+  ? `      <div class="empty-state">No PINtPOINT venues catalogued near this stadium yet. Open the PINtPOINT app near the ground and add what you find and we'll fold it in.</div>`
   : venues.map((v) => renderVenueCard(v, stadium)).join('\n')}
     </div>
 
