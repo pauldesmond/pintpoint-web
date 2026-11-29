@@ -27,49 +27,57 @@ Removed that day:
   names thread: "Old Tom took a name that was already doing other
   work. So did New Albion."
 - Golden Hind's "Back to the start" link to Father Christmas.
+- Hogarth's companion link to Purl ahoy!, replaced by Dickens.
 - Every `<b>Next</b>` label, now `<b>Companion</b>`.
 
-## The links that stay, and why
+## The companion blocks as they now stand
 
-Kept because each one is a reason to read the other piece, not a
-position in a sequence.
+Each one is a reason to read the other piece, not a position in a
+sequence.
 
-- **Dickens and Hogarth, both ways.** Dickens told Forster that
-  Hogarth went down Gin Lane once and went back no more, and the
-  Hogarth essay goes from that print to its companion, Beer Street.
-  Dickens carries this in a companion block. Hogarth carries it
-  **inline only**, at the Gin Lane quotation. Open question for Paul:
-  whether Hogarth should also link Dickens in a companion block, which
-  is what his own layout rule 3 expects.
-- **Dickens to Purl ahoy!** Purl, dog's nose and port negus were real
-  drinks before they were a line in *Our Mutual Friend*.
-- **Hogarth to Old Tom.** Bradstreet's painted cat, four years after
-  the prints, and the name the retellings hang on it.
-- **Father Christmas to Dickens.** The Fezziwigs dance on cake, negus,
-  mince-pies and plenty of beer. Kept as a related read at Paul's
-  word; the clause "is the next piece" is gone.
-- **Old Tom to Purl ahoy!** and **Golden Hind to The Return
-  Crossing.** Both unchanged.
+| piece | companions |
+|---|---|
+| Father Christmas | Dickens (the Fezziwigs), Winter is not Christmas |
+| Dickens | Hogarth (Gin Lane and its companion print), Purl ahoy! |
+| Hogarth | Old Tom (Bradstreet's painted cat), Dickens (Gin Lane) |
+| Old Tom | Purl ahoy! |
+| Golden Hind | The Return Crossing |
 
-Old Tom and Golden Hind now carry one companion each. That is a slot
-each, not a fault.
+Dickens and Hogarth link each other both ways, agreed 29 November: the
+Gin Lane quotation gives the pairing a reason to go in both
+directions, and Purl ahoy! already has a good home in Dickens. Old Tom
+and Golden Hind carry one companion each. That is a slot each, not a
+fault.
 
-## Order is still constrained, even without a run
+## Dates and held links
 
-A companion link to a piece that has not published is a 404 whatever
-the label on it says. Father Christmas leads on **Tuesday 1 December**
-for the season, and it links Dickens, so Dickens follows it.
+Dates stand. Every companion link whose destination is not yet live is
+**held out of the published file and added the morning the destination
+lands**. A held link is a 404 whatever the label on it says. The drafts
+carry the finished article, blocks and all, so the reading copies read
+right; the stripping happens at promote.
 
-Dickens and Hogarth link each other, so one of the two has a dead link
-for a day in any order. Recommended: publish Dickens with its Hogarth
-companion block **held out of the file**, and add the block the
-morning Hogarth lands. Same mechanism as the crawl paragraph below,
-one edit, and no dead link is ever served.
+| date | publish | strip before promoting | add that morning |
+|---|---|---|---|
+| Tue 1 Dec | Father Christmas | its Dickens block (the Fezziwigs) | nothing |
+| Wed 2 Dec | Dickens | its Hogarth block | Father Christmas → Dickens; the crawl paragraph below |
+| Thu 3 Dec | Hogarth | its Old Tom block | Dickens → Hogarth |
+| Fri 4 Dec | Old Tom | nothing | Hogarth → Old Tom |
+| Mon 7 Dec | Golden Hind | nothing | nothing |
 
-Old Tom and Golden Hind link nothing unpublished and can go on any
-day.
+Hogarth's own Dickens block needs no holding, because Dickens is live
+the day before it.
 
-Dates past Dickens are open. The one-a-day rule still applies.
+**Bradstreet is only in that companion blurb.** It is not a sentence in
+the Hogarth body, so holding the Old Tom block holds Captain Dudley
+Bradstreet and the painted cat with it, from 3 to 4 December. One day,
+and worth knowing rather than discovering.
+
+**This belongs in the promote script, not on a checklist.** Before it
+moves a file, `scripts/promote-draft.mjs` should refuse to continue if
+any companion link in the page points at a `/blog/*.html` that is not
+in `blog/`. That is the whole of the rule above, enforced, and it also
+catches the next piece that is written with a forward link in it.
 
 ## On the day the Dickens essay publishes
 
@@ -102,16 +110,27 @@ and the whole `draft-note` box. Item into `blog/feed.xml` and a visible
 `li` into `blog/index.html`, both by hand. `git mv` out of drafts and
 delete the draft in the same change, then rebuild the drafts index.
 
-## Cards and social
+## Social, agreed 29 November
+
+Two posts.
+
+1. **Tuesday 1 December.** Father Christmas, on its own, for the
+   season.
+2. **Once Dickens and Hogarth are both live**, so Thursday 3 December
+   at the earliest. One post for the pair, with a direct link to each.
+   Gin Lane and Beer Street is the thing to say, and it is a different
+   thing from the first post.
+
+Old Tom and Golden Hind get no launch post. They can have their own
+outings later if there is a reason to bring them up.
+
+Days two, three, four and the 7th publish quietly to the site and the
+feed. Paul, 28 November: posting every day would annoy the people who
+already follow us, and they are served by the feed in any case.
+
+## Cards
 
 Share cards stay `twitter:card=summary`. Paul, 28 November: the square
 card is fine for an X post, it is an attraction to encourage clicks.
 The 1200x628 cards are not a gate and may never be made. The hub card
-is no longer needed at all, which closes the one gap that was blocking
-anything.
-
-**Social is open again.** The two-post plan belonged to the run and
-both posts pointed at the hub. Paul, 28 November: posting every day
-would annoy the people who already follow us, and they are served by
-the feed in any case. So five standalone pieces do not mean five
-posts, and the cadence needs his word.
+is no longer needed at all.
