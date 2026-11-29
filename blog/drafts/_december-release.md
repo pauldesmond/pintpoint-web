@@ -165,13 +165,33 @@ postcode is a fight not worth having on that page.
 
 ## Per piece, at promote
 
-Robots to `index,follow`. Strip `/drafts` from the canonical. Add
-`og:url` and the BlogPosting JSON-LD; none of the five has either yet.
-Favicon from `../../favicon.png` to `/favicon.png`, the only relative
-path in the files. Take off the `DRAFT &middot; not published` label
-and the whole `draft-note` box. Item into `blog/feed.xml` and a visible
-`li` into `blog/index.html`, both by hand. `git mv` out of drafts and
-delete the draft in the same change, then rebuild the drafts index.
+**Written, 29 November 2026.** `scripts/promote-draft.mjs` does the
+page itself:
+
+```
+node scripts/promote-draft.mjs <slug> --date 2026-12-01 --alt "PINtPRESS card: ..."
+```
+
+It strips the noindex, de-drafts the canonical, fixes the favicon and
+the `js/pageview.js` path, adds `og:url`, the card's width, height,
+type and `fb:app_id`, writes the BlogPosting block, dates the byline,
+takes out the `draft-note` box and its CSS, moves the file and deletes
+the draft. `--dry-run` shows the lot without writing. Paul's own
+`check-promoted-page.py` passes on its output.
+
+**It refuses, and there is no --force.** It stops if the page links to
+a `/blog/*.html` that is not live yet, naming each link and the block
+it sits in; if the canonical names a different slug from the one being
+promoted, which would publish the piece pointing at another page; if
+the card file is missing; or if there is no `og:image:alt`, which is
+words only a person can write, so pass `--alt`. It also re-reads its
+own output and stops if any draft furniture survived, rather than
+trusting that its own regexes matched.
+
+Still by hand after it: the `blog/feed.xml` item, the
+`_data/blog-archive.json` entry, the tiles, `generate-blog-pages.mjs`,
+any `/r/` reading copy turned into a redirect, then `publish-blog.sh`.
+The script prints that list in order when it finishes.
 
 ## Social, agreed 29 November
 
