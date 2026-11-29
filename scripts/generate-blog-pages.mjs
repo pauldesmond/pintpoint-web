@@ -242,6 +242,26 @@ const NO_TITLE_ON_ART = new Set([
 const NOT_OUR_ART = new Map([
   ['loaded-lager-olympics-1995.html', "the cover is Loaded's own, not ours"],
 ]);
+
+/**
+ * Posts held off the shelf on purpose, for as long as the hold lasts.
+ *
+ * Not the same thing as the two sets above, which are permanent facts about a
+ * cover. This is an editorial call about the front page: a piece that is
+ * published, in the feed, in the archive and linked from its siblings, but
+ * whose cover is not wanted at the top of /blog/ yet, usually because the
+ * piece above it has not had its run. A held post is not dropped, it falls
+ * through to the card list on page one with its headline and excerpt, and the
+ * tiers below it close up.
+ *
+ * EMPTY THIS when the hold ends. An entry left here is a cover nobody ever
+ * sees.
+ */
+const HELD_OFF_SHELF = new Map([
+  // Paul, 29 November 2026: published that morning with no social push, and
+  // Purl ahoy! was one day into its own week on the shelf.
+  ['the-golden-hind-a-boots-kit-and-a-plastic-dustbin.html', 'soft launch, Purl ahoy! keeps the top slot'],
+]);
 const SHELF_MAX = 21;
 
 /** Width and height of a jpeg or png, without pulling in a library. */
@@ -313,7 +333,7 @@ function shelfPicks(cards) {
   const picks = [];
   for (const c of cards) {
     if (picks.length >= SHELF_MAX) break;
-    if (NO_TITLE_ON_ART.has(c.href) || NOT_OUR_ART.has(c.href)) continue;
+    if (NO_TITLE_ON_ART.has(c.href) || NOT_OUR_ART.has(c.href) || HELD_OFF_SHELF.has(c.href)) continue;
     const img = coverFor(c.href);
     if (!img || picks.some(p => p.img === img)) continue;
     const title = cardField(c.html, 'post-title');
