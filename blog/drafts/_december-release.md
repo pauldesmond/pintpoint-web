@@ -86,6 +86,14 @@ essays there are commercial traffic from 1975 on and Jeffrey House
 carried most of it. Golden Hind is the one where what crosses is
 knowledge and nothing is being sold.
 
+**It is not all earlier, and the blurb must not say so.** Paul, 29
+November, striking out "before any of this was a trade": the series
+starts in 1975 and Dave Line's last book is 1980, so the book came
+after the trade had started. Only McAuliffe's 1966 kit is before it.
+The blurb therefore puts the facts in order and claims no precedence.
+"Founded" rather than "opened" because the piece has New Albion founded
+in 1976 and brewing by 1977.
+
 **It is not called a prologue and it is not an essay.** Paul: five
 essays is cleaner, do it silently, and keep it separate at the bottom
 so it is not competing with House. So the hub keeps "Five essays" in
@@ -109,7 +117,7 @@ On 7 December, in `blog/the-crossings.html`, after the
 ```html
     <div class="also">
       <b>You may also be interested in</b>
-      <p><a href="/blog/the-golden-hind-a-boots-kit-and-a-plastic-dustbin.html">The Golden Hind, a Boots Kit and a Plastic Dustbin</a><br />Before any of this was a trade, a British home brewing book was teaching Americans to brew. Jack McAuliffe learned on a kit from a Glasgow chemist and opened New Albion in Sonoma in 1976. Dave Line&rsquo;s last book sent Cascade west in its recipes, and within a decade the hop crossed the other way.</p>
+      <p><a href="/blog/the-golden-hind-a-boots-kit-and-a-plastic-dustbin.html">The Golden Hind, a Boots Kit and a Plastic Dustbin</a><br />Jack McAuliffe learned to brew in Scotland on a kit from a Glasgow chemist, and founded New Albion in Sonoma in 1976. In 1980 Dave Line&rsquo;s last book taught Americans to brew British-style with Cascade, and within a decade the hop crossed the other way.</p>
     </div>
 ```
 
