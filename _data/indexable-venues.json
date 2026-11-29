@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-28",
- "count": 1341,
+ "generated_at": "2026-11-29",
+ "count": 1337,
  "venues": [
   {
    "slug": "le-bettignies-bbp-lille-lille",
@@ -235,6 +235,14 @@
    "kind": "live"
   },
   {
+   "slug": "twofold-auckland",
+   "name": "Twofold",
+   "city": "Auckland",
+   "country_code": "NZ",
+   "country_name": "New Zealand",
+   "kind": "live"
+  },
+  {
    "slug": "3-brasseurs-lille-lille",
    "name": "3 Brasseurs Lille",
    "city": "Lille",
@@ -296,14 +304,6 @@
    "city": "København V",
    "country_code": "DK",
    "country_name": "Denmark",
-   "kind": "live"
-  },
-  {
-   "slug": "seven-bro7hers-social-salford",
-   "name": "SEVEN BRO7HERS SOCIAL",
-   "city": "Salford",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -435,14 +435,6 @@
    "kind": "live"
   },
   {
-   "slug": "the-old-crown-birmingham",
-   "name": "The Old Crown",
-   "city": "Birmingham",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "the-old-contemptibles-birmingham",
    "name": "The Old Contemptibles",
    "city": "Birmingham",
@@ -454,14 +446,6 @@
    "slug": "brewdog-newcastle-newcastle-upon-tyne",
    "name": "BrewDog Newcastle",
    "city": "Newcastle upon Tyne",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "arcadia-exeter-by-utopian-exeter",
-   "name": "Arcadia Exeter by Utopian",
-   "city": "Exeter",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -555,6 +539,14 @@
    "kind": "live"
   },
   {
+   "slug": "the-kestrel-auckland",
+   "name": "The Kestrel",
+   "city": "Auckland",
+   "country_code": "NZ",
+   "country_name": "New Zealand",
+   "kind": "live"
+  },
+  {
    "slug": "ye-olde-watling-london",
    "name": "Ye Olde Watling",
    "city": "London",
@@ -576,14 +568,6 @@
    "city": "Swords",
    "country_code": "IE",
    "country_name": "Ireland",
-   "kind": "live"
-  },
-  {
-   "slug": "lirlandais-lille",
-   "name": "L'Irlandais",
-   "city": "Lille",
-   "country_code": "FR",
-   "country_name": "France",
    "kind": "live"
   },
   {
@@ -827,6 +811,14 @@
    "kind": "live"
   },
   {
+   "slug": "brew-craft-beer-pub-rotorua",
+   "name": "Brew | Craft Beer Pub",
+   "city": "Rotorua",
+   "country_code": "NZ",
+   "country_name": "New Zealand",
+   "kind": "live"
+  },
+  {
    "slug": "el-tap-c-lo-za",
    "name": "El Tap",
    "city": "C. Loíza",
@@ -864,14 +856,6 @@
    "city": "København K",
    "country_code": "DK",
    "country_name": "Denmark",
-   "kind": "live"
-  },
-  {
-   "slug": "the-pelham-arms-lewes",
-   "name": "The Pelham Arms",
-   "city": "Lewes",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -1171,6 +1155,14 @@
    "kind": "live"
   },
   {
+   "slug": "the-christmas-steps-bristol",
+   "name": "The Christmas Steps",
+   "city": "Bristol",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "founders-arms-london",
    "name": "Founder's Arms",
    "city": "London",
@@ -1214,6 +1206,14 @@
    "slug": "unit-9-cloudwater-taproom-manchester",
    "name": "Unit 9 Cloudwater Taproom",
    "city": "Manchester",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "the-famous-royal-navy-volunteer-bristol",
+   "name": "The Famous Royal Navy Volunteer",
+   "city": "Bristol",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -1587,19 +1587,19 @@
    "kind": "live"
   },
   {
-   "slug": "seafire-taproom-lee-on-the-solent",
-   "name": "Seafire Taproom",
-   "city": "Lee-on-the-Solent",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "brewhouse-and-kitchen-portsmouth-portsmouth",
    "name": "Brewhouse & Kitchen - Portsmouth",
    "city": "Portsmouth",
    "country_code": "GB",
    "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "tiny-triumphs-auckland",
+   "name": "Tiny Triumphs",
+   "city": "Auckland",
+   "country_code": "NZ",
+   "country_name": "New Zealand",
    "kind": "live"
   },
   {
@@ -1694,14 +1694,6 @@
    "slug": "the-grapes-sheffield",
    "name": "The Grapes",
    "city": "Sheffield",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "the-rockstone-southampton",
-   "name": "The Rockstone",
-   "city": "Southampton",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -2083,6 +2075,14 @@
    "kind": "live"
   },
   {
+   "slug": "the-lumsden-freehouse-auckland",
+   "name": "The Lumsden Freehouse",
+   "city": "Auckland",
+   "country_code": "NZ",
+   "country_name": "New Zealand",
+   "kind": "live"
+  },
+  {
    "slug": "crutched-friar-london",
    "name": "Crutched Friar",
    "city": "London",
@@ -2198,6 +2198,14 @@
    "slug": "the-joker-brighton-brighton",
    "name": "The Joker - Brighton",
    "city": "Brighton",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "the-commercial-rooms-bristol",
+   "name": "The Commercial Rooms",
+   "city": "Bristol",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -2891,6 +2899,14 @@
    "kind": "live"
   },
   {
+   "slug": "the-paddington-auckland",
+   "name": "The Paddington",
+   "city": "Auckland",
+   "country_code": "NZ",
+   "country_name": "New Zealand",
+   "kind": "live"
+  },
+  {
    "slug": "anchor-tap-london",
    "name": "Anchor Tap",
    "city": "London",
@@ -3014,6 +3030,14 @@
    "slug": "sheep-on-sheep-street-stow-on-the-wold",
    "name": "Sheep on Sheep Street",
    "city": "Stow-on-the-Wold",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "spread-eagle-london",
+   "name": "Spread Eagle",
+   "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -3539,14 +3563,6 @@
    "kind": "live"
   },
   {
-   "slug": "the-peasants-revolt-micropub-brentwood",
-   "name": "The Peasant's Revolt Micropub",
-   "city": "Brentwood",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "the-hop-inn-hornchurch",
    "name": "The Hop Inn",
    "city": "Hornchurch",
@@ -3811,14 +3827,6 @@
    "kind": "live"
   },
   {
-   "slug": "wheatsheaf-writtle-chelmsford",
-   "name": "Wheatsheaf Writtle",
-   "city": "Chelmsford",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "indie-rabble-brewing-company-windsor",
    "name": "Indie Rabble Brewing Company",
    "city": "Windsor",
@@ -3942,14 +3950,6 @@
    "slug": "the-boardroom-beverley-beverley",
    "name": "The Boardroom Beverley",
    "city": "Beverley",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "the-shoreditch-arms-london",
-   "name": "The Shoreditch Arms",
-   "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -4531,14 +4531,6 @@
    "kind": "live"
   },
   {
-   "slug": "the-enterprise-london",
-   "name": "The Enterprise",
-   "city": "London",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "the-bell-reading",
    "name": "The Bell",
    "city": "Reading",
@@ -4723,14 +4715,6 @@
    "kind": "live"
   },
   {
-   "slug": "two-flints-windsor",
-   "name": "Two Flints",
-   "city": "Windsor",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "shinner-and-sudtone-sutton",
    "name": "Shinner and Sudtone",
    "city": "Sutton",
@@ -4760,14 +4744,6 @@
    "city": "Swindon",
    "country_code": "GB",
    "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "john-kavanaghs-the-gravediggers-dublin",
-   "name": "John Kavanagh's The Gravediggers",
-   "city": "Dublin",
-   "country_code": "IE",
-   "country_name": "Ireland",
    "kind": "live"
   },
   {
@@ -5118,14 +5094,6 @@
    "slug": "the-joseph-morton-wetherspoon-louth",
    "name": "The Joseph Morton (Wetherspoon)",
    "city": "Louth",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "the-bridge-tap-london",
-   "name": "The Bridge Tap",
-   "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
