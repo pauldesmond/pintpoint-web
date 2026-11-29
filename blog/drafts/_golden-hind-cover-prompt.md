@@ -104,6 +104,37 @@ the one composition where the ship is correct, because it is on the label rather
 than in Scotland. No readable text on the label beyond the ship, and in
 particular no brewery name, no New Albion lettering and no ABV.
 
+## What happened, 29 November 2026
+
+**The cottage prompt failed.** Paul: "your image looks like a crappy 50s
+musical." He was right. Three sailors in uniform grouped round a single object,
+grinning, is a musical-number composition, and the white Dixie-cup caps are the
+tell: it came out as On the Town. The brief asked for a tasting panel and got a
+chorus line. If this composition is ever tried again, it wants **one man alone**
+at the hearth with the bin, no caps, no group, no eye contact.
+
+**Paul kept the chemist's shop and redid his own.** What that version fixed,
+against the five faults above: the branded kit box is gone, replaced by a plain
+unmarked paper bag, which settles the 1966 claim properly. The street is
+properly mid-sixties now, coats, beehive, a sixties saloon at the kerb. The
+printed t-shirt is gone.
+
+**The Boots shopfront stays. That is Paul's call, made twice, and it is
+settled.** Not to be raised again.
+
+**Still open: the bin does not read as plastic.** The replacement bin is dark
+grey with vertical ribs and a domed lid, which is as easily galvanised steel
+painted dark as it is polythene, and plastic is the word in the headline. The
+tell either way is the colour and the surface, not the shape: a mid-sixties
+plastic dustbin is a lighter grey or a dull green, matte and slightly waxy, with
+a visible moulding seam down the side and no rim bead, no rivets and no metallic
+highlight anywhere on it. That is the one note worth another pass.
+
+**The ship in the sky is a device, not an error.** The galleon over the rooftops
+is plainly symbolic rather than a claim that it was in Glasgow, and the St
+George's cross is right for the Golden Hind. It restates the title, which is
+what a cover is for.
+
 ## Carried over from the Oktoberfest and Third Thursday covers
 
 - Put the subject mid-event, never on a table. Two objects on a table produced a
