@@ -325,6 +325,15 @@ p.lede.no-drop::first-letter { float: none; font-size: inherit; line-height: inh
    date before it: "(26 Oct)you are here". Found in review, 25 Oct 2026. */
 .series-links .you-are-here, .companion .you-are-here { font-weight: 600; color: var(--amber-ink); }
 .series-links .series-guide { margin: 12px 0 0; }
+/* The line naming the series is that block's heading, so it outranks the list
+   under it and the label on any box above it. It was 0.8rem and muted, the
+   same size as the body of its own block. Paul, 29 November 2026, on The
+   Return Crossing, where an uppercase COMPANION label sat directly over
+   "Companion essays in Crossing the Pond" and read as the senior of the two.
+   :not(.series-label) leaves the classed uppercase label alone. */
+.series-links > p:first-child:not(.series-label) {
+  font-size: 1.02rem; line-height: 1.5; color: var(--ink); margin: 0 0 14px;
+}
 /* A revision note sits above the article text. */
 .revision-note { margin: 0 0 34px; color: var(--ink-soft); }
 
