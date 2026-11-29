@@ -122,7 +122,31 @@ printed t-shirt is gone.
 **The Boots shopfront stays. That is Paul's call, made twice, and it is
 settled.** Not to be raised again.
 
-**Still open: the bin does not read as plastic.** The replacement bin is dark
+**Settled, 29 November: the chemist's-shop version is the cover.** 1254
+square, 527KB, in at
+`/blog/images/the-golden-hind-a-boots-kit-and-a-plastic-dustbin.jpg`,
+replacing the 925KB original.
+
+**A further pass fixed the bin and lost everything else.** Paul: "that
+description fixed the bin but it changed everything for the worse." It did
+produce a plainly plastic dustbin, pale sage green, matte, with moulded lugs,
+which is the only version that got that right. Everything around it went:
+
+- the lockup became a centred decorative banner with hop cones, instead of the
+  teal `PINtPRESS` / `THE PINtPOINT BLOG` top left
+- it invented a strapline, "How a homebrew experiment in Glasgow in 1966 helped
+  to launch America's craft beer movement", which is the recorded
+  invented-secondary-text failure and an overclaim the piece does not make
+- the branded `Boots HOME BREW KIT, PALE ALE` box came back, which is fault 2
+  above, the one claim about 1966 the essay refuses to make
+- the street drifted back towards the nineteen-fifties
+
+**Lesson: ask for one correction, not a regeneration.** The bin note was handed
+over as a fresh prompt and the generator rebuilt the whole cover around it. The
+next time a single element is wrong, the instruction is to change that element
+and hold everything else, or to accept the fault.
+
+**The accepted cover's bin does not read as plastic.** The replacement bin is dark
 grey with vertical ribs and a domed lid, which is as easily galvanised steel
 painted dark as it is polythene, and plastic is the word in the headline. The
 tell either way is the colour and the surface, not the shape: a mid-sixties
