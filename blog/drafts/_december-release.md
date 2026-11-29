@@ -142,6 +142,31 @@ own**, separate from the `series-links` list of the five. That list is the
 series and Golden Hind is not in it; a companion block satisfies rule 3's
 symmetry without claiming membership.
 
+## Rule 3 on the day Father Christmas publishes
+
+`blog/winter-is-not-christmas.html` is live and does **not** link back to
+Father Christmas. The moment Father Christmas goes into `blog/` carrying
+Winter in its companion block, `check-editorial-layout` rule 3 fails, because
+a companion set has to link itself both ways. Nothing catches this today: the
+draft sits in `blog/drafts/`, which the guard does not scan.
+
+So on 1 December, in the same commit as the promote, add a third entry to
+Winter's existing companion block (`blog/winter-is-not-christmas.html`, the
+`<div class="companion">` at the foot):
+
+```html
+      <p><a href="/blog/a-cask-christened-father-christmas.html">A Cask Christened Father Christmas</a><br />On Christmas Eve 1858 a Wrexham landlady named a cask and tapped it. What Christmas ale was, before it was a label.</p>
+```
+
+The same trap waits for Dickens, Hogarth and Old Tom wherever their companion
+blocks point at a live page that does not point back. Check each one against
+the guard before promoting, not after.
+
+**Label note.** Winter's block carries one `<b>Companion</b>` for two entries.
+Father Christmas now carries `<b>Companions</b>` for its two, on Paul's
+instruction of 29 November. If the plural is the house form from now on, the
+older pages want a sweep; if not, this page is the odd one out. Not settled.
+
 ## On the day the Dickens essay publishes
 
 `crawls/dickens-london.html` is `index,follow` and had its link to the
