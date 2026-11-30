@@ -901,3 +901,34 @@ obligation. Winter is not Christmas and The first Friday of Christmas are
 left out: they are Christmas but not Dickensian, and the card says
 Dickensian. If the hub is ever widened to the whole season it wants a
 different name and two more entries.
+
+## Two generated files, before or during the run, 30 November 2026
+
+`generate-sitemap.mjs` was run to add the Oktoberfest hub and rewrote more than
+the hub. `sitemap.xml` went from 1361 URLs to 1339 and was committed without
+the diff being read, which is the mistake; the sitemap stays as it is, because
+the same logic runs again in the publish chain and would drop the same pages
+anyway. `_data/indexable-venues.json` and `ai/counts.json` are **left modified
+and uncommitted**.
+
+**The numbers reconcile, so nobody needs to work them out again.** Twenty four
+venues out, the hub and `horse-and-groom-chelmsford` in, 1361 to 1339. One of
+the twenty four had two entries in the indexable file, so that file lost 24
+entries while unique slugs fell by 23 and the duplicate count went from 43 to
+42. `venues_live` 8121 to 8126 and `beers` 63677 to 63690 are a normal
+catalogue refresh. No surviving venue had a single field changed.
+
+**The thing to decide first thing.** Tomorrow's run regenerates both files and
+will fold tonight's changes into its own commit. So either commit the two
+files before the run, or let the run take them and read its diff the same way.
+Either is fine. Doing neither means tonight's drift arrives inside a publish
+commit unexamined.
+
+**Where the divergence investigation starts.** The indexable file carries
+duplicate slugs and always has: 1315 entries for 1251 unique before, 1291 for
+1228 after. A list that double counts forty odd venues is the first place to
+look at a count that drifts away from the catalogue.
+
+**And the habit that would have caught it.** After running generate-sitemap,
+the first thing to check is the line count, not whether the thing you added is
+in there.
