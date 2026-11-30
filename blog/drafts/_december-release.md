@@ -286,6 +286,54 @@ Head" from Untappd while the piece writes "Nag's Head" throughout, which
 is the historic form and should stay; the link text does not have to
 match the row.
 
+## The run was reordered, 30 November 2026
+
+Paul: clear the non-Christmas pieces today, then the Christmas three
+tomorrow with the socials, as the annual holiday special. The one-a-day
+rule is deliberately set aside for it and is not a precedent.
+
+| date | publish | held until the next day |
+|---|---|---|
+| Mon 30 Nov | Old Tom, then Calvert's | Calvert's two links to Dickens |
+| Tue 1 Dec | Father Christmas, Dickens, The Melancholy Tavern | nothing |
+
+Old Tom went first because Calvert's links it, and the Tavern goes last
+tomorrow because it links both Dickens and Father Christmas. Old Tom
+itself held nothing: its only forward links were to Bass Pale Ale and
+Purl, both already live.
+
+**The reorder created a held link the old plan did not have.** The note
+above says Hogarth's Dickens block "needs no holding, because Dickens is
+live the day before it". That is now backwards, so **two** things were
+stripped from Calvert's and both go back tomorrow once Dickens is live.
+
+The whole second companion block, which sat after the Old Tom one:
+
+```html
+    <div class="companion">
+      <b>Companion</b>
+      <p><a href="/blog/what-the-dickens-did-he-drink-and-where.html">What the Dickens Did He Drink, and Where?</a><br />Dickens wrote, in a letter John Forster printed in his <em>Life</em>, that Hogarth went down Gin Lane once and never went back. Five London pubs now claim Dickens himself, and even the two best cases are thin.</p>
+    </div>
+```
+
+And a link in the body prose, which is easy to miss because it is one
+word. The sentence now reads "Nearly a century later Dickens told John
+Forster", and the word Dickens has to be wrapped again:
+
+```html
+<a href="/blog/what-the-dickens-did-he-drink-and-where.html">Dickens</a>
+```
+
+**`publish-blog.sh` aborted silently and was fixed.** Publishing Old Tom
+it stopped dead after printing "Guards passed", with exit 1, nothing
+committed and no reason given. Step 5a reads `twitter:title` with a
+grep pipeline; the page has none, so grep exits 1, `pipefail` carries it
+out of the pipeline and `set -e` kills the script. It is the same trap
+the comment on the date greps forty lines below already describes, and
+`|| true` on both assignments fixes it the same way. Thirty-four of the
+seventy-five published pages carry no `twitter:title`, so this was
+firing on most first publishes.
+
 ## Per piece, at promote
 
 **Written, 29 November 2026.** `scripts/promote-draft.mjs` does the
