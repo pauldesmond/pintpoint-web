@@ -169,6 +169,9 @@ older pages want a sweep; if not, this page is the odd one out. Not settled.
 
 ## On the day the Dickens essay publishes
 
+**This paragraph is now the crawl's ONLY link to the essay**, settled 30
+November. No block, no CSS.
+
 `crawls/dickens-london.html` is `index,follow` and had its link to the
 essay held back rather than ship a 404 to a crawler. Restore this
 paragraph in the crawl that day:
@@ -707,7 +710,15 @@ see. Two consequences:
 So on Wednesday, adding the crawl's companion block **will fail rule 3** unless
 the same commit also gives the essay a companion entry pointing back.
 
-**Settled 30 November: use an `also` block on the crawl, not a companion one.**
+**SUPERSEDED the same evening: no block on the crawl at all.** Paul, after the
+final read: restoring the held paragraph and adding the block both point at the
+essay, so pick one, and the paragraph does more work. So on 1 December the
+crawl gets the restored paragraph and nothing else. **Do not add the `.also`
+block or its CSS**, and the Tavern entry planned for that block is dropped too,
+because the Tavern already links the crawl from its George & Vulture sentence.
+Everything below is kept only to show what was decided and then dropped.
+
+**Superseded. Was: use an `also` block on the crawl, not a companion one.**
 Paul: the crawl is a sideways pointer, the same relationship Golden Hind has
 with the Crossing the Pond hub, and the essay already links the crawl in prose,
 where it does more work than a third card would. Rule 3 does not read `also`,
