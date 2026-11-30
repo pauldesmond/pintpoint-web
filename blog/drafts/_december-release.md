@@ -342,3 +342,47 @@ predates Wrexham (1858); the Tavern's George & Vulture line now says "a named
 connection rather than a guessed one", so it cannot be read as a claim that
 Dickens drank there; and the crawl has lost "The walk no longer starts at the
 George and Vulture", which described an edit rather than the walk.
+
+## The layout guard now scans crawls/ too, 30 November 2026
+
+`check-editorial-layout.mjs` defaulted to `blog` and skipped subdirectories, so
+rule 3 never saw a crawl. Its own line, "outside this directory", was silently
+excusing every link between the two. It now defaults to `blog crawls`, takes
+any number of directories, and refuses a directory that does not exist rather
+than scanning nothing and reporting success. Failure count is unchanged at ten,
+and no crawl page is implicated.
+
+**Proved rather than assumed.** A companion block was put on the Dickens crawl
+pointing at `blog/hot-beer.html`, a published page that does not link back. The
+guard went from ten failures to eleven and named it. Reverted; the crawl file is
+byte-identical to HEAD.
+
+**What that means for Wednesday, and it is not cosmetic.** Rule 3 counts only
+links inside a block whose class it reads, and it only checks a target it can
+see. Two consequences:
+
+1. While the essay sits in `blog/drafts/`, the guard cannot see it, so a crawl
+   block pointing at it raises nothing. The moment the essay moves into `blog/`,
+   the link becomes checkable.
+2. **The essay links the crawl from an ordinary paragraph, not from a companion
+   block**, so that link does not count for reciprocity. The essay's two
+   companion blocks hold Hogarth and Purl ahoy! and nothing else.
+
+So on Wednesday, adding the crawl's companion block **will fail rule 3** unless
+the same commit also gives the essay a companion entry pointing back at the
+crawl. Two ways to settle it, and Paul's call:
+
+- **Give the essay the entry.** Follows his instruction for a Companions block
+  on the crawl, and the symmetry is real. Suggested entry for the essay:
+
+```html
+      <p><a href="/crawls/dickens-london.html">The Dickens crawl</a><br />Seven stops in order, St Pancras to Southwark, with what each claim is worth beside it.</p>
+```
+
+- **Or use a class the rule does not read**, the way Golden Hind points at the
+  Crossing the Pond hub from a `.also` block. That suits a sideways pointer, and
+  the essay already sends readers to the crawl in prose, which may be the better
+  reader experience than a third card.
+
+Either is defensible. What is not defensible is adding the block on Wednesday
+and discovering the failure on the day.

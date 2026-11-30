@@ -23,12 +23,24 @@
  *    link A. Over every pair that is the same thing as "each piece links every
  *    other piece", and unlike counting a set it needs no list to be kept.
  *
- * Usage: node scripts/check-editorial-layout.mjs [dir]   (default blog/)
+ * Usage: node scripts/check-editorial-layout.mjs [dir...]   (default blog crawls)
+ *
+ * WHY TWO DIRECTORIES. Rule 3 skips a link whose target is outside the scanned
+ * set, so for as long as this ran on blog/ alone a crawl could point at an
+ * essay and the essay was never required to point back. The gap was found on
+ * 30 November 2026 while planning a companion block for the Dickens crawl:
+ * nothing would have caught a one-way link, and the reciprocity would have
+ * rested on somebody remembering a release note. Pass directories explicitly
+ * to narrow it; they are scanned shallowly, as before.
  */
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, basename } from 'node:path';
 
-const ROOT = process.argv.find((a, i) => i > 1 && !a.startsWith('--')) ?? 'blog';
+const given = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const ROOTS = given.length ? given : ['blog', 'crawls'];
+for (const r of ROOTS) {
+  if (!existsSync(r)) { console.error(`✗ no such directory: ${r}`); process.exit(2); }
+}
 
 /* Furniture that must never sit between the headline and the opening line. */
 const FURNITURE = [
@@ -56,7 +68,7 @@ const BLOCK = new RegExp(
   `<(div|p|aside|section)[^>]*class="[^"]*\\b(companion|sibling|series-links|read-next|part|essay-card|arc-cell|path-persona)\\b[^"]*"[^>]*>([\\s\\S]*?)</\\1>`,
   'g');
 
-const pages = [...files(ROOT)];
+const pages = ROOTS.flatMap((r) => [...files(r)]);
 for (const p of pages) {
   const html = readFileSync(p, 'utf8');
   const out = new Set();
