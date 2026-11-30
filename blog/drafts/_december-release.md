@@ -932,3 +932,48 @@ look at a count that drifts away from the catalogue.
 **And the habit that would have caught it.** After running generate-sitemap,
 the first thing to check is the line count, not whether the thing you added is
 in there.
+
+## The hub takes the big tile, 1 December
+
+Paul, 30 November: the hub should be on the shelf at /blog/ and should be the
+big one, with Christmas, Dickens and the Tavern joining Hogarth on the four
+mid-size.
+
+**That layout falls out on its own, because the shelf has no sizes.** Tier in
+`generate-blog-pages.mjs` is position and nothing else: index 0 is `t1`, 1 to 4
+are `t2`, the rest `t3`. Cards are sorted newest first. So once the hub is the
+newest card, the shelf reads hub, then the Tavern, Dickens, Father Christmas
+and Calvert's, then everything else. Old Tom goes to `t3`. That is the cost and
+it is the right one.
+
+**Why it is not there already.** The shelf is built from cards, and the hub has
+never been one. Crossing the Pond is the same: absent rather than excluded,
+which is why neither hub appears. Nothing needs changing in the script.
+
+**The trap, and it will look like a bug.** Four things carry 1 December: the
+hub and the three pieces. `collectCards` sorts on `iso` alone, and equal dates
+keep the order they were read, which is the order they sit in
+`_data/blog-archive.json`. **So the hub has to be the first of those four in
+that file**, or one of the pieces takes the big tile and which one is luck.
+
+**Sequence, at the END of the day and not the start.** The hub cannot go on the
+front page before the three are live, or the largest tile on the site points at
+a page whose links are 404.
+
+1. Publish the three, in order, with everything in the rule 3 ledger above.
+2. Remove the hub's `noindex, nofollow` line.
+3. `node scripts/generate-sitemap.mjs`, and add the feed entry, the way
+   the-crossings sits in both. **Read the diff:** that script moved 693 lines
+   last time it was run for one URL.
+4. Put the hub's card into `_data/blog-archive.json` as the first of the four
+   1 December entries:
+
+```json
+{"href":"a-dickensian-christmas.html","iso":"2026-12-01","html":"<li>\n        <a href=\"a-dickensian-christmas.html\" class=\"post\">\n          <div class=\"post-date essay\">1 December 2026 &middot; Series</div>\n          <div class=\"post-title\">A Dickensian Christmas</div>\n          <div class=\"post-excerpt\">Three pieces on what Dickens&rsquo;s London drank at Christmas, and one Wrexham cask that got a name of its own.</div>\n          <div class=\"post-read\">Read the series &rarr;</div>\n        </a>\n      </li>"}
+```
+
+5. `node scripts/build-blog-tiles.mjs` so the hub's cover has its 960, 480 and
+   240 cuts, then `node scripts/generate-blog-pages.mjs`.
+6. Check the shelf: the first tile should be `t1` and the hub. If a piece has
+   it instead, the tie went the wrong way and the fix is the order of those
+   four lines in the corpus, not the script.
