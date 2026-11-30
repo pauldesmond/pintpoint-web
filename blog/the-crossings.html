@@ -59,6 +59,20 @@
       color: var(--ink); margin-right: 0.15em;
     }
     body .content .part h3 { margin-top: 0; }
+    /* The covers, shown the way /blog/ shows its shelf rather than the way a
+       post shows a picture: a listing, not a reading context. Tiles from
+       blog/images/tiles, never the 1254 original. */
+    body .content .part { display: grid; grid-template-columns: 132px 1fr; gap: 18px; align-items: start; }
+    body .content .part > .cover { display: block; line-height: 0; border: 1px solid var(--rule); }
+    body .content .part > .cover:hover, body .content .part > .cover:focus-visible { border-color: var(--amber-ink); outline: none; }
+    body .content .part > .cover img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+    body .content .part > div > h3 { margin-top: 0; }
+    body .content .part > div > p:last-child { margin-bottom: 0; }
+    @media (max-width: 560px) {
+      body .content .part { grid-template-columns: 1fr; gap: 12px; }
+      body .content .part > .cover { max-width: 180px; }
+    }
+
   </style>
 </head>
 <body>
@@ -82,28 +96,68 @@
     </div>
 
     <div class="part">
-      <h3><span class="when">One &middot;</span> <a href="/blog/fullers-esb-in-america.html">Fuller&rsquo;s ESB in America</a></h3>
+      <a class="cover" href="/blog/fullers-esb-in-america.html" aria-hidden="true" tabindex="-1">
+        <picture>
+          <source type="image/webp" srcset="/blog/images/tiles/fullers-esb-in-america-240.webp 240w, /blog/images/tiles/fullers-esb-in-america-480.webp 480w" sizes="132px" />
+          <img src="/blog/images/tiles/fullers-esb-in-america-240.jpg" srcset="/blog/images/tiles/fullers-esb-in-america-240.jpg 240w, /blog/images/tiles/fullers-esb-in-america-480.jpg 480w" sizes="132px" width="240" height="240" loading="lazy" decoding="async" alt="" />
+        </picture>
+      </a>
+      <div>
+        <h3><span class="when">One &middot;</span> <a href="/blog/fullers-esb-in-america.html">Fuller&rsquo;s ESB in America</a></h3>
       <p>The first pour was at the College Inn in Seattle on 3 November 1987, and the argument that got it there was with the brewery, not the market. Fuller&rsquo;s head brewer did not want ESB bottled, so America got it on draught. John Keeling says ESB is the beer that started John Hall, who wanted Goose Island to be Chicago&rsquo;s Fuller&rsquo;s.</p>
+      </div>
     </div>
 
     <div class="part">
-      <h3><span class="when">Two &middot;</span> <a href="/blog/fullers-yeast-firestone-walker.html">Firestone Walker chose Fuller&rsquo;s yeast</a></h3>
+      <a class="cover" href="/blog/fullers-yeast-firestone-walker.html" aria-hidden="true" tabindex="-1">
+        <picture>
+          <source type="image/webp" srcset="/blog/images/tiles/fullers-yeast-firestone-walker-240.webp 240w, /blog/images/tiles/fullers-yeast-firestone-walker-480.webp 480w" sizes="132px" />
+          <img src="/blog/images/tiles/fullers-yeast-firestone-walker-240.jpg" srcset="/blog/images/tiles/fullers-yeast-firestone-walker-240.jpg 240w, /blog/images/tiles/fullers-yeast-firestone-walker-480.jpg 480w" sizes="132px" width="240" height="240" loading="lazy" decoding="async" alt="" />
+        </picture>
+      </a>
+      <div>
+        <h3><span class="when">Two &middot;</span> <a href="/blog/fullers-yeast-firestone-walker.html">Firestone Walker chose Fuller&rsquo;s yeast</a></h3>
       <p>A London strain went into a Californian fermenting tank and stayed there. David Walker says they picked it over the cleaner Chico yeast because it made the beer they liked best, and Chiswick had sent yeast west before, to a Canadian brewery in 1982.</p>
+      </div>
     </div>
 
     <div class="part">
-      <h3><span class="when">Three &middot;</span> <a href="/blog/a-cider-of-his-own.html">A Cider of His Own</a></h3>
+      <a class="cover" href="/blog/a-cider-of-his-own.html" aria-hidden="true" tabindex="-1">
+        <picture>
+          <source type="image/webp" srcset="/blog/images/tiles/a-cider-of-his-own-240.webp 240w, /blog/images/tiles/a-cider-of-his-own-480.webp 480w" sizes="132px" />
+          <img src="/blog/images/tiles/a-cider-of-his-own-240.jpg" srcset="/blog/images/tiles/a-cider-of-his-own-240.jpg 240w, /blog/images/tiles/a-cider-of-his-own-480.jpg 480w" sizes="132px" width="240" height="240" loading="lazy" decoding="async" alt="" />
+        </picture>
+      </a>
+      <div>
+        <h3><span class="when">Three &middot;</span> <a href="/blog/a-cider-of-his-own.html">A Cider of His Own</a></h3>
       <p>House lost a brand he had built up twice, Fuller&rsquo;s in 1990 and Blackthorn in 1996. He had built ACE in Sonoma before the second one went, out of a pack of cards, with an order he could not yet fill.</p>
+      </div>
     </div>
 
     <div class="part">
-      <h3><span class="when">Four &middot;</span> <a href="/blog/anchor-british-heritage.html">Anchor Brewing&rsquo;s British heritage</a></h3>
+      <a class="cover" href="/blog/anchor-british-heritage.html" aria-hidden="true" tabindex="-1">
+        <picture>
+          <source type="image/webp" srcset="/blog/images/tiles/anchor-british-heritage-240.webp 240w, /blog/images/tiles/anchor-british-heritage-480.webp 480w" sizes="132px" />
+          <img src="/blog/images/tiles/anchor-british-heritage-240.jpg" srcset="/blog/images/tiles/anchor-british-heritage-240.jpg 240w, /blog/images/tiles/anchor-british-heritage-480.jpg 480w" sizes="132px" width="240" height="240" loading="lazy" decoding="async" alt="" />
+        </picture>
+      </a>
+      <div>
+        <h3><span class="when">Four &middot;</span> <a href="/blog/anchor-british-heritage.html">Anchor Brewing&rsquo;s British heritage</a></h3>
       <p>Fritz Maytag came to England in 1975 and went home with British ales in mind, Timothy Taylor&rsquo;s Landlord among them.</p>
+      </div>
     </div>
 
     <div class="part">
-      <h3><span class="when">Five &middot;</span> <a href="/blog/the-return-crossing.html">The Return Crossing</a></h3>
+      <a class="cover" href="/blog/the-return-crossing.html" aria-hidden="true" tabindex="-1">
+        <picture>
+          <source type="image/webp" srcset="/blog/images/tiles/the-return-crossing-240.webp 240w, /blog/images/tiles/the-return-crossing-480.webp 480w" sizes="132px" />
+          <img src="/blog/images/tiles/the-return-crossing-240.jpg" srcset="/blog/images/tiles/the-return-crossing-240.jpg 240w, /blog/images/tiles/the-return-crossing-480.jpg 480w" sizes="132px" width="240" height="240" loading="lazy" decoding="async" alt="" />
+        </picture>
+      </a>
+      <div>
+        <h3><span class="when">Five &middot;</span> <a href="/blog/the-return-crossing.html">The Return Crossing</a></h3>
       <p>Anchor&rsquo;s Liberty Ale reached a British handpump at the White Horse in 1992. From Pale Rider in Sheffield to Jaipur at Thornbridge, here&rsquo;s what British brewers made of American hops.</p>
+      </div>
     </div>
 
     <p class="credit no-end">With thanks to Jeffrey House, whose recollections, papers and corrections run through all five essays.</p>
