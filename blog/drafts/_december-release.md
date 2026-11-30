@@ -784,3 +784,41 @@ stays, which is the standing exception to the no-em-dash rule.
 names the tag and the entity. Tomorrow's three are clean, so it will not
 fire on them. The gap it does not close is a hand edit to a page that is
 already live, which nothing checks.
+
+## Golden Hind, reviewed and one line fixed, 30 November 2026
+
+**Done.** The Big Book factbox claimed more than it showed. It ended "So he
+remembered buying it, and the print record holds no copy before 1974", but
+the only source for the book being in that Boots is Acitelli, and the B&B
+check the same afternoon established there is nothing from McAuliffe himself
+on record saying it. B&B's "has frequently cited" is their own summary inside
+a quotation from their BEER article, with no quote behind it. So the box now
+reads, on Paul's wording, "Acitelli has him picking up Dave Line's The Big
+Book of Brewing in that same Boots, and concedes the problem in his own
+footnote: Amateur Winemaker published it in 1974, and McAuliffe left Scotland
+in 1968", and ends on the dates. The label is "The Big Book of Brewing"
+rather than "The book he remembered buying", which carried the same claim.
+
+**Open, raised as not urgent.** Signpost and commentary lines, each of which
+says what the facts on either side of it have already said:
+
+- "That is not an invented history. That is the actual one, picked up whole."
+- "That is the whole apparatus."
+- "And the reason that kit was on a Scottish shelf at all is a British budget
+  three years earlier."
+- "What followed is the reason there was anything on that shelf in Glasgow."
+- "The dustbin is the detail that gives him away."
+- "So he was not improvising."
+- "Which brings the traffic round."
+
+Several can simply go. The dustbin one is the model for the rest: open on the
+fact instead, "H. E. Bravery's pocket guide of 1965 tells the beginner...".
+
+Two headings are abstract where the piece has something concrete to name:
+"What the name already meant" wants to be "Nova Albion", and "The Brit Book
+of Brewing" wants to be "Sonoma".
+
+One hyphen: "his five year old son" should be "five-year-old" **unless Line
+printed it unhyphenated**, in which case it stays as he had it. That is a
+check against the 1980 text, not a style call.
+
