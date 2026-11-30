@@ -255,10 +255,15 @@ was retired the way the table does it, `web_slug` nulled and
 id moved rather than left on a dead row. The crawl link was repointed
 from `/pubs/red-lion-whitehall-london` to `/pubs/red-lion-london-3`.
 
-**Two things left open.** `former_web_slugs` is read by nothing in
-`pintpoint-web` and nothing found in the app, so the old URL breaks
-rather than redirects; it is set in readiness, not in confidence. And
-the retired row's Places photo at
+**`former_web_slugs` works, tested on the live site.** A grep found no
+consumer in `pintpoint-web` or in the app, so this was first written up
+as set in readiness rather than confidence. That was wrong, and the
+test settles it: `/pubs/red-lion-whitehall-london` returns a 301 to
+`/pubs/red-lion-london-3`. Something outside both repositories reads
+the column, so the retired slug redirects and old shares of the crawl
+link survive. Verify this one by outcome, not by grep.
+
+**One thing left open.** The retired row's Places photo at
 `photos/05ced52b-1ff3-47c6-9682-fbc27d3aca05.jpg` is now orphaned,
 while `v969` keeps a `legacy` photo. Both resolve, so the no-photo rule
 is satisfied either way, but swapping the Places photo onto `v969` is a
