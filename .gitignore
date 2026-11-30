@@ -10,3 +10,11 @@ venue-backlog.html
 
 # Editorial working notes, never published
 research/
+
+# Editorial working notes that must not be published. The site gates
+# /blog/drafts/ behind Cloudflare Access, but this repository is public,
+# so anything committed here is readable by anyone. These stay on disk
+# for the drafts index to read; they are not tracked.
+blog/drafts/_jamaica-coffee-house-sources.md
+blog/drafts/left-field-beer-outreach.md
+blog/drafts/_firkin-info-list-1995-source.md
