@@ -1,7 +1,7 @@
 {
-  "venues_live": 8121,
+  "venues_live": 8126,
   "countries": 82,
-  "beers": 63677,
+  "beers": 63690,
   "generated_at": "2026-11-30",
   "source": "nightly Supabase count via scripts/generate-sitemap.mjs"
 }
