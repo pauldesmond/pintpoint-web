@@ -334,6 +334,52 @@ the comment on the date greps forty lines below already describes, and
 seventy-five published pages carry no `twitter:title`, so this was
 firing on most first publishes.
 
+## The Burton closure, read off the company statement, 30 November 2026
+
+The Father Christmas piece ends on the Albion Brewery, so what it says
+about the closure has to match the primary source. That source is
+Carlsberg Britvic's own newsroom statement of **8 October 2026**, and it
+is thinner than the press coverage:
+
+- It is a **proposal**, not a decision: "it is proposing to close
+  Marston's Brewery in Burton upon Trent, together with its primary
+  logistics operation based at that site, in summer 2027", and the
+  brewery and logistics "are expected to continue to operate during the
+  transition period, while the company works through the detail of the
+  consultation".
+- **It gives no jobs figure at all.** The ~310 figure is trade press, not
+  the company. The Morning Advertiser of 6 November has "approximately
+  310 jobs at risk". The piece therefore says "about three hundred and
+  ten jobs reported at risk", with "reported" doing the attribution.
+- The only brands it names are the retained ones: "Certain priority ale
+  brands, including Hobgoblin, McEwan's and Brooklyn, will remain in the
+  company's multi-beverage portfolio, with the company actively seeking
+  new homes for other cask and regional ale brands."
+- **Draught Bass, Pedigree and Young's are not named anywhere in it.**
+  Note the word "including" in that sentence: the retained list is not
+  exhaustive, so it cannot be used to say any particular beer is being
+  sold. Do not write that Winter Warmer is up for sale.
+- Paul Davies, CEO, on the brands being let go: "smaller ale brands are
+  much loved by select consumers, and we will do everything we can to
+  ensure they thrive under more specialist or local ownership in the
+  future." So the company's own framing is new ownership, not contract
+  brewing. An earlier draft of the sentence said "The cask brands may be
+  contracted out", which is not what the statement says, and has been
+  replaced with "The company says it is seeking new homes for its other
+  cask and regional ale brands."
+
+**A councillor's claim, deliberately not used.** Philip White, a
+Conservative councillor, has been quoted saying Pedigree and Bass "will
+no longer be brewed in Burton". The company has not confirmed it. If that
+ever goes in, it is attributed to him and not stated.
+
+**The page to watch is `blog/bass-pale-ale.html`.** It says twice that
+Draught Bass "is contract-brewed in Burton in a plant Carlsberg owns", at
+"the former Marston's brewery, now under Carlsberg ownership". That is
+still true today and needs no correction yet, but it is the central fact
+on a published page and the closure would make it history. Nobody,
+including the company, has said what happens to Bass.
+
 ## Per piece, at promote
 
 **Written, 29 November 2026.** `scripts/promote-draft.mjs` does the
