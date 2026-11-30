@@ -832,16 +832,22 @@ paragraph so that it opens on the fact, which is the dustbin model.
    heading "Why the kit was there to buy", so the heading now does the
    bridging the sentence was doing. Whole paragraph cut.
 
-**Two things the cuts exposed, neither changed.**
+**Two things the cuts exposed, both then fixed on Paul's word.**
 
 - With the heading at that point now "Sonoma", the back half of that section
   is Dave Line's book rather than Sonoma, and the bridge into it was "Which
   brings the traffic round", which is gone. The Line material may want a
-  heading of its own; "Beer Kits and Brewing" would name the concrete thing
-  the way the other two now do.
-- "H. E. Bravery" now opens two paragraphs three apart in full form. The
-  second is a second mention and wants to be "Bravery's pocket guide of
-  1965". The signpost was hiding it.
+  heading of its own. It has one now, "Beer Kits and Brewing", so three of
+  the five headings name the concrete thing.
+- "H. E. Bravery" opened two paragraphs three apart in full form. The second
+  is a second mention and now reads "Bravery's pocket guide of 1965". The
+  signpost had been hiding it.
+
+**And the recap list went too.** Paul: it only repeats the paragraph above
+it, so that paragraph ends on the sailors' verdict. So the whole of what was
+"That is the whole apparatus. A kit off a shelf, a bin, a coal fire and a
+tasting panel of sailors." is gone, in two passes, which is the pattern worth
+noticing: the signpost and the recap it introduced were one fault, not two.
 
 Two headings are abstract where the piece has something concrete to name:
 "What the name already meant" wants to be "Nova Albion", and "The Brit Book
