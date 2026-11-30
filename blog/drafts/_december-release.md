@@ -242,3 +242,41 @@ Share cards stay `twitter:card=summary`. Paul, 28 November: the square
 card is fine for an X post, it is an attraction to encourage clicks.
 The 1200x628 cards are not a gate and may never be made. The hub card
 is no longer needed at all.
+
+## A Bowl of Smoking Bishop, drafted 30 November 2026
+
+Teed off the Carol and wends to the drink, as asked. The peg is *Ebenezer*,
+Ti West, Johnny Depp, in cinemas from 13 November, 55 per cent against 90 per
+cent from the audience, 32.6 million dollars in the States.
+
+**Not a new front end on the Dickens crawl.** That essay is 2,517 words, has
+been reviewed and keeps its own lede. This is a second piece at 2,309 words,
+and it links across rather than replacing anything. Order and whether the two
+go out together is still open.
+
+**Rule 3 when this publishes.** The companion block points at
+`blog/what-the-dickens-did-he-drink-and-where.html` and at
+`blog/a-cask-christened-father-christmas.html`. Father Christmas already
+carries a Dickens entry and will need a third for this one; the Dickens essay
+needs one too, or `check-editorial-layout` rule 3 fails the moment this lands
+in `blog/`. Add to the Dickens essay's `<div class="companion">`:
+
+```html
+      <p><a href="/blog/a-bowl-of-smoking-bishop.html">A Bowl of Smoking Bishop</a><br />The Carol names seven places and the walking tours point at a dozen. The Royal Exchange they all stop at opened ten months after the book.</p>
+```
+
+and to Father Christmas's:
+
+```html
+      <p><a href="/blog/a-bowl-of-smoking-bishop.html">A Bowl of Smoking Bishop</a><br />Negus, a pot of porter and plenty of beer at Fezziwig&rsquo;s, and a jug of gin and lemons on the Cratchits&rsquo; hob.</p>
+```
+
+**The one open fact.** Old and New London says Moxhay *began* the Hall of
+Commerce in 1830 and also that he opened the news-room two years before the
+Exchange was finished, which cannot both hold against an October 1844 opening.
+The piece rests on the opening, not the start, but the 1830 wants settling.
+
+**No adaptation count anywhere in it.** A number needs a defined set and a
+named source. The 1971 Richard Williams version is the one with a citable
+distinction if we ever want a line of film history, but nothing goes in on
+memory.
