@@ -269,6 +269,23 @@ while `v969` keeps a `legacy` photo. Both resolve, so the no-photo rule
 is satisfied either way, but swapping the Places photo onto `v969` is a
 visible change nobody asked for and is Paul's call.
 
+## The Nag's Head is in the catalogue, 30 November 2026
+
+The Father Christmas piece closes on the pub in the present tense, and
+the pub was not in the catalogue. Added as `nags-head-wrexham`, Untappd
+2246860, Mount Street, enriched on insert with a place id, a scrape and
+a photo on the `photos/pending/` path, which is the normal state for a
+user submission. The piece now links it on the pub's name in the closing
+section, its only venue link. The link checker counts 546 and all
+resolve.
+
+Two things not done. `chain_slug` is left null: the piece says Marston's
+run it, and there is no `marstons` value anywhere in the vocabulary, so
+tagging it would mint a new chain term. And the catalogue name is "Nags
+Head" from Untappd while the piece writes "Nag's Head" throughout, which
+is the historic form and should stay; the link text does not have to
+match the row.
+
 ## Per piece, at promote
 
 **Written, 29 November 2026.** `scripts/promote-draft.mjs` does the
