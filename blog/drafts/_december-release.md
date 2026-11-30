@@ -749,3 +749,35 @@ sentence is ever cut the crawl loses its route back and no guard will say a
 word. Paul, 30 November, on accepting that trade: keep it.
 
 
+
+## Held until after the run, 30 November 2026
+
+Two notes on the published Calvert's piece, raised the afternoon it went
+out and explicitly not urgent. Do them after 1 December, not before.
+
+1. The factbox's last sentence, "so this piece does not claim to settle
+   it", is the piece talking about itself. "The plate gives us four
+   letters and a plank" already does that work, so the sentence can stop
+   there.
+2. The factbox heading "What the catalogue says, and why it matters" has
+   a signpost on the end of it. "What the catalogue says" is enough.
+
+## Share meta carries characters, not entity names, 30 November 2026
+
+A pasted link to Calvert's Best showed its title as `Calvert&rsquo;s
+Best`. The `og:` and `twitter:` tags are read by link-preview scrapers
+rather than by a browser's HTML parser, and at least one of them does not
+decode a named entity, so the name shows where the apostrophe should be.
+
+Thirty-one files carried one in a share title, description or image alt:
+twenty-one blog pages, six crawls and four drafts. All now carry the
+character. Only `&amp;`, `&lt;`, `&gt;` and `&quot;` are left as names,
+because HTML syntax needs them, and `&amp;` is the one that actually
+occurs. **Article bodies were not touched**: inside the page the entities
+go through a parser and are correct, and the `&mdash;` in a `<title>`
+stays, which is the standing exception to the no-em-dash rule.
+
+`promote-draft.mjs` now refuses a draft whose share meta carries one, and
+names the tag and the entity. Tomorrow's three are clean, so it will not
+fire on them. The gap it does not close is a hand edit to a page that is
+already live, which nothing checks.
