@@ -131,6 +131,20 @@ if (ogImage) {
 const altGiven = opt('alt') ?? grab(/<meta property="og:image:alt" content="([^"]*)"/);
 if (!altGiven) problems.push('no og:image:alt. Pass --alt "..." : a screen reader reads it and it is words only you can write');
 
+/* A NAMED ENTITY IN THE SHARE META PASTES AS ITSELF. The head's og: and
+   twitter: tags are read by scrapers, not by a browser's HTML parser, and
+   Telegram at least does not decode &rsquo;, so a link to Calvert's Best
+   pasted into a chat as "Calvert&rsquo;s Best" on 30 November 2026. The
+   characters belong there unescaped: 31 files were swept that day. Only the
+   four that HTML syntax needs may stay, and &amp; is the one that really
+   occurs. Prose in the body is untouched by this: there the entities are read
+   by a parser and are correct. */
+const BAD_ENTITY = /&(?!amp;|lt;|gt;|quot;)[a-z]+;|&#\d+;/i;
+for (const m of html.matchAll(/<meta\s+(?:property|name)="((?:og:|twitter:)[a-z:]+|description)"\s+content="([^"]*)"/g)) {
+  const hit = m[2].match(BAD_ENTITY);
+  if (hit) problems.push(`${m[1]} carries ${hit[0]}, which a link preview shows as itself.\n     Put the character in unescaped. Everything but &amp;, &lt;, &gt; and &quot; belongs as the character.`);
+}
+
 /* The canonical is taken from the draft and only has blog/drafts/ removed, so
    a draft whose canonical names a different slug would publish pointing at
    another page, which hands our ranking to it and looks like nothing at all on
