@@ -188,6 +188,82 @@ EC3V 9AE for Castle Court and EC4A 2BP for the Cheshire Cheese, against
 the 9DL and 2BU the pubs publish. A walker needs the street; the
 postcode is a fight not worth having on that page.
 
+## The Red Lion, Parliament Street, 30 November 2026
+
+Three links came in: the London Remembers page for the Dickens bust,
+the pub's own history page, and a Layers of London record by Damian
+King, pasted in because Layers serves us zero characters.
+
+**What is sourced.** King's three checkable facts stand, and Matz,
+*Dickensian Inns & Taverns*, 1922, chapter nine, pages 150 to 151,
+corroborates them independently: the house was "the Red Lion at 48
+Parliament Street, and is situated at the corner of Derby Street", the
+one Dickens entered "was demolished in 1899", and the replacement
+"keeps its red lion rampant as a sign, and has a bust of the novelist,
+standing within a niche in the front of the building as a hall-mark of
+its Dickensian association". The crawl stop now carries that last
+clause attributed to Matz, so the bust is sourced rather than asserted.
+
+**No founding date is printed anywhere.** The pub's page says a
+medieval tavern on the site "known in 1434 as the Hopping Hall", its
+own plaque says 1435, and King says the pub was established around
+1749. All three are unsourced and two of them are the same page
+disagreeing with itself. Matz gives no founding date. The Dickens
+interest is 1824, so nothing is lost by printing none.
+
+**King's "widely regretted in the press" is left out.** Matz does not
+say it, the paste ended on a cut-off asterisk, and we have no
+newspaper archive. If anyone checks the 1899 press it can go in
+attributed to him.
+
+**What the secondary pages get wrong.** The pub quotes the landlady as
+"admiring as well as compassionate", which is the *Copperfield*
+wording, while telling the reader it is the life; the fragment has
+"half admiring and half compassionate, but all womanly and good". The
+pub also says Dickens "became a regular visitor", where the fragment
+describes one evening, on an errand for his father, walking back to the
+borough over Westminster Bridge. London Remembers has it inverted,
+putting David Copperfield at Parliament Street, an address only
+Dickens's own account gives.
+
+**The crawl stop had inherited an elision from Matz.** Matz quotes the
+*Copperfield* money-back wording and then says the incident "actually
+occurred to Dickens himself... in his own words, recorded in Forster's
+*Life*", without noting that the money back is not in Forster. Our stop
+said the same. It now reads "His own version is plainer: the ale has no
+name, it costs twopence, and he gets the kiss but not his money back."
+
+## The Red Lion in the catalogue, settled 30 November 2026
+
+The catalogue held 48 Parliament Street twice. `v969`, seeded March,
+Untappd 85149, rating 4.2, clean scrape 26 November, no place id. And a
+second row created 28 November by `dickens-crawl-2026-11`, Untappd
+20428, with a Places photo and a Google place id, almost certainly
+added because `v969` had no place id for the add path to match on. A
+live case for the place id uniqueness job.
+
+**`v969` survives**, on evidence rather than seniority. Both Untappd
+venues are real and live, so Untappd carries the duplicate too, but
+20428's page shows one check-in, id 267068, from around 2011, while
+85149 shows nine with ids around 1.618 billion. The regulars use 85149.
+
+What was done: `v969` took the place id, `chain_slug` `fullers`, which
+neither row had although the pub is a Fuller's house, and
+`former_web_slugs` `["red-lion-whitehall-london"]`. The 28 November row
+was retired the way the table does it, `web_slug` nulled and
+`deleted_at` set, with the reasoning in `deleted_reason`, and its place
+id moved rather than left on a dead row. The crawl link was repointed
+from `/pubs/red-lion-whitehall-london` to `/pubs/red-lion-london-3`.
+
+**Two things left open.** `former_web_slugs` is read by nothing in
+`pintpoint-web` and nothing found in the app, so the old URL breaks
+rather than redirects; it is set in readiness, not in confidence. And
+the retired row's Places photo at
+`photos/05ced52b-1ff3-47c6-9682-fbc27d3aca05.jpg` is now orphaned,
+while `v969` keeps a `legacy` photo. Both resolve, so the no-photo rule
+is satisfied either way, but swapping the Places photo onto `v969` is a
+visible change nobody asked for and is Paul's call.
+
 ## Per piece, at promote
 
 **Written, 29 November 2026.** `scripts/promote-draft.mjs` does the
@@ -282,6 +358,24 @@ The piece rests on the opening, not the start, but the 1830 wants settling.
 named source. The 1971 Richard Williams version is the one with a citable
 distinction if we ever want a line of film history, but nothing goes in on
 memory.
+
+**The Copperfield paragraph went in, 30 November.** Placed after the
+Fezziwig paragraph, on Paul's wording, as the essay's best evidence: in
+the novel the beer has a name and the house has no address, in the
+fragment the house has an address and the beer has no name. The two
+quotations and the four differences are documented in the piece's own
+draft note, including why a shorter quotation welding Dickens's dash
+into a comma was rejected.
+
+**The Swan and the Lion is held for a Copperfield piece.** Four pages
+earlier in the same chapter, the novel's "called the Lion, or the Lion
+and something else that I have forgotten" is the fragment's "the Swan,
+if I remember right, or the Swan and something else that I have
+forgotten". Describe that case as the name changing and the forgetting
+kept. It is **not** an address being removed: the drink, bread and
+cheese and a glass of beer, is identical in both versions. Two cases in
+one chapter open that essay; both in the Carol piece would turn its
+argument into a list.
 
 ## Cross-page linking, reviewed 30 November 2026
 
