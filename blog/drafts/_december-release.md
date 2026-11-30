@@ -750,17 +750,20 @@ word. Paul, 30 November, on accepting that trade: keep it.
 
 
 
-## Held until after the run, 30 November 2026
+## Two trims to the Calvert's factbox, done 30 November 2026
 
-Two notes on the published Calvert's piece, raised the afternoon it went
-out and explicitly not urgent. Do them after 1 December, not before.
+Raised the afternoon the piece went out as not urgent, then called for the
+same evening. Both done.
 
-1. The factbox's last sentence, "so this piece does not claim to settle
-   it", is the piece talking about itself. "The plate gives us four
-   letters and a plank" already does that work, so the sentence can stop
-   there.
-2. The factbox heading "What the catalogue says, and why it matters" has
-   a signpost on the end of it. "What the catalogue says" is enough.
+1. The last sentence lost "so this piece does not claim to settle it",
+   which was the piece talking about itself. It now ends "The plate gives
+   us four letters and a plank", which already does that work.
+2. The heading lost its signpost: "What the catalogue says, and why it
+   matters" is now "What the catalogue says".
+
+Worth keeping in mind for the next factbox: the same two habits, a label
+that explains why the box is there and a closing sentence that stands back
+from the argument, are easy to write and read as hedging.
 
 ## Share meta carries characters, not entity names, 30 November 2026
 
