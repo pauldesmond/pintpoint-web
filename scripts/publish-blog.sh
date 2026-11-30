@@ -229,8 +229,15 @@ echo
 #
 #     It has to be right BEFORE the first share: X keeps what it found on its
 #     first fetch, and the only way back is a repost with ?v=2.
-OG_TITLE=$(grep -o 'property="og:title" content="[^"]*"' "${POST_FILE}" | head -1 | sed 's/.*content="//;s/"$//')
-TW_TITLE=$(grep -o 'name="twitter:title" content="[^"]*"' "${POST_FILE}" | head -1 | sed 's/.*content="//;s/"$//')
+#     The `|| true` on both is load-bearing, the same trap as the date greps
+#     below. A page with no twitter:title makes grep exit 1, pipefail carries
+#     that out of the pipeline, and set -e aborts the whole script right here,
+#     after "Guards passed" and before anything else prints. Nothing is
+#     committed and nothing says why. Thirty-four of the seventy-five published
+#     pages carry no twitter:title, so this fired on most first publishes.
+#     Found publishing Old Tom on 30 November 2026.
+OG_TITLE=$(grep -o 'property="og:title" content="[^"]*"' "${POST_FILE}" | head -1 | sed 's/.*content="//;s/"$//' || true)
+TW_TITLE=$(grep -o 'name="twitter:title" content="[^"]*"' "${POST_FILE}" | head -1 | sed 's/.*content="//;s/"$//' || true)
 if [[ -z "${TW_TITLE}" || "${TW_TITLE}" == "${OG_TITLE}" ]]; then
   echo "⚠️  twitter:title is $( [[ -z "${TW_TITLE}" ]] && echo "not set" || echo "the same as og:title" )."
   echo "   If this card's art carries the headline, X will print it twice. Give"

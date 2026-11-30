@@ -39,7 +39,6 @@ const RELEASED = new Map([
   ['dickens', 'what-the-dickens-did-he-drink-and-where'],
   ['hogarth', 'calverts-best-in-hogarths-beer-street'],
   ['xmas',   'a-cask-christened-father-christmas'],
-  ['oldtom', 'old-tom-strong-ale-sweet-gin-and-a-cat'],
   ['bishop', 'the-melancholy-tavern'],   // URL kept from the earlier title; already shared
 ]);
 
