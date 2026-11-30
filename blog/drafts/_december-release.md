@@ -282,3 +282,63 @@ The piece rests on the opening, not the start, but the 1830 wants settling.
 named source. The 1971 Richard Williams version is the one with a citable
 distinction if we ever want a line of film history, but nothing goes in on
 memory.
+
+## Cross-page linking, reviewed 30 November 2026
+
+Three pages were read together: the crawl at `crawls/dickens-london.html`
+(live, `index,follow`), the essay draft, and The Melancholy Tavern draft. The
+facts agreed. The linking did not, and most of it **cannot be fixed yet
+because the targets are not published**.
+
+Done on 30 November, because the target was already live:
+
+- The Melancholy Tavern now links the crawl, on the George & Vulture sentence.
+
+**Held until the essay publishes (Wed 2 Dec).** Add a companion block at the
+foot of `crawls/dickens-london.html`, in the same commit as the crawl's
+restored essay paragraph:
+
+```html
+    <div class="companion">
+      <b>Companions</b>
+      <p><a href="/blog/what-the-dickens-did-he-drink-and-where.html">What the Dickens Did He Drink, and Where?</a><br />The long version of this walk, with the quotations and what was cut for want of a source.</p>
+    </div>
+```
+
+**Held until The Melancholy Tavern publishes.** Two more, both in the same
+commit as that promote:
+
+1. A second entry in the crawl's companion block:
+
+```html
+      <p><a href="/blog/the-melancholy-tavern.html">The Melancholy Tavern</a><br />Dickens never names the tavern where Scrooge eats, and the City has been pointing at one for a century and a half.</p>
+```
+
+2. The essay's own companion block gains the Tavern. Paul, 30 November: Ball
+   Court is the natural hook, because the essay already covers the George &
+   Vulture in the next alley.
+
+```html
+      <p><a href="/blog/the-melancholy-tavern.html">The Melancholy Tavern</a><br />Simpson&rsquo;s in Ball Court is a few yards from the George &amp; Vulture, and is the usual candidate for Scrooge&rsquo;s melancholy tavern. The case for it is thinner than the walk suggests.</p>
+```
+
+**Optional, offered and not taken yet.** A line under the crawl's George &
+Vulture stop saying Simpson's is a few yards away in Ball Court and is the
+usual candidate for Scrooge's tavern, linking the Tavern piece. It sends the
+walk there without adding a stop. Also held until that piece is live.
+
+**Note on the guard.** `check-editorial-layout.mjs` takes a root and skips
+subdirectories, defaulting to `blog`, so it does **not** scan `crawls/`. A
+companion block on the crawl therefore creates no rule 3 failure, which is why
+the reciprocity above is an editorial decision rather than something the guard
+will catch. The essays must still link back, or a reader reaches a dead end.
+
+Consistency fixes made the same day across all three pages: the pubs are now
+spelled as their own signs and our catalogue have them, **George & Vulture**
+and **Lamb & Flag**, everywhere; Matz wrote two books, so the essay says
+"books"; the essay's Pickwick line no longer has the Nag's Head tapping the
+cask, because the advert proves only the advertising and Pickwick (1836-37)
+predates Wrexham (1858); the Tavern's George & Vulture line now says "a named
+connection rather than a guessed one", so it cannot be read as a claim that
+Dickens drank there; and the crawl has lost "The walk no longer starts at the
+George and Vulture", which described an edit rather than the walk.
