@@ -383,17 +383,89 @@ including the company, has said what happens to Bass.
 ## Rule 3 on 1 December, all of it, in one place
 
 Three pieces publish and every companion set has to close both ways in
-the same commit as its promote. Checking after is how today went: Old Tom
-and Calvert's each went out with a one-way link and the guard caught it
-afterwards.
+the same commit as its promote. Checking after is how 30 November went:
+Old Tom and Calvert's each went out with a one-way link and the guard
+caught it afterwards.
 
-**Nothing currently links to The Melancholy Tavern.** Its own block
-points at Dickens and at Father Christmas, and neither points back, so
-the Tavern fails rule 3 twice the moment it lands unless both gain an
-entry. Add to the Dickens essay's `<div class="companion">`:
+**Proved by simulation, 30 November, not by reading the files.** The live
+`blog/` and `crawls/` were copied to a scratch directory, the three drafts
+dropped in with the noindex stripped the way `promote-draft` strips it, and
+the guard run at each stage. Neither grep nor `--dry-run` tells you this: a
+draft in `blog/drafts/` is invisible to the guard, and a noindex page is
+exempt as a source, so every obligation below is dormant until the file
+moves. The counts are what the guard printed.
+
+### Step 1, Father Christmas
+
+**Strip** its own Dickens entry. `promote-draft` refuses the page otherwise,
+because Dickens is not live yet.
+
+**Add, same commit:** the Father Christmas entry to
+`blog/winter-is-not-christmas.html`'s companion block. Markup is in "Rule 3
+on the day Father Christmas publishes" above. It was added once on a working
+branch and lost when that branch was thrown away; the instruction survived,
+the edit did not.
+
+Guard: **eleven** without the Winter entry, **ten** with it.
+
+### Step 2, the Dickens essay
+
+**Nothing to strip.** Both companion targets are live, and so are its prose
+links to Father Christmas and the crawl, once step 1 has published.
+
+**Add, same commit, two entries, not one.**
+
+1. Calvert's gets its whole second companion block back, and the one-word
+   prose link with it. Both are in "The run was reordered" above.
+
+2. **`blog/hot-beer.html` needs a Dickens entry, and nobody had written that
+   down.** The essay's second companion block points at Purl ahoy!; Purl
+   ahoy! points at Old Tom and Winter and not back. Add to its
+   `<div class="companion">`:
 
 ```html
-      <p><a href="/blog/the-melancholy-tavern.html">The Melancholy Tavern</a><br />A Christmas Carol never names the tavern where Scrooge eats, and never places the counting house either. What it names, repeatedly, is the drink.</p>
+      <p><a href="/blog/what-the-dickens-did-he-drink-and-where.html">What the Dickens Did He Drink, and Where?</a><br />Dickens put purl in <em>Our Mutual Friend</em> and a mighty bowl of wassail in <em>Pickwick</em>. What he drank himself is barely recorded, and the five London pubs that claim him rest on thinner ground than that.</p>
+```
+
+Guard: **twelve** with neither, **ten** with both.
+
+**The Father Christmas gap here is real, and the guard will not mention it.**
+Step 1 strips Father Christmas's Dickens entry, so the obvious question on the
+night is whether step 2 puts it back. Rule 3 does not ask for it: the essay
+links Father Christmas from an ordinary paragraph, the Dingley Dell sentence,
+and rule 3 reads only links inside a block whose class it knows. The
+simulation named no failure for Father Christmas when the essay landed.
+
+So it is an editorial call, with one trap in it. **Restoring that entry on its
+own takes the guard to eleven**, because it would then point at a page whose
+block does not point back. Two coherent choices:
+
+- **Leave it out.** Ten throughout. A reader of Father Christmas is offered
+  Winter, and after step 3 the Tavern, and reaches Dickens through the Tavern.
+- **Restore it as a pair** in step 2's commit: Father Christmas's Dickens
+  entry back, and a new Father Christmas entry in the essay's block.
+  Recommended, because this is the Christmas pairing and the Fezziwig entry is
+  already written. The essay's half:
+
+```html
+      <p><a href="/blog/a-cask-christened-father-christmas.html">A Cask Christened Father Christmas</a><br />Dingley Dell&rsquo;s mighty bowl of wassail is served on Christmas Eve, which is also the night a Wrexham landlady advertised for the tapping of a cask she had named.</p>
+```
+
+Not settled. Decide before the commit, not during it.
+
+### Step 3, The Melancholy Tavern
+
+**Nothing to strip:** both its targets are live by then.
+
+**Nothing currently links to the Tavern at all**, so it fails rule 3 twice on
+landing unless both of these go in the same commit.
+
+To the Dickens essay's `<div class="companion">`, Paul's wording of 30
+November, because Ball Court is the natural hook and the essay already covers
+the George & Vulture in the next alley:
+
+```html
+      <p><a href="/blog/the-melancholy-tavern.html">The Melancholy Tavern</a><br />Simpson&rsquo;s in Ball Court is a few yards from the George &amp; Vulture, and is the usual candidate for Scrooge&rsquo;s melancholy tavern. The case for it is thinner than the walk suggests.</p>
 ```
 
 And to Father Christmas's:
@@ -402,15 +474,20 @@ And to Father Christmas's:
       <p><a href="/blog/the-melancholy-tavern.html">The Melancholy Tavern</a><br />Dickens names the beer at Fezziwig&rsquo;s and the bowl Scrooge offers Bob, and never the tavern where Scrooge takes his dinner.</p>
 ```
 
-**Winter is not Christmas still needs its Father Christmas entry.** The
-markup is in the Rule 3 section further down. It was added once, on a
-working branch, and lost when that branch was thrown away on 30
-November; the instruction is the thing that survived, not the edit.
+Guard: **twelve** with neither, **ten** with both.
+
+Not rule 3, same commit: the crawl's `.also` block gains its Tavern entry,
+which is in "The layout guard now scans crawls/ too" below.
+
+### Standing
 
 **The label is singular.** `<b>Companion</b>`, whatever the entry count.
-All twelve published pages carrying a block use the singular. Father
-Christmas and the Tavern both drifted back to the plural when that same
-branch went, and are set right again.
+Twenty-five pages in `blog/` and `crawls/` carry a `.companion` block;
+thirteen use the bare label and every one of them is singular, the rest
+carrying older wordings (`Companion essays:`, `Companion pieces:`, `The
+Unholy Trinity`). `<b>Companions</b>` now appears nowhere in `blog/` or
+`crawls/`. Father Christmas and the Tavern both drifted back to the plural
+when that working branch went, and are set right again.
 
 **Run the guard before each promote, not after.**
 
@@ -418,8 +495,8 @@ branch went, and are set right again.
 node scripts/check-editorial-layout.mjs | grep -c "rule 3"
 ```
 
-Ten is the standing number of pre-existing failures. Eleven means the
-piece about to go out has a one-way link in it.
+Ten is the standing number of pre-existing failures. Eleven means the piece
+about to go out has a one-way link in it.
 
 ## Per piece, at promote
 
@@ -545,6 +622,12 @@ Done on 30 November, because the target was already live:
 
 - The Melancholy Tavern now links the crawl, on the George & Vulture sentence.
 
+**Superseded.** The date is wrong, the essay publishes on 1 December, and
+the block is wrong too: settled later the same day as an `.also` block in the
+crawl's own tokens, not a companion one. Markup and CSS are in "The layout
+guard now scans crawls/ too" below. The block beneath is kept only to show
+what was replaced; do not paste it.
+
 **Held until the essay publishes (Wed 2 Dec).** Add a companion block at the
 foot of `crawls/dickens-london.html`, in the same commit as the crawl's
 restored essay paragraph:
@@ -559,7 +642,8 @@ restored essay paragraph:
 **Held until The Melancholy Tavern publishes.** Two more, both in the same
 commit as that promote:
 
-1. A second entry in the crawl's companion block:
+1. A second entry in the crawl's block, which is the `.also` block below,
+   not a companion one:
 
 ```html
       <p><a href="/blog/the-melancholy-tavern.html">The Melancholy Tavern</a><br />Dickens never names the tavern where Scrooge eats, and the City has been pointing at one for a century and a half.</p>
@@ -567,7 +651,8 @@ commit as that promote:
 
 2. The essay's own companion block gains the Tavern. Paul, 30 November: Ball
    Court is the natural hook, because the essay already covers the George &
-   Vulture in the next alley.
+   Vulture in the next alley. This is the entry the step 3 ledger
+   above uses; paste it from there.
 
 ```html
       <p><a href="/blog/the-melancholy-tavern.html">The Melancholy Tavern</a><br />Simpson&rsquo;s in Ball Court is a few yards from the George &amp; Vulture, and is the usual candidate for Scrooge&rsquo;s melancholy tavern. The case for it is thinner than the walk suggests.</p>
@@ -578,11 +663,11 @@ Vulture stop saying Simpson's is a few yards away in Ball Court and is the
 usual candidate for Scrooge's tavern, linking the Tavern piece. It sends the
 walk there without adding a stop. Also held until that piece is live.
 
-**Note on the guard.** `check-editorial-layout.mjs` takes a root and skips
-subdirectories, defaulting to `blog`, so it does **not** scan `crawls/`. A
-companion block on the crawl therefore creates no rule 3 failure, which is why
-the reciprocity above is an editorial decision rather than something the guard
-will catch. The essays must still link back, or a reader reaches a dead end.
+**Note on the guard, superseded the same day.** It said the guard does not
+scan `crawls/`. It does now, by default, and the next section is the fix. What
+still holds: rule 3 reads only a block whose class it knows, so an `.also`
+block on the crawl creates no obligation either way, and the essays must link
+back because a reader needs the route, not because a guard will say so.
 
 Consistency fixes made the same day across all three pages: the pubs are now
 spelled as their own signs and our catalogue have them, **George & Vulture**
