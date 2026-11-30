@@ -799,8 +799,9 @@ footnote: Amateur Winemaker published it in 1974, and McAuliffe left Scotland
 in 1968", and ends on the dates. The label is "The Big Book of Brewing"
 rather than "The book he remembered buying", which carried the same claim.
 
-**Open, raised as not urgent.** Signpost and commentary lines, each of which
-says what the facts on either side of it have already said:
+**Also done, the same evening, on Paul's word.** Signpost and commentary
+lines, each of which said what the facts on either side of it had already
+said:
 
 - "That is not an invented history. That is the actual one, picked up whole."
 - "That is the whole apparatus."
@@ -811,8 +812,36 @@ says what the facts on either side of it have already said:
 - "So he was not improvising."
 - "Which brings the traffic round."
 
-Several can simply go. The dustbin one is the model for the rest: open on the
-fact instead, "H. E. Bravery's pocket guide of 1965 tells the beginner...".
+All seven went. Four were cut whole, three were cut from the head of a
+paragraph so that it opens on the fact, which is the dustbin model.
+
+**Three judgement calls inside those cuts, worth knowing about.**
+
+1. "So he was not improvising" could not simply go, because the sentence
+   after it begins "He was doing what a British beginner in 1966 was told
+   to do", and the nearest preceding subject is Bravery's pocket guide, not
+   McAuliffe. Cutting the signpost would have pointed the pronoun at the
+   wrong man. It now reads "McAuliffe was doing what a British beginner...".
+2. "That is the whole apparatus" was cut and the list after it kept, so the
+   paragraph is now just "A kit off a shelf, a bin, a coal fire and a
+   tasting panel of sailors." That list is itself a recap of the paragraph
+   above it, where all four things already happen, so it may want to go too.
+   Left standing because the cut asked for was the sentence.
+3. "And the reason that kit was on a Scottish shelf at all is a British
+   budget three years earlier" was the paragraph immediately before the
+   heading "Why the kit was there to buy", so the heading now does the
+   bridging the sentence was doing. Whole paragraph cut.
+
+**Two things the cuts exposed, neither changed.**
+
+- With the heading at that point now "Sonoma", the back half of that section
+  is Dave Line's book rather than Sonoma, and the bridge into it was "Which
+  brings the traffic round", which is gone. The Line material may want a
+  heading of its own; "Beer Kits and Brewing" would name the concrete thing
+  the way the other two now do.
+- "H. E. Bravery" now opens two paragraphs three apart in full form. The
+  second is a second mention and wants to be "Bravery's pocket guide of
+  1965". The signpost was hiding it.
 
 Two headings are abstract where the piece has something concrete to name:
 "What the name already meant" wants to be "Nova Albion", and "The Brit Book
