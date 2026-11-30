@@ -245,9 +245,11 @@ is no longer needed at all.
 
 ## The Melancholy Tavern, drafted 30 November 2026
 
-Teed off the Carol and wends to the drink, as asked. The peg is *Ebenezer*,
-Ti West, Johnny Depp, in cinemas from 13 November, 55 per cent against 90 per
-cent from the audience, 32.6 million dollars in the States.
+Teed off the Carol and wends to the drink, as asked. **The film peg was cut on
+30 November** and nothing in the piece is time-bound any more, so it no longer
+has to run while *Ebenezer* is in cinemas. Retitled The Melancholy Tavern the
+same day; the reading copy stays at `/r/bishop/` because that URL was shared
+under the old title.
 
 **Not a new front end on the Dickens crawl.** That essay is 2,517 words, has
 been reviewed and keeps its own lede. This is a second piece at 2,309 words,
