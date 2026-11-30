@@ -380,6 +380,47 @@ still true today and needs no correction yet, but it is the central fact
 on a published page and the closure would make it history. Nobody,
 including the company, has said what happens to Bass.
 
+## Rule 3 on 1 December, all of it, in one place
+
+Three pieces publish and every companion set has to close both ways in
+the same commit as its promote. Checking after is how today went: Old Tom
+and Calvert's each went out with a one-way link and the guard caught it
+afterwards.
+
+**Nothing currently links to The Melancholy Tavern.** Its own block
+points at Dickens and at Father Christmas, and neither points back, so
+the Tavern fails rule 3 twice the moment it lands unless both gain an
+entry. Add to the Dickens essay's `<div class="companion">`:
+
+```html
+      <p><a href="/blog/the-melancholy-tavern.html">The Melancholy Tavern</a><br />A Christmas Carol never names the tavern where Scrooge eats, and never places the counting house either. What it names, repeatedly, is the drink.</p>
+```
+
+And to Father Christmas's:
+
+```html
+      <p><a href="/blog/the-melancholy-tavern.html">The Melancholy Tavern</a><br />Dickens names the beer at Fezziwig&rsquo;s and the bowl Scrooge offers Bob, and never the tavern where Scrooge takes his dinner.</p>
+```
+
+**Winter is not Christmas still needs its Father Christmas entry.** The
+markup is in the Rule 3 section further down. It was added once, on a
+working branch, and lost when that branch was thrown away on 30
+November; the instruction is the thing that survived, not the edit.
+
+**The label is singular.** `<b>Companion</b>`, whatever the entry count.
+All twelve published pages carrying a block use the singular. Father
+Christmas and the Tavern both drifted back to the plural when that same
+branch went, and are set right again.
+
+**Run the guard before each promote, not after.**
+
+```
+node scripts/check-editorial-layout.mjs | grep -c "rule 3"
+```
+
+Ten is the standing number of pre-existing failures. Eleven means the
+piece about to go out has a one-way link in it.
+
 ## Per piece, at promote
 
 **Written, 29 November 2026.** `scripts/promote-draft.mjs` does the
