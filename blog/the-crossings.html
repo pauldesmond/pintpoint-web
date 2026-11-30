@@ -73,6 +73,33 @@
       body .content .part > .cover { max-width: 180px; }
     }
 
+  
+    /* Long-press a cover to see the art at its own size, the same gesture the
+       shelf on /blog/ uses. The tiles are cut small enough to recognise a
+       cover and not to read one, and the lettering is half the point of
+       these. The callout has to go or iOS answers the press with its own
+       share sheet first. */
+    body .content .part > .cover { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+    .tile-zoom { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center;
+      justify-content: center; padding: 20px; background: rgba(12, 10, 8, .94); cursor: zoom-out; }
+    .tile-zoom[hidden] { display: none; }
+    /* The box is sized, not the picture. The tile's own cut goes in first and
+       the full one replaces it, and both are the same shape (sips -Z keeps the
+       ratio), so fixing the width means the swap changes sharpness and nothing
+       else. Sizing the img instead made it open at the cut's own 240px and
+       then jump. Every rule here also has to out-specify pintpress-feature.css,
+       which styles figures for articles: a caption rule with a top border, an
+       img rule at width 100% with an outline, and a float:right above 1000px
+       that would have put this overlay in a narrow right-hand column. */
+    .tile-zoom figure { margin: 0; float: none; width: min(94vw, 84vh, 1100px);
+      display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .tile-zoom figure img { display: block; width: 100%; height: auto; max-height: 84vh;
+      outline: none; border: 1px solid rgba(255, 255, 255, .22); }
+    .tile-zoom figcaption { margin: 0; padding: 0; border-top: 0; font-family: var(--sans);
+      font-size: .78rem; letter-spacing: .04em; color: rgba(255, 255, 255, .82);
+      text-align: center; max-width: 46ch; line-height: 1.5; }
+    .tile-zoom .dismiss { display: block; margin-top: 2px; font-size: .68rem; letter-spacing: .12em;
+      text-transform: uppercase; color: rgba(255, 255, 255, .5); }
   </style>
 </head>
 <body>
@@ -96,7 +123,7 @@
     </div>
 
     <div class="part">
-      <a class="cover" href="/blog/fullers-esb-in-america.html" aria-hidden="true" tabindex="-1">
+      <a class="cover" href="/blog/fullers-esb-in-america.html" data-full="/blog/images/fullers-esb-in-america.jpg" aria-label="Fuller&rsquo;s ESB in America" aria-hidden="true" tabindex="-1">
         <picture>
           <source type="image/webp" srcset="/blog/images/tiles/fullers-esb-in-america-240.webp 240w, /blog/images/tiles/fullers-esb-in-america-480.webp 480w" sizes="132px" />
           <img src="/blog/images/tiles/fullers-esb-in-america-240.jpg" srcset="/blog/images/tiles/fullers-esb-in-america-240.jpg 240w, /blog/images/tiles/fullers-esb-in-america-480.jpg 480w" sizes="132px" width="240" height="240" loading="lazy" decoding="async" alt="" />
@@ -109,7 +136,7 @@
     </div>
 
     <div class="part">
-      <a class="cover" href="/blog/fullers-yeast-firestone-walker.html" aria-hidden="true" tabindex="-1">
+      <a class="cover" href="/blog/fullers-yeast-firestone-walker.html" data-full="/blog/images/fullers-yeast-firestone-walker.jpg" aria-label="Firestone Walker chose Fuller&rsquo;s yeast" aria-hidden="true" tabindex="-1">
         <picture>
           <source type="image/webp" srcset="/blog/images/tiles/fullers-yeast-firestone-walker-240.webp 240w, /blog/images/tiles/fullers-yeast-firestone-walker-480.webp 480w" sizes="132px" />
           <img src="/blog/images/tiles/fullers-yeast-firestone-walker-240.jpg" srcset="/blog/images/tiles/fullers-yeast-firestone-walker-240.jpg 240w, /blog/images/tiles/fullers-yeast-firestone-walker-480.jpg 480w" sizes="132px" width="240" height="240" loading="lazy" decoding="async" alt="" />
@@ -122,7 +149,7 @@
     </div>
 
     <div class="part">
-      <a class="cover" href="/blog/a-cider-of-his-own.html" aria-hidden="true" tabindex="-1">
+      <a class="cover" href="/blog/a-cider-of-his-own.html" data-full="/blog/images/a-cider-of-his-own.jpg" aria-label="A Cider of His Own" aria-hidden="true" tabindex="-1">
         <picture>
           <source type="image/webp" srcset="/blog/images/tiles/a-cider-of-his-own-240.webp 240w, /blog/images/tiles/a-cider-of-his-own-480.webp 480w" sizes="132px" />
           <img src="/blog/images/tiles/a-cider-of-his-own-240.jpg" srcset="/blog/images/tiles/a-cider-of-his-own-240.jpg 240w, /blog/images/tiles/a-cider-of-his-own-480.jpg 480w" sizes="132px" width="240" height="240" loading="lazy" decoding="async" alt="" />
@@ -135,7 +162,7 @@
     </div>
 
     <div class="part">
-      <a class="cover" href="/blog/anchor-british-heritage.html" aria-hidden="true" tabindex="-1">
+      <a class="cover" href="/blog/anchor-british-heritage.html" data-full="/blog/images/anchor-british-heritage.jpg" aria-label="Anchor&rsquo;s British heritage" aria-hidden="true" tabindex="-1">
         <picture>
           <source type="image/webp" srcset="/blog/images/tiles/anchor-british-heritage-240.webp 240w, /blog/images/tiles/anchor-british-heritage-480.webp 480w" sizes="132px" />
           <img src="/blog/images/tiles/anchor-british-heritage-240.jpg" srcset="/blog/images/tiles/anchor-british-heritage-240.jpg 240w, /blog/images/tiles/anchor-british-heritage-480.jpg 480w" sizes="132px" width="240" height="240" loading="lazy" decoding="async" alt="" />
@@ -148,7 +175,7 @@
     </div>
 
     <div class="part">
-      <a class="cover" href="/blog/the-return-crossing.html" aria-hidden="true" tabindex="-1">
+      <a class="cover" href="/blog/the-return-crossing.html" data-full="/blog/images/the-return-crossing.jpg" aria-label="The Return Crossing" aria-hidden="true" tabindex="-1">
         <picture>
           <source type="image/webp" srcset="/blog/images/tiles/the-return-crossing-240.webp 240w, /blog/images/tiles/the-return-crossing-480.webp 480w" sizes="132px" />
           <img src="/blog/images/tiles/the-return-crossing-240.jpg" srcset="/blog/images/tiles/the-return-crossing-240.jpg 240w, /blog/images/tiles/the-return-crossing-480.jpg 480w" sizes="132px" width="240" height="240" loading="lazy" decoding="async" alt="" />
@@ -181,5 +208,6 @@
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon='{"token": "6971c676a791477aa5c33ef62298efc0"}'></script>
   <script defer src="/js/pageview.js"></script>
+  <script defer src="/blog/cover-zoom.js"></script>
 </body>
 </html>
