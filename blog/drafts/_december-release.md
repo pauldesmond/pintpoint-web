@@ -243,7 +243,7 @@ card is fine for an X post, it is an attraction to encourage clicks.
 The 1200x628 cards are not a gate and may never be made. The hub card
 is no longer needed at all.
 
-## A Bowl of Smoking Bishop, drafted 30 November 2026
+## The Melancholy Tavern, drafted 30 November 2026
 
 Teed off the Carol and wends to the drink, as asked. The peg is *Ebenezer*,
 Ti West, Johnny Depp, in cinemas from 13 November, 55 per cent against 90 per
@@ -262,13 +262,13 @@ needs one too, or `check-editorial-layout` rule 3 fails the moment this lands
 in `blog/`. Add to the Dickens essay's `<div class="companion">`:
 
 ```html
-      <p><a href="/blog/a-bowl-of-smoking-bishop.html">A Bowl of Smoking Bishop</a><br />The Carol names seven places and the walking tours point at a dozen. The Royal Exchange they all stop at opened ten months after the book.</p>
+      <p><a href="/blog/the-melancholy-tavern.html">The Melancholy Tavern</a><br />The Carol names seven places and the walking tours point at a dozen. The Royal Exchange they all stop at opened ten months after the book.</p>
 ```
 
 and to Father Christmas's:
 
 ```html
-      <p><a href="/blog/a-bowl-of-smoking-bishop.html">A Bowl of Smoking Bishop</a><br />Negus, a pot of porter and plenty of beer at Fezziwig&rsquo;s, and a jug of gin and lemons on the Cratchits&rsquo; hob.</p>
+      <p><a href="/blog/the-melancholy-tavern.html">The Melancholy Tavern</a><br />Negus, a pot of porter and plenty of beer at Fezziwig&rsquo;s, and a jug of gin and lemons on the Cratchits&rsquo; hob.</p>
 ```
 
 **The one open fact.** Old and New London says Moxhay *began* the Hall of
