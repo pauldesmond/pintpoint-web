@@ -60,6 +60,23 @@
       color: var(--ink); margin-right: 0.15em;
     }
     body .content .part h3 { margin-top: 0; }
+
+    /* The four cards, shown the way /blog/ shows its shelf rather than the
+       way a post shows a picture: a listing, not a reading context. Tiles
+       from blog/images/tiles, never the 1254 original, which would be about
+       four megabytes across four cards. The webp goes first and the browser
+       takes whichever it can read. */
+    body .content .part { display: grid; grid-template-columns: 132px 1fr; gap: 18px; align-items: start; }
+    body .content .part > .cover { display: block; line-height: 0; border: 1px solid var(--rule); }
+    body .content .part > .cover:hover, body .content .part > .cover:focus-visible { border-color: var(--amber-ink); outline: none; }
+    body .content .part > .cover img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+    body .content .part > div > h3 { margin-top: 0; }
+    body .content .part > div > p:last-child { margin-bottom: 0; }
+    @media (max-width: 560px) {
+      body .content .part { grid-template-columns: 1fr; gap: 12px; }
+      body .content .part > .cover { max-width: 180px; }
+    }
+
   </style>
 </head>
 <body>
@@ -83,23 +100,55 @@
     </div>
 
     <div class="part">
-      <h3><span class="when">One &middot;</span> <a href="/blog/a-cask-christened-father-christmas.html">A Cask Christened Father Christmas</a></h3>
+      <a class="cover" href="/blog/a-cask-christened-father-christmas.html" aria-hidden="true" tabindex="-1">
+        <picture>
+          <source type="image/webp" srcset="/blog/images/tiles/a-cask-christened-father-christmas-240.webp 240w, /blog/images/tiles/a-cask-christened-father-christmas-480.webp 480w" sizes="132px" />
+          <img src="/blog/images/tiles/a-cask-christened-father-christmas-240.jpg" srcset="/blog/images/tiles/a-cask-christened-father-christmas-240.jpg 240w, /blog/images/tiles/a-cask-christened-father-christmas-480.jpg 480w" sizes="132px" width="240" height="240" loading="lazy" decoding="async" alt="" />
+        </picture>
+      </a>
+      <div>
+        <h3><span class="when">One &middot;</span> <a href="/blog/a-cask-christened-father-christmas.html">A Cask Christened Father Christmas</a></h3>
       <p>Two hundred gallons, advertised for Christmas Eve 1858 at a pub in Wrexham, under a verse hailing Father Christmas. Twelve British brewing manuals between 1802 and 1885 tell a brewer what to make and when to make it, and not one of them has a Christmas ale in it. It was never a thing you brewed. It was a thing you sold.</p>
+      </div>
     </div>
 
     <div class="part">
-      <h3><span class="when">Two &middot;</span> <a href="/blog/what-the-dickens-did-he-drink-and-where.html">What the Dickens Did He Drink, and Where?</a></h3>
+      <a class="cover" href="/blog/what-the-dickens-did-he-drink-and-where.html" aria-hidden="true" tabindex="-1">
+        <picture>
+          <source type="image/webp" srcset="/blog/images/tiles/what-the-dickens-did-he-drink-and-where-240.webp 240w, /blog/images/tiles/what-the-dickens-did-he-drink-and-where-480.webp 480w" sizes="132px" />
+          <img src="/blog/images/tiles/what-the-dickens-did-he-drink-and-where-240.jpg" srcset="/blog/images/tiles/what-the-dickens-did-he-drink-and-where-240.jpg 240w, /blog/images/tiles/what-the-dickens-did-he-drink-and-where-480.jpg 480w" sizes="132px" width="240" height="240" loading="lazy" decoding="async" alt="" />
+        </picture>
+      </a>
+      <div>
+        <h3><span class="when">Two &middot;</span> <a href="/blog/what-the-dickens-did-he-drink-and-where.html">What the Dickens Did He Drink, and Where?</a></h3>
       <p>Five London pubs claim him, and the evidence is two period books. Remarkably little of his own drinking is recorded and most of it is hearsay.</p>
+      </div>
     </div>
 
     <div class="part">
-      <h3><span class="when">Three &middot;</span> <a href="/blog/the-melancholy-tavern.html">The Melancholy Tavern</a></h3>
+      <a class="cover" href="/blog/the-melancholy-tavern.html" aria-hidden="true" tabindex="-1">
+        <picture>
+          <source type="image/webp" srcset="/blog/images/tiles/the-melancholy-tavern-240.webp 240w, /blog/images/tiles/the-melancholy-tavern-480.webp 480w" sizes="132px" />
+          <img src="/blog/images/tiles/the-melancholy-tavern-240.jpg" srcset="/blog/images/tiles/the-melancholy-tavern-240.jpg 240w, /blog/images/tiles/the-melancholy-tavern-480.jpg 480w" sizes="132px" width="240" height="240" loading="lazy" decoding="async" alt="" />
+        </picture>
+      </a>
+      <div>
+        <h3><span class="when">Three &middot;</span> <a href="/blog/the-melancholy-tavern.html">The Melancholy Tavern</a></h3>
       <p>Dickens never names the tavern where Scrooge takes his melancholy dinner, and the City has been pointing at one for a century and a half on the strength of a single word in another man&rsquo;s walk home. What the book does name, room after room, is the drink.</p>
+      </div>
     </div>
 
     <div class="part">
-      <h3><span class="when">Four &middot;</span> <a href="/blog/hot-beer.html">Purl ahoy!</a></h3>
+      <a class="cover" href="/blog/hot-beer.html" aria-hidden="true" tabindex="-1">
+        <picture>
+          <source type="image/webp" srcset="/blog/images/tiles/hot-beer-240.webp 240w, /blog/images/tiles/hot-beer-480.webp 480w" sizes="132px" />
+          <img src="/blog/images/tiles/hot-beer-240.jpg" srcset="/blog/images/tiles/hot-beer-240.jpg 240w, /blog/images/tiles/hot-beer-480.jpg 480w" sizes="132px" width="240" height="240" loading="lazy" decoding="async" alt="" />
+        </picture>
+      </a>
+      <div>
+        <h3><span class="when">Four &middot;</span> <a href="/blog/hot-beer.html">Purl ahoy!</a></h3>
       <p>Purl, dog&rsquo;s nose and port negus were real drinks before they were a line in <em>Our Mutual Friend</em>. Hot beer with gin in it, sold off boats in the Pool of London before dawn.</p>
+      </div>
     </div>
 
     <div class="also">
