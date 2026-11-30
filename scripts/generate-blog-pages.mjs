@@ -258,9 +258,8 @@ const NOT_OUR_ART = new Map([
  * sees.
  */
 const HELD_OFF_SHELF = new Map([
-  // Paul, 29 November 2026: published that morning with no social push, and
-  // Purl ahoy! was one day into its own week on the shelf.
-  ['the-golden-hind-a-boots-kit-and-a-plastic-dustbin.html', 'soft launch, Purl ahoy! keeps the top slot'],
+  // Empty. The Golden Hind hold was lifted on 30 November 2026, on Paul's word
+  // that the piece wants its art on the front page now.
 ]);
 const SHELF_MAX = 21;
 
