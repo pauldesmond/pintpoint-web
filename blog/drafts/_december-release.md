@@ -868,3 +868,36 @@ One hyphen: "his five year old son" should be "five-year-old" **unless Line
 printed it unhyphenated**, in which case it stays as he had it. That is a
 check against the 1980 text, not a style call.
 
+
+## The hub, A Dickensian Christmas, built 30 November 2026
+
+Paul made the card and asked for the hub built now with the real addresses,
+accepting that three of the four links are 404 until tomorrow's pieces land.
+
+**Built live but held off the index.** `blog/a-dickensian-christmas.html`
+exists and is pushed, carrying `noindex, nofollow`. That is the-crossings
+pattern exactly: a held hub pointing at pieces whose footers must not point
+back yet, and it is also why the layout guard still reads ten, because rule 3
+exempts a noindex page as a source. It is NOT in `blog/feed.xml` or
+`sitemap.xml` yet, which is the difference between a held page and a live one.
+
+**The reciprocity is already done**, tonight, so tomorrow needs none of it.
+All four targets carry a hub entry in their companion blocks: `hot-beer.html`
+live, and the three drafts, which means each of tomorrow's three lands already
+pointing back. The hub links them as `part` blocks, which the guard reads.
+
+**Tomorrow, after the Tavern and not before:**
+
+1. Remove the `<meta name="robots" content="noindex, nofollow" />` line.
+2. `node scripts/generate-sitemap.mjs` and add the feed entry, matching how
+   the-crossings sits in both.
+3. Run the layout guard. It should still say ten: the hub stops being exempt
+   as a source, and all four back-links are already in place.
+
+**What is in it, and what is not.** Father Christmas, the Dickens essay, the
+Tavern and Purl ahoy!, in that order, plus the Dickens crawl in an `also`
+block, which the guard does not read and which therefore creates no
+obligation. Winter is not Christmas and The first Friday of Christmas are
+left out: they are Christmas but not Dickensian, and the card says
+Dickensian. If the hub is ever widened to the whole season it wants a
+different name and two more entries.
