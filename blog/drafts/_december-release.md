@@ -369,20 +369,47 @@ see. Two consequences:
    companion blocks hold Hogarth and Purl ahoy! and nothing else.
 
 So on Wednesday, adding the crawl's companion block **will fail rule 3** unless
-the same commit also gives the essay a companion entry pointing back at the
-crawl. Two ways to settle it, and Paul's call:
+the same commit also gives the essay a companion entry pointing back.
 
-- **Give the essay the entry.** Follows his instruction for a Companions block
-  on the crawl, and the symmetry is real. Suggested entry for the essay:
+**Settled 30 November: use an `also` block on the crawl, not a companion one.**
+Paul: the crawl is a sideways pointer, the same relationship Golden Hind has
+with the Crossing the Pond hub, and the essay already links the crawl in prose,
+where it does more work than a third card would. Rule 3 does not read `also`,
+so no reciprocity is required and none is faked.
 
-```html
-      <p><a href="/crawls/dickens-london.html">The Dickens crawl</a><br />Seven stops in order, St Pancras to Southwark, with what each claim is worth beside it.</p>
+**But the crawl cannot borrow the blog's `also` styling, which neither of us
+spotted until it was checked.** `crawls/dickens-london.html` does not load
+`pintpress-feature.css` at all. It is a self-contained dark page, `--bg
+#0d1117` with white text and its own 37-rule style block and its own component
+vocabulary: `.stop`, `.warn`, `.open-app`, `.stops`. A `.companion` or `.also`
+block dropped in would render as bare unstyled text, and the blog's paper-and-
+amber treatment would look alien on it even if it did load. So the rule has to
+be written in the crawl's own tokens. Add to its `<style>` block, modelled on
+`.warn` but using `--muted` for the label because this is not a warning:
+
+```css
+    .also { margin: 36px 0 0; padding: 20px 22px; background: var(--card);
+      border: 1px solid var(--border); border-radius: 12px; }
+    .also b { display: block; font-size: 0.72rem; font-weight: 800;
+      letter-spacing: 2px; text-transform: uppercase; color: var(--muted);
+      margin-bottom: 10px; }
+    .also p:last-child { margin-bottom: 0; }
 ```
 
-- **Or use a class the rule does not read**, the way Golden Hind points at the
-  Crossing the Pond hub from a `.also` block. That suits a sideways pointer, and
-  the essay already sends readers to the crawl in prose, which may be the better
-  reader experience than a third card.
+and the block itself before `<footer>`, with the second entry added on the day
+The Melancholy Tavern lands:
 
-Either is defensible. What is not defensible is adding the block on Wednesday
-and discovering the failure on the day.
+```html
+    <div class="also">
+      <b>You may also be interested in</b>
+      <p><a href="/blog/what-the-dickens-did-he-drink-and-where.html">What the Dickens Did He Drink, and Where?</a><br />The long version of this walk, with the quotations and what was cut for want of a source.</p>
+    </div>
+```
+
+**Keep the essay's crawl link, which is prose and therefore unguarded.** It is
+the sentence beginning "If you want to walk them", near the foot of the essay.
+Nothing checks it: rule 3 reads only blocks whose class it knows, so if that
+sentence is ever cut the crawl loses its route back and no guard will say a
+word. Paul, 30 November, on accepting that trade: keep it.
+
+
