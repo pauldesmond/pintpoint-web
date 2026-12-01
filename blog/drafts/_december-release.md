@@ -977,3 +977,56 @@ a page whose links are 404.
 6. Check the shelf: the first tile should be `t1` and the hub. If a piece has
    it instead, the tie went the wrong way and the fix is the order of those
    four lines in the corpus, not the script.
+
+## What the run actually did, 1 December 2026
+
+Four commits, in this order. The guard read ten before the first and ten
+after every one of them, which is the whole point of running it between
+steps rather than at the end.
+
+**`ed1122ad`, the two data files on their own.** `_data/indexable-venues.json`
+and `ai/counts.json`, so the publish diffs hold only publishing. This is the
+choice the previous section left open; the alternative was letting the run
+swallow them.
+
+**`c9b5566a`, Father Christmas.** Its Dickens entry stripped, the Father
+Christmas entry added to Winter is not Christmas, `/r/xmas/` turned into a
+redirect and dropped from `RELEASED`.
+
+**`da246bd5`, the Dickens essay.** Calvert's second companion block and its
+one-word prose link restored, `hot-beer.html` given its Dickens entry, the
+crawl's held paragraph put back, and the Christmas pair restored: Father
+Christmas's Dickens entry back and a Father Christmas entry added to the
+essay. The pair was the open editorial call in the step 2 ledger and it was
+taken. Guard stayed at ten because both halves went in together, which is the
+thing that section warned about.
+
+**`33ad1866`, The Melancholy Tavern.** The two Tavern entries added to the
+essay and to Father Christmas in the same commit, as the step 3 ledger
+required. No `.also` block on the crawl and no CSS, per the supersession.
+
+**`eb666044`, the hub.** `noindex, nofollow` removed, sitemap regenerated,
+feed item added, and the card put in as the first of the four 1 December
+entries in `_data/blog-archive.json`. The shelf came out hub on `t1`, then
+the Tavern, the essay, Father Christmas and Calvert's on `t2`, Old Tom to
+`t3`. The tie went the right way because of the file order and nothing else.
+
+**One stale number, found and fixed before the first promote.** All three
+pieces carried a hub blurb reading "Four pieces on what Dickens's London
+drank at Christmas". It was written when Purl ahoy! was a `part` block, and
+the hub has carried three parts since Purl moved to `also`. All three now
+read "Three pieces", matching the hub's own subtitle. Nothing checks a blurb
+against the page it describes.
+
+**The sitemap diff, read this time.** 1342 to 1341. In: the hub, and
+`blog/page-4.html`, which came back because the archive now spans another
+page. The rest is ordinary catalogue churn, six venue pages in and eight out,
+none of it caused by the run. This is the check the previous section asked
+for: compare the URL sets, not the line count, and not whether the new page
+is in there.
+
+**A live index test run against the edge mid-publish will say noindex.** The
+hub was inspected at 00:16 and reported "'noindex' detected in 'robots' meta
+tag", about a minute before the removal reached the edge. The served page
+carries none now. Nothing was wrong; the test was simply earlier than the
+cache. Worth knowing before it looks like a bug next time.
