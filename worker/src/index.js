@@ -24,6 +24,22 @@
 const SUPABASE_FN = 'https://rvokskoevmcekkgiglpa.supabase.co/functions/v1/venue-page';
 const CRAWL_FN = 'https://rvokskoevmcekkgiglpa.supabase.co/functions/v1/crawl-page';
 const BEER_FN = 'https://rvokskoevmcekkgiglpa.supabase.co/functions/v1/beer-page';
+
+// Beer slugs minted with an HTML entity still in the name, 26 Oct – 1 Dec 2026.
+// add-beer-from-url scraped Untappd's page without decoding entities, so a
+// straight apostrophe arrived as `&#039;` and slugify's `&` → "and" rule turned
+// "Scrooge's Revenge" into "scroogeand-039-s-revenge". The function was fixed and
+// redeployed on 1 December and the five rows were rewritten to their canonical
+// slugs the same day; these 301s exist only for anything that linked or crawled
+// the old form in that window. The slug no longer resolves in the database, so
+// without the map the old URL is a hard 404. Delete once the logs show no hits.
+const LEGACY_BEER_SLUGS = {
+  'mauldons-scroogeand-039-s-revenge': 'mauldons-scrooges-revenge',
+  'cairngorm-brewery-co-santaand-039-s-sledgehammer': 'cairngorm-brewery-co-santas-sledgehammer',
+  'westerham-brewery-company-ltd-fortnumand-039-s-christmas-ale': 'westerham-brewery-company-ltd-fortnums-christmas-ale',
+  'court-avenue-brewing-company-fezziwigand-039-s-fruitcake-ale': 'court-avenue-brewing-company-fezziwigs-fruitcake-ale',
+  'saltrock-brewing-fezziwigand-039-s-festive-ale': 'saltrock-brewing-fezziwigs-festive-ale',
+};
 const OG_BEER_FN = 'https://rvokskoevmcekkgiglpa.supabase.co/functions/v1/og-beer';
 const OG_VENUE_FN = 'https://rvokskoevmcekkgiglpa.supabase.co/functions/v1/og-venue';
 const COLLECTIONS_FN = 'https://rvokskoevmcekkgiglpa.supabase.co/functions/v1/collections-page';
@@ -404,6 +420,14 @@ export default {
       }
       if (!slug || !/^[a-z0-9-]+$/i.test(slug)) {
         return new Response('Beer not found', { status: 404 });
+      }
+      // Entity-corrupted slug from the Oct–Dec 2026 window — 301 to canonical
+      // before the cache lookup, so the redirect costs no upstream fetch.
+      const legacyBeerTarget = LEGACY_BEER_SLUGS[slug.toLowerCase()];
+      if (legacyBeerTarget) {
+        const canonical = new URL(url);
+        canonical.pathname = `/beers/${legacyBeerTarget}`;
+        return Response.redirect(canonical.toString(), 301);
       }
 
       const beerCacheUrl = new URL(request.url);
