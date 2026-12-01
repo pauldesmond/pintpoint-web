@@ -1088,3 +1088,41 @@ search returns only our own page for either. With both gone the "sixty years"
 spanning them had nothing to stand on, so the paragraph went too. If the
 Colchester Gazette for late December 1922 turns up the vote on Findmypast,
 it can go back with its reference.
+
+## The workhouse paragraph, rebuilt 1 December 2026
+
+Cardiff 1909 and Colchester 1922 were cut because nothing outside this site
+carried them. What replaced them, and where each piece of it actually came
+from, so nobody has to walk this again:
+
+**Colchester, 1856.** One meat dinner a week and half a pint of beer a day
+added to the diet of the aged and infirm. VCH Essex ix, *the Borough of
+Colchester* (1994), 'Parish government and poor relief', pp. 279-284. Its
+note 71 on that passage cites the *Essex Journal* xxvi pt 2, pp. 34 and 36,
+NOT the guardians' minutes; the minute books are cited for the section as a
+whole. So the claim we can make is that the VCH has it. The same page gives
+Colchester's Christmas as plum pudding, with no beer in the list.
+
+**Halifax, 1891.** Verified first hand against the scan, not a transcription:
+*Truth* vol. 30 (Jul-Dec 1891), p. 1158, on the Internet Archive as
+`truth3018unse`; the running heads around the item read Dec. 3, 1891. The
+exact wording is "the inmates of the Workhouse are to be deprived of their
+customary allowance of beer this Christmas", after "an appeal by the Ladies'
+Temperance Society". Worth noting that the blog we found it through had it as
+"denied their customary supply" - deprived/denied, allowance/supply. The same
+drift as the Dickens quotations, in a source we were about to cite.
+
+**Skipton, 1891.** *Yorkshire Post and Leeds Intelligencer*, 7 December 1891,
+p. 8, BNA article BL/0000687/18911207/195; the same report in the *Lancaster
+Gazette*, 9 December 1891, p. 2, BL/0000488/18911209/005. Read as free BNA
+search snippets only, no page image, so the piece says "reported". T.
+Parkinson moved that the guardians "most respectfully decline to receive any
+gifts of intoxicating drinks"; W. Crabtree's amendment to accept them carried
+11 to 10. The blog's version had the motion as the master refusing offers,
+had it "thrown out", and had Peden carrying it as a publican. Peden only
+seconded, and that report does not give his trade, so the publican detail is
+out until the page image or another paper supports it.
+
+**The trail started at** In Their Own Write (intheirownwriteblog.wordpress.com),
+Christmas category, which is not cited on the page because every point is now
+cited to its own paper.
