@@ -1059,3 +1059,32 @@ which looks like a sermon until you find Matz's own blockquote four screens
 above it: "there is no need to invent stories about it to justify their
 reverence". It is his words handed back, and "Matz had it in 1921" points
 straight at them. Check what a line is echoing before calling it filler.
+
+## Quoting from the secondary source, 1 December 2026
+
+**Four quotations had drifted, and three of them drifted the same way.**
+Matz and the transcriptions flatten Dickens's and Forster's dashes into
+commas, and a parenthesis set in dashes is not the same sentence once it is
+sitting in commas inside our quotation marks. The Carol has "Bob, turning up
+his cuffs--as if, poor fellow, they were capable of being made more
+shabby--compounded some hot mixture"; Forster has "a public-house in
+Parliament Street,--which is still there, though altered,--at the corner".
+Both were on the page as continuous commas. The fix in each case is to quote
+only the continuous fragment and put the parenthesis in our own words.
+
+The fourth is plainer: *Little Dorrit* has "if he goes into the George and
+writes a letter" in the middle of Maggy's run-on, lower case and unquoted,
+and we had printed Matz's version, capitalised, with 'George' in quotes and
+a full stop. Quoting a novel from a book about the novel is how that happens.
+
+**Check what the book actually ends on.** Three descriptions said *A
+Christmas Carol* "ends on a bowl of smoking bishop". It ends on "God bless
+Us, Every One!". The bishop is its last drink, which is the available claim
+and the stronger one anyway.
+
+**Two numbers went because nothing outside this site carries them.** Cardiff
+1909 and Colchester 1922, both in the workhouse section, both unsourced. A
+search returns only our own page for either. With both gone the "sixty years"
+spanning them had nothing to stand on, so the paragraph went too. If the
+Colchester Gazette for late December 1922 turns up the vote on Findmypast,
+it can go back with its reference.
