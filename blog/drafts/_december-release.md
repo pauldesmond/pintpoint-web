@@ -1030,3 +1030,32 @@ hub was inspected at 00:16 and reported "'noindex' detected in 'robots' meta
 tag", about a minute before the removal reached the edge. The served page
 carries none now. Nothing was wrong; the test was simply earlier than the
 cache. Worth knowing before it looks like a bug next time.
+
+## The read-through, 1 December 2026
+
+**One tic, five times, across all three pieces.** A phrase rating a source,
+then a colon, then the quote. "Puts the case against it plainly" and "puts
+the commercial logic of it plainly" in Father Christmas, fifty lines apart
+and about two different men. "Is careful about it" and "is precise about the
+standing of that identification" in the Dickens essay. "Has it flatly" in the
+Tavern. None of them survived. A good quotation does not need a notice in
+front of it saying so, and a quotation that needs one is not carrying its
+weight.
+
+**Two in the same family.** A quotation introduced as "a sentence that has
+aged extremely well", and a claim restated after a colon when it reads as one
+sentence without it.
+
+**What a number implies.** "Twelve British brewing manuals, from Child in
+1802 to Southby in 1885" reads as a census, and twelve is nowhere near every
+British brewing manual of those years. It is now "We searched twelve", here
+and in the hub blurb, which is true whether twelve was a defined set or a
+dozen we could get hold of. The draft was already cleansed, so the list
+itself is gone; if the set mattered it needed recording at the time.
+
+**A flag withdrawn on reading the markup.** The Dickens essay closes "There
+is no need to invent stories about these places to justify the reverence",
+which looks like a sermon until you find Matz's own blockquote four screens
+above it: "there is no need to invent stories about it to justify their
+reverence". It is his words handed back, and "Matz had it in 1921" points
+straight at them. Check what a line is echoing before calling it filler.
