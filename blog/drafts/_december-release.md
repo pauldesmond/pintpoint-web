@@ -1120,8 +1120,12 @@ Parkinson moved that the guardians "most respectfully decline to receive any
 gifts of intoxicating drinks"; W. Crabtree's amendment to accept them carried
 11 to 10. The blog's version had the motion as the master refusing offers,
 had it "thrown out", and had Peden carrying it as a publican. Peden only
-seconded, and that report does not give his trade, so the publican detail is
-out until the page image or another paper supports it.
+seconded, and the 1891 report does not give his trade. His trade comes from
+two other papers: the *Craven Herald* of 4 October 1889, which calls him landlord
+of the Black Horse Hotel, and the *Burnley Express* of 1 April 1893, which lists
+"William N. Peden, innkeeper". So the sentence on the page carries one fact from
+the 1891 report and one from those two, and the page does not pretend the Yorkshire
+Post supplied the Black Horse.
 
 **The trail started at** In Their Own Write (intheirownwriteblog.wordpress.com),
 Christmas category, which is not cited on the page because every point is now
