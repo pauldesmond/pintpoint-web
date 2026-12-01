@@ -171,7 +171,7 @@
       <li><span class="highlight">Sweet</span>: residual sugar, lactose, caramel malt, fruit sweetness.</li>
       <li><span class="highlight">Fruity</span>: juicy, estery, tropical, stone-fruit. Whether the source is hops, yeast, or adjuncts.</li>
       <li><span class="highlight">Roast</span>: malt character of any colour: biscuit and toffee at the pale end, coffee and cocoa at the dark end.</li>
-      <li><span class="highlight">Tart</span>: sour or acidic, from wild fermentation or fruit puree.</li>
+      <li><span class="highlight">Tart</span>: sour or acidic, from wild fermentation or fruit purée.</li>
       <li><span class="highlight">Body</span>: light, medium, or full.</li>
       <li><span class="highlight">Fermentation family</span>: ale, lager, mixed, wild, cider, or mead. The one that matters most for cross-style mistakes.</li>
     </ul>
@@ -266,11 +266,11 @@
 
     <h2>When the model overreaches</h2>
 
-    <p>The other class of failure is the model being internally consistent but user-wrong. The recent example: a user tuned TUNeDEXTER to <em>max bitter, zero fruit</em>, expressing their West Coast IPA preference, and the recommender started rendering a 100% match on an American Pale Ale that happened to land at the same axis coordinates as the user's saved vector. The math was right; the framing was wrong. The user wasn't claiming to want max bitter / zero fruit <em>from every beer</em>. They were claiming it from IPAs.</p>
+    <p>The other class of failure is the model being internally consistent but user-wrong. The recent example: a user tuned TUNeDEXTER to <em>max bitter, zero fruit</em>, expressing their West Coast IPA preference, and the recommender started rendering a 100% match on an American Pale Ale that happened to land at the same axis coordinates as the user's saved vector. The maths was right; the framing was wrong. The user wasn't claiming to want max bitter / zero fruit <em>from every beer</em>. They were claiming it from IPAs.</p>
 
     <p>The fix runs at the resolver. The user's flavour vector now applies only when the beer is in the user's dominant style family. Cross-family beers score against per-family baselines: a Red Ale gets resolved against a sensible Red Ale shape, a Porter against a Porter shape, and so on. The resolver supports per-family overrides internally (a later TUNeDEXTER slice will expose them as sliders); for now the baselines stand in. The end result: tuning hard for one style doesn't silently punish every other style the user might still enjoy.</p>
 
-    <p>Three smaller honesty changes ship alongside. Match percentages are capped at 99%, because the model can't know any human's taste to one-percent precision, so claiming a perfect match reads as overclaim even when the math agrees. A worst-axis cap prevents a perfect body match from papering over a large flavour disagreement on any single axis. And tapping the match chip in the app now expands a per-axis breakdown, so a user looking at "40%" can see which axis the model thinks is misaligned without leaving the beer detail screen.</p>
+    <p>Three smaller honesty changes ship alongside. Match percentages are capped at 99%, because the model can't know any human's taste to one-percent precision, so claiming a perfect match reads as overclaim even when the maths agrees. A worst-axis cap prevents a perfect body match from papering over a large flavour disagreement on any single axis. And tapping the match chip in the app now expands a per-axis breakdown, so a user looking at "40%" can see which axis the model thinks is misaligned without leaving the beer detail screen.</p>
 
     <h2>What we're not claiming</h2>
 
@@ -340,7 +340,7 @@
 
   <!-- ─── Interactive figures script (2026-06-07) ────────────────
        Vanilla JS. Inline beer data from PINtPOINT's Supabase as of
-       this date — real catalogue beers with full Phase A-2 LLM
+       this date: real catalogue beers with full Phase A-2 LLM
        inferences. Pentagon computes 5 vertex coords from beer axes;
        Head-to-Head renders 5 horizontal bars per beer side-by-side. -->
   <script>

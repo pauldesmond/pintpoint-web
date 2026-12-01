@@ -5309,7 +5309,7 @@ Why collaborative-filtering recommenders, the ones built on top of Untappd ratin
 2 · Engine
 Under the Hood: How PINtDEXTER Picks Your Pint
 
-The engineering essay. How PINtDEXTER learns taste quickly, builds a profile for each beer, and matches both against what is actually on tap nearby. The mechanics, the architecture, the bug that exposed the need for a better fermentation signal, and the BEERS LIKE THIS twin-finder that reads the full BEER DNA (six main axes, body, ABV bucket, family, and personality across five sub-families) into a here's-where-to-drink-its-cousins lookup.
+The engineering essay. How PINtDEXTER learns taste quickly, builds a profile for each beer, and matches both against what is actually on tap nearby. The mechanics, the architecture, and the mislabelled pale lager that forced the fermentation-family override.
 
 3 · Ingredients
 The Drinker's Guide to Hops
@@ -5329,7 +5329,7 @@ Sources
 
 - NYC Data Science, NINKASI (2020). Collaborative-filtering attempt that the Problem essay responds to.
 
-- Beer-writing pillars referenced across the arc: Martyn Cornell, Roger Protz, Randy Mosher, Garrett Oliver's Oxford Companion to Beer, the BJCP style guidelines.
+- Beer writers the Beerology axes draw on: Martyn Cornell, Roger Protz, Randy Mosher, and the BJCP style guidelines.
 
 Try PINtPOINT
 
@@ -5361,7 +5361,7 @@ The tongue map (sweet at the tip, bitter at the back, the diagram in every Edwar
 
 The first reading
 
-Pressure Drop Bosko: West Coast IPA, 6.5% ABV. A London-brewed WCIPA that's become a benchmark for the style in the UK, available on cask and keg widely. Hopped with Mosaic, Simcoe and Citra, three of the C-hop pantheon, doing pine, citrus and tropical work over a caramel-malt spine.
+Pressure Drop Bosko: West Coast IPA, 6.5% ABV. A London-brewed WCIPA that's become a benchmark for the style in the UK, available on cask and keg widely. Hopped with Mosaic, Simcoe and Citra, doing pine, citrus and tropical work over a caramel-malt spine.
 
 - Body 6: distinctly fuller than a pale ale; not haze-pillowy, but more weight on the palate than the lean WCIPA stereotype suggests.
 
@@ -5421,7 +5421,7 @@ How the card is built
 
 The eight axes do the quantitative work: Body, Bitterness, Sweetness, Roast, Fruit, Finish, Softness, Complexity, each 1–10. The shape across those eight is the beer's skeleton , deliberately a different axis set from the recommender's in-app visualisations. If you already think about beer in terms of aroma, taste and mouthfeel, the eight sit quite naturally on top: Body and Softness describe mouthfeel; Bitterness, Sweetness, Roast and Fruit capture most of the flavour picture; Finish lingers at the end; Complexity is what makes the whole thing feel simple or layered. The drinker cues sit underneath. The anatomical-poster wrapper (first-contact sweetness, mid-palate spread, finish grip, aftertaste echo) does the visual register. One "what it feels like" sentence, in plain English, is the soul. One closing Beerology verdict line ties it.
 
-PINtPOINT ships two recommender visualisations alongside Beerology, both built on a shared 5-axis core (Sweet · Bitter · Sour · Body · Strength): a TastePentagon radar for the brand-mark single-beer view, and a FlavourEqualizer that surfaces a beer's personality across five families: Hop (Citrusy · Tropical · Piney · Floral), Malt (Toasty · Roasty · Smoky · Bready · Chocolatey · Caramel), Fruit (Juicy · Stone-fruity), Yeast (Spicy · Funky · Estery), and Finish (Crisp · Dry · Soft). Twenty-three labels in total, picked per beer from a ranked list. A NEIPA reads four hop/fruit notes plus Soft (juicy mouthfeel); a saison reads Spicy alongside Dry and Yeasty; a Schlenkerla rauchbier reads Smoky=5 outright; a Tegernseer helles reads Bready and Crisp where most beers show parent labels. Labels float across families by score rather than a fixed slot per family.
+PINtPOINT ships two recommender visualisations alongside Beerology, both built on a shared 5-axis core (Sweet · Bitter · Sour · Body · Strength): a TastePentagon radar for the brand-mark single-beer view, and a FlavourEqualizer that surfaces a beer's personality across five families: Hop (Hoppy · Citrusy · Tropical · Piney · Floral), Malt (Malty · Toasty · Roasty · Smoky · Bready · Chocolatey · Caramel), Fruit (Fruity · Juicy · Stone-fruity), Yeast (Yeasty · Spicy · Funky · Estery), and Finish (Smooth · Crisp · Dry · Soft). Twenty-three labels in total, each family's parent plus its specifics, picked per beer from a ranked list. A NEIPA reads four hop/fruit notes plus Soft (juicy mouthfeel); a saison reads Spicy alongside Dry and Yeasty; a Schlenkerla rauchbier reads Smoky=5 outright; a Tegernseer helles reads Bready and Crisp where most beers show parent labels. Labels float across families by score rather than a fixed slot per family.
 
 The eight columns of the FlavourEqualizer aren't all fixed any more. Three are always personality (the top three ranked candidates); the BITTER, SWEET and SOUR columns are swappable: when their underlying axis score is low (a NEIPA's bitter is often 2, sweet 1, sour 0), they surrender their slot to the next personality candidate down the ranking. Net effect: a beer with quiet structural axes can show up to six personality bars; a beer where bitter or sour is doing real work keeps them. The visual stays eight columns; the allocation reflows per beer. Both visualisations answer the recommender's question at thumbnail and tap-list density: is this beer's shape close to my preferred shape?
 
@@ -5509,7 +5509,7 @@ Each row in the catalogue gets the following inferred features, plus the ABV and
 
 - Roast: malt character of any colour: biscuit and toffee at the pale end, coffee and cocoa at the dark end.
 
-- Tart: sour or acidic, from wild fermentation or fruit puree.
+- Tart: sour or acidic, from wild fermentation or fruit purée.
 
 - Body: light, medium, or full.
 
@@ -5569,11 +5569,11 @@ One category-drift bug worth flagging: a beer ingested with a wrong style tag (a
 
 When the model overreaches
 
-The other class of failure is the model being internally consistent but user-wrong. The recent example: a user tuned TUNeDEXTER to max bitter, zero fruit, expressing their West Coast IPA preference, and the recommender started rendering a 100% match on an American Pale Ale that happened to land at the same axis coordinates as the user's saved vector. The math was right; the framing was wrong. The user wasn't claiming to want max bitter / zero fruit from every beer. They were claiming it from IPAs.
+The other class of failure is the model being internally consistent but user-wrong. The recent example: a user tuned TUNeDEXTER to max bitter, zero fruit, expressing their West Coast IPA preference, and the recommender started rendering a 100% match on an American Pale Ale that happened to land at the same axis coordinates as the user's saved vector. The maths was right; the framing was wrong. The user wasn't claiming to want max bitter / zero fruit from every beer. They were claiming it from IPAs.
 
 The fix runs at the resolver. The user's flavour vector now applies only when the beer is in the user's dominant style family. Cross-family beers score against per-family baselines: a Red Ale gets resolved against a sensible Red Ale shape, a Porter against a Porter shape, and so on. The resolver supports per-family overrides internally (a later TUNeDEXTER slice will expose them as sliders); for now the baselines stand in. The end result: tuning hard for one style doesn't silently punish every other style the user might still enjoy.
 
-Three smaller honesty changes ship alongside. Match percentages are capped at 99%, because the model can't know any human's taste to one-percent precision, so claiming a perfect match reads as overclaim even when the math agrees. A worst-axis cap prevents a perfect body match from papering over a large flavour disagreement on any single axis. And tapping the match chip in the app now expands a per-axis breakdown, so a user looking at "40%" can see which axis the model thinks is misaligned without leaving the beer detail screen.
+Three smaller honesty changes ship alongside. Match percentages are capped at 99%, because the model can't know any human's taste to one-percent precision, so claiming a perfect match reads as overclaim even when the maths agrees. A worst-axis cap prevents a perfect body match from papering over a large flavour disagreement on any single axis. And tapping the match chip in the app now expands a per-axis breakdown, so a user looking at "40%" can see which axis the model thinks is misaligned without leaving the beer detail screen.
 
 What we're not claiming
 
@@ -5626,7 +5626,7 @@ Source: https://pintpoint.co.uk/blog/beer-recommendation-systems-what-most-get-w
 
 PINtPRESS Essay 29 March 2026 · Product
 
-What's Wrong With Beer Recommendation Systems (And What PINtPOINT Does Differently)
+Beer Recommendation Systems: What Most Get Wrong
 
 Every couple of years, a smart data-science student builds a beer recommender on top of Untappd or RateBeer data and posts the write-up. The models are often solid. The question they rarely answer is simpler: is this useful to someone standing at a bar tonight?
 
@@ -5690,7 +5690,7 @@ Same bar. Different drinkers. Different top pints.
 
 switch profile ↓
 
-Below: a real tap list from Chelmsford Brewing Company (10 beers pouring as of this morning) scored against four reader profiles. Tap a profile, watch the ranking re-sort. The same beer doesn't win every time. That's the geography-blindness fix.
+A real tap list from Chelmsford Brewing Company, the 10 beers pouring on 7 June 2026, scored against five reader profiles. Tap a profile and the ranking re-sorts. The same beer doesn't win every time.
 
 Hop-forward IPA drinker Roast-led stout drinker Pale-ale moderate Sour / wild curious Neutral newbie
 
@@ -5718,7 +5718,7 @@ The engine inside PINtPOINT is called PINtDEXTER. It combines:
 
 - TUNeDEXTER sliders: manual overrides when the user disagrees
 
-- Safe / Adventurous toggle: a single dial that tilts venue scoring toward focused taprooms or wide-range ones
+- Safe / Adventurous toggle: a single dial that tilts venue scoring towards focused taprooms or wide-range ones
 
 - Venue-aware ranking: recommendations scored against recent tap activity at nearby venues
 
@@ -5759,7 +5759,7 @@ What's wrong with using Untappd ratings as the main input to a recommender?
 Untappd ratings are a biased sample: heavy-hitting releases collect disproportionate ratings, so a model trained on them learns popularity more than preference. Recommenders built on purpose-collected pair-choice signals, rather than free-form reviews, produce sharper personalisation.
 
 How does PINtPOINT's PINtDEXTER recommender work?
-Three layers: (1) Sip-or-Skip + Head-to-Head pair rounds build a style profile from binary choices; (2) that profile sits behind a 13-style preference layer plus direct flavour, body and strength tuning the user can adjust, and the resolver applies that tuning per style family rather than globally; (3) recent tap activity at nearby venues is scored against the profile, so recommendations stay tied to beer recently seen on tap near you.
+Four layers: (1) Sip-or-Skip and Head-to-Head pair rounds build a style profile from binary choices; (2) TUNeDEXTER sliders let the user override that profile directly, applied per style family rather than globally; (3) every beer carries its own LLM-scored flavour profile, independent of any user; (4) recent tap activity at nearby venues is scored against the profile, so recommendations stay tied to beer recently seen on tap near you.
 
 Why do most beer recommenders ignore location?
 Because the training data doesn't include it, or the system is built as a catalogue recommender (what beers exist) rather than an availability recommender (beer recently seen on tap near you). A recommendation for a beer you'll never order isn't really a recommendation.
@@ -5806,7 +5806,7 @@ The Drinker's Guide to Hops: What Each Variety Actually Tastes Like
 
 There are dozens of hop varieties in regular commercial use, hundreds if you count the experimental ones, and a vocabulary for describing them that the American beer writer Jeff Alworth has publicly given up on. The lexicon he cites, Georg Drexler's taxonomy, has twelve flavour categories and 107 individual descriptors. Alworth's verdict, in a 2020 Beervana essay: "I still don't have a satisfying answer. How do we discuss hops using a language we all understand?"
 
-This page is an attempt. It's drinker-first, not brewer-first. It organises the hops you're most likely to meet on a UK or European bar by what they actually taste like, collapsing Drexler's twelve categories into six that a person at a pint can hold in their head, then describing the thirty-odd hops that matter in plain English.
+This page is an attempt. It's drinker-first, not brewer-first. It organises the hops you're most likely to meet on a UK or European bar by what they actually taste like, collapsing Drexler's twelve categories into six that a person at a pint can hold in their head, then describing the twenty-five hops that matter in plain English.
 
 It's not a replacement for Beer Maverick, which is the canonical brewer's reference and has every data field a recipe formulator could want. It's not a replacement for Yorkshire Craft Beers' profiles, which are sharper on recommended brewing stage. It's a companion to both, aimed squarely at the person looking at a pint glass and trying to work out what it's trying to tell them.
 
@@ -5845,7 +5845,7 @@ A hop cone is a flower containing three compound families that matter for flavou
 
 - Essential oils: volatile aromatic compounds (myrcene, humulene, linalool, geraniol, and dozens of others) that produce pine, citrus, floral, herbal and spicy aromas. These are delicate: a long boil drives them off, so brewers who want aroma add hops late in the boil or as cold dry-hop additions after fermentation.
 
-- Thiols: sulfur-bearing compounds that produce the intensely tropical, "juicy", guava / passionfruit / grapefruit character of modern hops like Citra, Mosaic and Galaxy. Thiol biotransformation during fermentation explains why the same hops taste noticeably different when used in a NEIPA versus a West Coast IPA.
+- Thiols: sulphur-bearing compounds that produce the intensely tropical, "juicy", guava / passionfruit / grapefruit character of modern hops like Citra, Mosaic and Galaxy. Thiol biotransformation during fermentation explains why the same hops taste noticeably different when used in a NEIPA versus a West Coast IPA.
 
 If you've ever wondered why the same hop can be described as "piney" by one brewer and "tropical" by another, this is the mechanism: different brewing processes pull different compounds to the foreground. The variety supplies the palette; the brewer chooses which colours to use.
 
@@ -5922,7 +5922,7 @@ The American C-hops
 
 The foundation of modern craft beer. Four cultivars whose names all start with C, all released or popularised in the 1970s–90s, collectively responsible for the West Coast IPA and everything downstream of it.
 
-Each hop below carries a flavour-presence strip: a 0–5 reading across the six categories plus an overall intensity bar. Ratings are editorial, anchored to typical late-addition / dry-hop character, and cross-checked against Beer Maverick. Treat them as a reading aid, not a lab result.
+The first five hops below carry a flavour-presence strip: a 0–5 reading across the six categories plus an overall intensity bar. Ratings are editorial, anchored to typical late-addition / dry-hop character, and cross-checked against Beer Maverick. Treat them as a reading aid, not a lab result.
 
 Cascade USA · 1972
 
@@ -6062,7 +6062,7 @@ Intensity
 
 Modern American (tropical) hops
 
-The second wave. Released from 2007 onwards, these varieties shifted the IPA conversation from grapefruit-and-pine toward tropical-fruit-juice. The rise of the New England / Hazy IPA in the mid-2010s was largely a rise of these hops, used in dry-hop-heavy, biotransformation-friendly processes.
+The second wave. Released from 2007 onwards, these varieties shifted the IPA conversation from grapefruit-and-pine towards tropical-fruit-juice. The rise of the New England / Hazy IPA in the mid-2010s was largely a rise of these hops, used in dry-hop-heavy, biotransformation-friendly processes.
 
 Citra USA · 2007
 
@@ -6279,7 +6279,7 @@ What makes noble hops different?
 The noble hops are the four traditional continental European varieties used in Czech pilsners, German lagers, Belgian pale ales and witbiers: Saaz, Hallertauer Mittelfrüh, Tettnanger and Spalter. They're low in alpha acids (so they bitter gently) and high in delicate floral/spicy/herbal oils. A great Czech pilsner or a German helles owes its clean, snappy character to noble hops doing restrained, elegant work rather than the hop-bomb intensity of a West Coast IPA.
 
 Why do some new hops taste like coconut or cannabis?
-Modern hop breeding has pushed into genuinely novel flavour territory. Sabro (released 2018) has a distinct coconut-cream character that seems to surprise first-time drinkers every time. Dank, resinous, "weed-like" notes, especially from Columbus, Simcoe and Chinook, come from cannabinoid-adjacent compounds that hops share with cannabis (they're in the same botanical family). These aren't metaphors brewers reach for; they're literal shared aroma chemistry.
+Modern hop breeding has pushed into genuinely novel flavour territory. Sabro (released 2018) has a distinct coconut-cream character that seems to surprise first-time drinkers every time. Dank, resinous, "weed-like" notes, especially from Columbus, Simcoe and Chinook, come from aroma compounds that hops share with cannabis, their cousin in the same plant family: terpenes such as myrcene and humulene, and sulphur compounds called thiols. The comparison is chemistry, not metaphor.
 
 Which hop should I try first if I'm new to craft beer?
 Start with Cascade in a pale ale like Sierra Nevada Pale. It's the foundational American hop, approachable grapefruit-and-pine, moderate intensity. From there, try a Citra-forward NEIPA to taste the modern tropical end of the spectrum. Then pull back to an English pale ale with East Kent Goldings for the herbal/marmalade register. Three beers, three very different hop conversations.

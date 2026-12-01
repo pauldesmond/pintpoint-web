@@ -68,6 +68,12 @@
       .oct-body { grid-template-columns: 1fr; }
     }
   </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BlogPosting","headline":"Beerology: The Anatomy of a Pint","description":"A better way to picture what a beer feels like to drink: an eight-axis reading method, demonstrated on Pressure Drop's Bosko West Coast IPA.","author":{"@id":"https://pintpoint.co.uk/#organization"},"publisher":{"@id":"https://pintpoint.co.uk/#organization"},"datePublished":"2026-06-02","url":"https://pintpoint.co.uk/blog/beerology-anatomy-of-a-pint.html","image":"https://pintpoint.co.uk/blog/images/beerology-anatomy-of-a-pint.jpg","mainEntityOfPage":"https://pintpoint.co.uk/blog/beerology-anatomy-of-a-pint.html"}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pintpoint.co.uk/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://pintpoint.co.uk/blog/"},{"@type":"ListItem","position":3,"name":"Beerology: The Anatomy of a Pint"}]}
+  </script>
 </head>
 <body>
   <nav aria-label="Primary">
@@ -105,7 +111,7 @@
 
     <h2>The first reading</h2>
 
-    <p><strong>Pressure Drop Bosko</strong>: West Coast IPA, 6.5% ABV. A London-brewed WCIPA that's become a benchmark for the style in the UK, available on cask and keg widely. Hopped with Mosaic, Simcoe and Citra, three of the C-hop pantheon, doing pine, citrus and tropical work over a caramel-malt spine.</p>
+    <p><strong>Pressure Drop Bosko</strong>: West Coast IPA, 6.5% ABV. A London-brewed WCIPA that's become a benchmark for the style in the UK, available on cask and keg widely. Hopped with Mosaic, Simcoe and Citra, doing pine, citrus and tropical work over a caramel-malt spine.</p>
 
 <ul>
       <li><span class="highlight">Body</span> 6: distinctly fuller than a pale ale; not haze-pillowy, but more weight on the palate than the lean WCIPA stereotype suggests.</li>
@@ -180,7 +186,7 @@
 
     <p>The eight axes do the quantitative work: Body, Bitterness, Sweetness, Roast, Fruit, Finish, Softness, Complexity, each 1–10. The shape across those eight is the beer's <em>skeleton</em><span>, deliberately a different axis set from the recommender's in-app visualisations.</span> <span>If you already think about beer in terms of aroma, taste and mouthfeel, the eight sit quite naturally on top: Body and Softness describe mouthfeel; Bitterness, Sweetness, Roast and Fruit capture most of the flavour picture; Finish lingers at the end; Complexity is what makes the whole thing feel simple or layered.</span> The drinker cues sit underneath. The anatomical-poster wrapper (first-contact sweetness, mid-palate spread, finish grip, aftertaste echo) does the visual register. One "what it feels like" sentence, in plain English, is the soul. One closing Beerology verdict line ties it.</p>
 
-    <p>PINtPOINT ships two recommender visualisations alongside Beerology, both built on a shared 5-axis core (Sweet · Bitter · Sour · Body · Strength): a <span class="highlight">TastePentagon</span> radar for the brand-mark single-beer view, and a <span class="highlight">FlavourEqualizer</span> that surfaces a beer's personality across <span class="highlight">five families</span>: Hop (Citrusy · Tropical · Piney · Floral), Malt (Toasty · Roasty · Smoky · Bready · Chocolatey · Caramel), Fruit (Juicy · Stone-fruity), Yeast (Spicy · Funky · Estery), and Finish (Crisp · Dry · Soft). Twenty-three labels in total, picked per beer from a ranked list. A NEIPA reads four hop/fruit notes plus Soft (juicy mouthfeel); a saison reads Spicy alongside Dry and Yeasty; a Schlenkerla rauchbier reads Smoky=5 outright; a Tegernseer helles reads Bready and Crisp where most beers show parent labels. Labels float across families by score rather than a fixed slot per family.</p>
+    <p>PINtPOINT ships two recommender visualisations alongside Beerology, both built on a shared 5-axis core (Sweet · Bitter · Sour · Body · Strength): a <span class="highlight">TastePentagon</span> radar for the brand-mark single-beer view, and a <span class="highlight">FlavourEqualizer</span> that surfaces a beer's personality across <span class="highlight">five families</span>: Hop (Hoppy · Citrusy · Tropical · Piney · Floral), Malt (Malty · Toasty · Roasty · Smoky · Bready · Chocolatey · Caramel), Fruit (Fruity · Juicy · Stone-fruity), Yeast (Yeasty · Spicy · Funky · Estery), and Finish (Smooth · Crisp · Dry · Soft). Twenty-three labels in total, each family's parent plus its specifics, picked per beer from a ranked list. A NEIPA reads four hop/fruit notes plus Soft (juicy mouthfeel); a saison reads Spicy alongside Dry and Yeasty; a Schlenkerla rauchbier reads Smoky=5 outright; a Tegernseer helles reads Bready and Crisp where most beers show parent labels. Labels float across families by score rather than a fixed slot per family.</p>
 
     <p>The eight columns of the FlavourEqualizer aren't all fixed any more. Three are always personality (the top three ranked candidates); the BITTER, SWEET and SOUR columns are <em>swappable</em>: when their underlying axis score is low (a NEIPA's bitter is often 2, sweet 1, sour 0), they surrender their slot to the next personality candidate down the ranking. Net effect: a beer with quiet structural axes can show up to six personality bars; a beer where bitter or sour is doing real work keeps them. The visual stays eight columns; the allocation reflows per beer. Both visualisations answer the recommender's question at thumbnail and tap-list density: <em>is this beer's shape close to my preferred shape?</em></p>
 
@@ -190,12 +196,6 @@
 
     <ul>
       <li><span class="highlight">Not new sensory science.</span> The eight axes are descended from generations of beer-writing: Cornell, Protz, Mosher, BJCP. We've reshuffled, not discovered.</li>
-      <!-- 2026-06-03: independent corroboration of the two scope-outs below:
-           Beer Republic's flavour-profile article (beerrepublic.uk/blogs/news/beer-flavor-profiles)
-           treats yeast/phenolic and sour/funk as first-class vocabulary. Both
-           are honest gaps in Beerology, not pedantic omissions. Parked for
-           future axis additions; if a v2 revisits the axis set, this is where
-           the conversation starts. -->
       <li><span class="highlight">Not a sour-beer framework.</span> The axes are built for the hop/malt mainstream: IPAs, lagers, stouts, browns, the bulk of what's on a UK pub draught list. Gose, lambic, Berliner Weisse and other acidity-led styles need their own vocabulary; this card will under-report them.</li>
       <li><span class="highlight">Not built for yeast-led styles.</span> Phenolic and ester-driven character has no dedicated axis here: the banana/clove of a witbier, the pepper-and-funk of a saison, the candy-dried-fruit signature of Belgian dubbels and tripels. The card will read a saison as "fruity, medium-bodied, slightly tart" and miss what defines the style. Same shape of limitation as the sour gap above: a future lever, not a pedantic omission.</li>
       <li><span class="highlight">Not a single-source-of-truth on any beer.</span> Two careful drinkers reading the same pint on different days will score the malt one notch apart, call the finish "dry" vs "long", split bitterness from 7 to 8. That isn't Beerology breaking down. That is beer doing what beer does (batch, freshness, glassware, mood, what you ate before). The framework's value is the <em>shape</em>, which axes lead, which are absent, where the pint sits among other pints, rather than the specific score on any given axis. Read each card as "this drinker, this occasion." If the shape stays consistent across readings, that's the signal.</li>

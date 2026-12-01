@@ -11,7 +11,7 @@
   <link rel="alternate" type="application/rss+xml" title="PINtPRESS" href="https://pintpoint.co.uk/blog/feed.xml" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://pintpoint.co.uk/blog/beer-recommendation-systems-what-most-get-wrong.html" />
-  <meta property="og:title" content="What's Wrong With Beer Recommendation Systems" />
+  <meta property="og:title" content="Beer Recommendation Systems: What Most Get Wrong" />
   <meta property="og:description" content="Cold start, popularity bias, and geography-blindness are why collaborative-filtering beer recommenders struggle. Here's another way." />
   <meta property="og:image" content="https://pintpoint.co.uk/blog/images/beer-recommendation-systems-what-most-get-wrong.jpg" />
   <meta property="og:image:width" content="1254" />
@@ -20,7 +20,7 @@
   <meta property="og:image:alt" content="A drinker in a waistcoat and neckerchief rests his chin on his hand and studies a half-drunk pint, a blackboard of star ratings beside him for glass, hops, barley and flask, and an open notebook ticking off aroma, bitterness, body, balance and finish." />
   <meta property="fb:app_id" content="1892965231402903" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="What's Wrong With Beer Recommendation Systems" />
+  <meta name="twitter:title" content="Beer Recommendation Systems: What Most Get Wrong" />
   <meta name="twitter:description" content="A response to two public beer-recommender projects, and a different approach built into PINtPOINT." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
@@ -28,7 +28,7 @@
   {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "headline": "What's Wrong With Beer Recommendation Systems (And What PINtPOINT Does Differently)",
+    "headline": "Beer Recommendation Systems: What Most Get Wrong",
     "description": "A response to two public beer-recommender projects, Ethan Haley's Untappd analysis and NYC Data Science's Ninkasi, and a different approach built into PINtPOINT.",
     "author": { "@id": "https://pintpoint.co.uk/#organization" },
     "publisher": { "@id": "https://pintpoint.co.uk/#organization" },
@@ -46,7 +46,7 @@
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://pintpoint.co.uk/" },
       { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://pintpoint.co.uk/blog/" },
-      { "@type": "ListItem", "position": 3, "name": "What's Wrong With Beer Recommendation Systems" }
+      { "@type": "ListItem", "position": 3, "name": "Beer Recommendation Systems: What Most Get Wrong" }
     ]
   }
   </script>
@@ -68,7 +68,7 @@
       {
         "@type": "Question",
         "name": "How does PINtPOINT's PINtDEXTER recommender work?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Three layers: (1) Sip-or-Skip + Head-to-Head pair rounds build a style profile from binary choices; (2) that profile sits behind a 13-style preference layer plus direct flavour, body and strength tuning the user can adjust, and the resolver applies that tuning per style family rather than globally; (3) recent tap activity at nearby venues is scored against the profile, so recommendations stay tied to beer recently seen on tap near you." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Four layers: (1) Sip-or-Skip and Head-to-Head pair rounds build a style profile from binary choices; (2) TUNeDEXTER sliders let the user override that profile directly, applied per style family rather than globally; (3) every beer carries its own LLM-scored flavour profile, independent of any user; (4) recent tap activity at nearby venues is scored against the profile, so recommendations stay tied to beer recently seen on tap near you." }
       },
       {
         "@type": "Question",
@@ -228,7 +228,7 @@
 
   <article class="content">
     <p class="meta"><span class="imprint">PINtPRESS</span><span class="category essay">Essay</span>29 March 2026 · Product</p>
-    <h1>What's Wrong With Beer <em>Recommendation Systems</em> (And What PINtPOINT Does Differently)</h1>
+    <h1>Beer <em>Recommendation Systems</em>: What Most Get Wrong</h1>
 
     <p class="lede">Every couple of years, a smart data-science student builds a beer recommender on top of Untappd or RateBeer data and posts the write-up. The models are often solid. The question they rarely answer is simpler: <span class="highlight">is this useful to someone standing at a bar tonight?</span></p>
 
@@ -281,7 +281,7 @@
         </div>
         <div class="venue-hint">switch profile ↓</div>
       </div>
-      <p class="venue-sub">Below: a real tap list from <strong>Chelmsford Brewing Company</strong> (10 beers pouring as of this morning) scored against four reader profiles. Tap a profile, watch the ranking re-sort. The same beer doesn't win every time. That's the geography-blindness fix.</p>
+      <p class="venue-sub">A real tap list from <strong>Chelmsford Brewing Company</strong>, the 10 beers pouring on 7 June 2026, scored against five reader profiles. Tap a profile and the ranking re-sorts. The same beer doesn't win every time.</p>
       <div class="profile-chips" id="profile-chips" role="group" aria-label="Choose a reader profile">
         <button class="profile-chip" data-profile="0" aria-pressed="true">Hop-forward IPA drinker</button>
         <button class="profile-chip" data-profile="1" aria-pressed="false">Roast-led stout drinker</button>
@@ -307,7 +307,7 @@
       <li><span class="highlight">Head-to-Head</span>: pair rounds that sharpen an existing taste profile</li>
       <li><span class="highlight">Preferred styles</span>: an interpretable layer across 13 style families</li>
       <li><span class="highlight">TUNeDEXTER sliders</span>: manual overrides when the user disagrees</li>
-      <li><span class="highlight">Safe / Adventurous toggle</span>: a single dial that tilts venue scoring toward focused taprooms or wide-range ones</li>
+      <li><span class="highlight">Safe / Adventurous toggle</span>: a single dial that tilts venue scoring towards focused taprooms or wide-range ones</li>
       <li><span class="highlight">Venue-aware ranking</span>: recommendations scored against recent tap activity at nearby venues</li>
     </ul>
     <p>The layered structure is deliberate: the user can see why the app recommended what it did, and correct it if they want.</p>
@@ -342,7 +342,7 @@
       </details>
       <details class="faq-item">
         <summary>How does PINtPOINT's PINtDEXTER recommender work?</summary>
-        <p>Three layers: (1) Sip-or-Skip + Head-to-Head pair rounds build a style profile from binary choices; (2) that profile sits behind a 13-style preference layer plus direct flavour, body and strength tuning the user can adjust, and the resolver applies that tuning per style family rather than globally; (3) recent tap activity at nearby venues is scored against the profile, so recommendations stay tied to beer recently seen on tap near you.</p>
+        <p>Four layers: (1) Sip-or-Skip and Head-to-Head pair rounds build a style profile from binary choices; (2) TUNeDEXTER sliders let the user override that profile directly, applied per style family rather than globally; (3) every beer carries its own LLM-scored flavour profile, independent of any user; (4) recent tap activity at nearby venues is scored against the profile, so recommendations stay tied to beer recently seen on tap near you.</p>
       </details>
       <details class="faq-item">
         <summary>Why do most beer recommenders ignore location?</summary>
