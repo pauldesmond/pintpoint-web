@@ -126,6 +126,14 @@
     .hop-explorer-kicker { font-family: 'SF Mono', Menlo, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--ink); }
     .hop-explorer-title { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.3px; color: var(--ink); }
     .hop-explorer-hint { font-family: 'SF Mono', Menlo, monospace; font-size: 11px; color: var(--muted); }
+    /* Twenty of the twenty-five hops have no six-axis scores yet. They are
+       real hops with real descriptions, so they stay on the page and in the
+       All list, but nothing is drawn or claimed for a signature we have not
+       measured. Detected from the data (all six axes zero), so the state
+       disappears by itself when the scores arrive. */
+    .hop-unscored { font-family: 'SF Mono', Menlo, monospace; font-size: 11px; color: var(--muted); margin-top: 10px; letter-spacing: 0.02em; }
+    .hop-chip.unscored { opacity: 0.62; border-style: dashed; }
+    .hop-explorer-note { font-family: 'SF Mono', Menlo, monospace; font-size: 11px; color: var(--muted); margin: 0 0 4px; }
     .hop-filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
     .hop-filter { font-family: 'SF Mono', Menlo, monospace; font-size: 11px; letter-spacing: 0.03em; color: var(--muted); border: 1px solid var(--rule-soft); border-radius: 0; padding: 6px 12px; cursor: pointer; transition: all .18s ease; }
     .hop-filter:hover { color: var(--ink); border-color: var(--rule); }
@@ -309,6 +317,7 @@
         <button class="hop-filter" data-cat="Floral" aria-pressed="false">Floral</button>
         <button class="hop-filter" data-cat="Earthy" aria-pressed="false">Earthy</button>
       </div>
+      <p class="hop-explorer-note">Twenty hops are not scored yet. They appear under All, and not under a category.</p>
       <div class="hop-chip-grid" id="hop-chip-grid" role="group" aria-label="Choose a hop"></div>
       <div class="hop-explorer-body">
         <div class="hex-stage">
@@ -425,12 +434,14 @@
       <div class="hop-head"><span class="hop-name">Citra</span><span class="hop-tag us">USA · 2007</span></div>
       <div class="hop-desc">The hop that changed the conversation. Intensely tropical: mango, passionfruit, guava and lychee, with a bright citrus backbone. Tolerates huge dry-hop charges without turning vegetal. The signature hop of hazy IPA worldwide. Kernel Citra IPA is a good UK reference.</div>
       <div class="hop-meta"><strong>Primary categories:</strong> Tropical · Citrus &nbsp;·&nbsp; <strong>Alpha:</strong> 11–13%</div>
+      <div class="hop-unscored">Flavour strip not yet scored.</div>
     </div>
 
     <div class="hop">
       <div class="hop-head"><span class="hop-name">Mosaic</span><span class="hop-tag us">USA · 2012</span></div>
       <div class="hop-desc">A Citra descendant with added complexity: blueberry, stone fruit, pine, tropical fruit, a characteristic "earthiness" at higher rates. Harder to dose than Citra (over-hopped Mosaic tastes bitter and one-note) but capable of layered, complex aroma when used well.</div>
       <div class="hop-meta"><strong>Primary categories:</strong> Tropical · Stone fruit · Pine &nbsp;·&nbsp; <strong>Alpha:</strong> 11–13.5%</div>
+      <div class="hop-unscored">Flavour strip not yet scored.</div>
     </div>
 
     <div class="hop">
@@ -452,12 +463,14 @@
       <div class="hop-head"><span class="hop-name">Amarillo</span><span class="hop-tag us">USA · 2000</span></div>
       <div class="hop-desc">Orange citrus, floral, a touch of stone fruit. Gentler and more aromatic than Columbus or Chinook. Three Floyds Zombie Dust is the reference, a beer that's essentially a love letter to Amarillo.</div>
       <div class="hop-meta"><strong>Primary categories:</strong> Citrus · Floral · Stone fruit &nbsp;·&nbsp; <strong>Alpha:</strong> 8–11%</div>
+      <div class="hop-unscored">Flavour strip not yet scored.</div>
     </div>
 
     <div class="hop">
       <div class="hop-head"><span class="hop-name">Strata</span><span class="hop-tag us">USA · 2016</span></div>
       <div class="hop-desc">Newer, increasingly on every good brewery's dry-hop schedule. Passionfruit, strawberry, cannabis resin. Pushes further into the "dank-tropical" corner than Mosaic. Breweries like Verdant (UK) and Great Notion (US) use it heavily.</div>
       <div class="hop-meta"><strong>Primary categories:</strong> Tropical · Pine &amp; resin &nbsp;·&nbsp; <strong>Alpha:</strong> 11–13%</div>
+      <div class="hop-unscored">Flavour strip not yet scored.</div>
     </div>
 
     <h2 id="english">English hops</h2>
@@ -468,24 +481,28 @@
       <div class="hop-head"><span class="hop-name">East Kent Goldings (EKG)</span><span class="hop-tag uk">England · 1790s</span></div>
       <div class="hop-desc">The definitive English aroma hop. Floral, honeyed, orange-marmalade, a whisper of tobacco. Traditional in best bitters and pale ales. Fuller's London Pride is the quintessential EKG beer. Restrained and elegant; if a UK cask ale is doing subtle aromatic work, it's probably on EKG.</div>
       <div class="hop-meta"><strong>Primary categories:</strong> Floral · Earthy &amp; spicy &nbsp;·&nbsp; <strong>Alpha:</strong> 4–6.5%</div>
+      <div class="hop-unscored">Flavour strip not yet scored.</div>
     </div>
 
     <div class="hop">
       <div class="hop-head"><span class="hop-name">Fuggles</span><span class="hop-tag uk">England · 1875</span></div>
       <div class="hop-desc">Earthy, woody, minty, hedgerow. The workhorse of English brewing from the late 19th century onwards. Deeper and more rustic than EKG. Common in porters, stouts, and traditional bitters.</div>
       <div class="hop-meta"><strong>Primary categories:</strong> Earthy &amp; spicy · Floral &amp; herbal &nbsp;·&nbsp; <strong>Alpha:</strong> 3.5–5.5%</div>
+      <div class="hop-unscored">Flavour strip not yet scored.</div>
     </div>
 
     <div class="hop">
       <div class="hop-head"><span class="hop-name">Challenger</span><span class="hop-tag uk">England · 1972</span></div>
       <div class="hop-desc">More assertive than Fuggles or EKG: moderate bitterness, cedar, green tea, a touch of orange peel. A popular bittering hop across modern English ales; Thornbridge Jaipur uses it alongside American hops to bridge the two traditions.</div>
       <div class="hop-meta"><strong>Primary categories:</strong> Earthy &amp; spicy · Citrus &nbsp;·&nbsp; <strong>Alpha:</strong> 6.5–8.5%</div>
+      <div class="hop-unscored">Flavour strip not yet scored.</div>
     </div>
 
     <div class="hop">
       <div class="hop-head"><span class="hop-name">Bramling Cross</span><span class="hop-tag uk">England · 1927</span></div>
       <div class="hop-desc">The one genuine surprise in the English catalogue. Blackcurrant, loganberry, almost jammy. An EKG descendant that wandered off into fruit territory. Increasingly turning up in modern English pale ales by brewers wanting fruit character without the Citra accent.</div>
       <div class="hop-meta"><strong>Primary categories:</strong> Stone fruit &amp; berry · Earthy &nbsp;·&nbsp; <strong>Alpha:</strong> 6–8%</div>
+      <div class="hop-unscored">Flavour strip not yet scored.</div>
     </div>
 
     <h2 id="noble">Continental noble hops</h2>
@@ -496,24 +513,28 @@
       <div class="hop-head"><span class="hop-name">Saaz (Žatec)</span><span class="hop-tag de">Czech Republic · medieval</span></div>
       <div class="hop-desc">The hop of Czech pilsner. Soft, floral and spicy: clove and fresh-cut hay with a delicate herbal finish. Pilsner Urquell's signature. Saaz doesn't bitter aggressively; it gives snap and elegance, which is why Czech pilsners are so distinctive.</div>
       <div class="hop-meta"><strong>Primary categories:</strong> Floral · Earthy &amp; spicy &nbsp;·&nbsp; <strong>Alpha:</strong> 3–4.5%</div>
+      <div class="hop-unscored">Flavour strip not yet scored.</div>
     </div>
 
     <div class="hop">
       <div class="hop-head"><span class="hop-name">Hallertauer Mittelfrüh</span><span class="hop-tag de">Germany · pre-1800s</span></div>
       <div class="hop-desc">The backbone of German helles, Munich lager and many Belgian witbiers. Slightly herbal, slightly floral, minimally assertive. Doing almost nothing well, which is hard to overstate as a skill.</div>
       <div class="hop-meta"><strong>Primary categories:</strong> Floral &amp; herbal · Earthy &nbsp;·&nbsp; <strong>Alpha:</strong> 3–5.5%</div>
+      <div class="hop-unscored">Flavour strip not yet scored.</div>
     </div>
 
     <div class="hop">
       <div class="hop-head"><span class="hop-name">Tettnanger</span><span class="hop-tag de">Germany · 1800s</span></div>
       <div class="hop-desc">Clean, mild, floral, a touch of fruit. Similar territory to Hallertau but with more delicate fruit character: think white grape, hay, elderflower. Common in Belgian pale ales and German pilsners.</div>
       <div class="hop-meta"><strong>Primary categories:</strong> Floral · Herbal &nbsp;·&nbsp; <strong>Alpha:</strong> 3.5–5.5%</div>
+      <div class="hop-unscored">Flavour strip not yet scored.</div>
     </div>
 
     <div class="hop">
       <div class="hop-head"><span class="hop-name">Spalter Spalt</span><span class="hop-tag de">Germany · medieval</span></div>
       <div class="hop-desc">The least-known of the four nobles internationally, but cherished in Franconian breweries. Earthy, herbal, peppery. Often used in altbier and Munich-style lagers.</div>
       <div class="hop-meta"><strong>Primary categories:</strong> Earthy &amp; spicy · Herbal &nbsp;·&nbsp; <strong>Alpha:</strong> 2.5–5%</div>
+      <div class="hop-unscored">Flavour strip not yet scored.</div>
     </div>
 
     <h2 id="southern">Southern hemisphere hops</h2>
@@ -524,30 +545,35 @@
       <div class="hop-head"><span class="hop-name">Nelson Sauvin</span><span class="hop-tag nz">New Zealand · 2000</span></div>
       <div class="hop-desc">White wine grapes, specifically Sauvignon Blanc (the name is literal). Gooseberry, passion fruit, fresh herbs. Unlike anything else on this list. When you taste it for the first time you'll know immediately: it's the "is this a beer or a wine?" hop.</div>
       <div class="hop-meta"><strong>Primary categories:</strong> Tropical · Stone fruit · Floral &nbsp;·&nbsp; <strong>Alpha:</strong> 12–13%</div>
+      <div class="hop-unscored">Flavour strip not yet scored.</div>
     </div>
 
     <div class="hop">
       <div class="hop-head"><span class="hop-name">Motueka</span><span class="hop-tag nz">New Zealand · 2000</span></div>
       <div class="hop-desc">Lemon and lime, mandarin, a clean floral lift. Popular in crispy hoppy lagers and pale ales where brewers want zest without the heavy tropical Citra signature. Pernicious Weed (8 Wired) is a strong showcase.</div>
       <div class="hop-meta"><strong>Primary categories:</strong> Citrus · Floral &nbsp;·&nbsp; <strong>Alpha:</strong> 6.5–7.5%</div>
+      <div class="hop-unscored">Flavour strip not yet scored.</div>
     </div>
 
     <div class="hop">
       <div class="hop-head"><span class="hop-name">Riwaka</span><span class="hop-tag nz">New Zealand · 1997</span></div>
       <div class="hop-desc">Intense grapefruit, pink grapefruit specifically: more than Cascade, more than Centennial. Small harvests make Riwaka scarce and premium-priced. When it's used well (Kernel, Garage Project) it's instantly recognisable.</div>
       <div class="hop-meta"><strong>Primary categories:</strong> Citrus · Tropical &nbsp;·&nbsp; <strong>Alpha:</strong> 4.5–6.5%</div>
+      <div class="hop-unscored">Flavour strip not yet scored.</div>
     </div>
 
     <div class="hop">
       <div class="hop-head"><span class="hop-name">Galaxy</span><span class="hop-tag au">Australia · 2009</span></div>
       <div class="hop-desc">Peach, passionfruit, citrus. Extremely high essential oil levels (among the highest of any hop) give Galaxy an intensity that cuts through even muddy hazy IPAs. Balter XPA is a good Australian reference.</div>
       <div class="hop-meta"><strong>Primary categories:</strong> Tropical · Stone fruit · Citrus &nbsp;·&nbsp; <strong>Alpha:</strong> 13–15%</div>
+      <div class="hop-unscored">Flavour strip not yet scored.</div>
     </div>
 
     <div class="hop">
       <div class="hop-head"><span class="hop-name">Vic Secret</span><span class="hop-tag au">Australia · 2013</span></div>
       <div class="hop-desc">Pine, mango, dank. Similar family to Galaxy but with a more resinous pine edge. Increasingly common in modern UK and European IPAs; Verdant, Deya and Track all use it regularly.</div>
       <div class="hop-meta"><strong>Primary categories:</strong> Tropical · Pine &amp; resin &nbsp;·&nbsp; <strong>Alpha:</strong> 14–17%</div>
+      <div class="hop-unscored">Flavour strip not yet scored.</div>
     </div>
 
     <h2 id="newer">Newer and experimental</h2>
@@ -558,18 +584,21 @@
       <div class="hop-head"><span class="hop-name">Sabro</span><span class="hop-tag us">USA · 2018</span></div>
       <div class="hop-desc">Coconut. Actually coconut. Also cream, mint, stone fruit and citrus, but first-time drinkers always notice the coconut. A polarising hop: when it works (Stillwater's Extra Extra, some Modern Times lineage) it's genuinely novel; when overused it tastes like suntan lotion.</div>
       <div class="hop-meta"><strong>Primary categories:</strong> Tropical (weirder register) &nbsp;·&nbsp; <strong>Alpha:</strong> 13–17%</div>
+      <div class="hop-unscored">Flavour strip not yet scored.</div>
     </div>
 
     <div class="hop">
       <div class="hop-head"><span class="hop-name">HBC 586</span><span class="hop-tag us">USA · 2020s</span></div>
       <div class="hop-desc">Named numerically until it earns a trademark. Intense melon, stone fruit, peach, a strawberry note. Still in limited release; increasingly showing up as a feature hop in single-hop release series by curious brewers.</div>
       <div class="hop-meta"><strong>Primary categories:</strong> Stone fruit · Tropical &nbsp;·&nbsp; <strong>Alpha:</strong> ~11%</div>
+      <div class="hop-unscored">Flavour strip not yet scored.</div>
     </div>
 
     <div class="hop">
       <div class="hop-head"><span class="hop-name">Eclipse</span><span class="hop-tag au">Australia · 2020</span></div>
       <div class="hop-desc">Mandarin, grapefruit, pine, almost as if Galaxy and a classic American C-hop had a child. Sits between the tropical Australian register and the cleaner West Coast style. Balter and Stone &amp; Wood use it in flagship releases.</div>
       <div class="hop-meta"><strong>Primary categories:</strong> Citrus · Pine &amp; resin &nbsp;·&nbsp; <strong>Alpha:</strong> 16–19%</div>
+      <div class="hop-unscored">Flavour strip not yet scored.</div>
     </div>
 
     <h2 id="styles">Which styles showcase which hops</h2>
@@ -736,6 +765,10 @@
     var currentFilter = 'all';
     var currentHopIndex = 0;
 
+    function unscored(h) {
+      return h.s.every(function(v) { return v === 0; });
+    }
+
     function renderHexagon(hopIndex) {
       var hop = HOPS[hopIndex];
       if (!hop) return;
@@ -757,8 +790,10 @@
       document.getElementById('hop-detail-name').textContent = hop.n;
       document.getElementById('hop-detail-origin').textContent = hop.o;
       document.getElementById('hop-detail-blurb').textContent = hop.d;
-      document.getElementById('hop-intensity-fill').style.width = (hop.i / 5 * 100) + '%';
-      document.getElementById('hop-intensity-val').textContent = hop.i + '/5';
+      var bare = unscored(hop);
+      document.getElementById('hop-intensity-fill').style.width = bare ? '0%' : (hop.i / 5 * 100) + '%';
+      document.getElementById('hop-intensity-val').textContent = bare ? 'not scored yet' : hop.i + '/5';
+      document.getElementById('hop-detail').classList.toggle('is-unscored', bare);
     }
 
     function renderChips() {
@@ -773,8 +808,9 @@
           if (hop.s[axisIdx] < 3 || hop.s[axisIdx] < maxScore) return;
         }
         var chip = document.createElement('button');
-        chip.className = 'hop-chip';
+        chip.className = unscored(hop) ? 'hop-chip unscored' : 'hop-chip';
         chip.textContent = hop.n;
+        if (unscored(hop)) chip.title = 'Flavour signature not scored yet';
         chip.setAttribute('aria-pressed', i === currentHopIndex ? 'true' : 'false');
         chip.addEventListener('click', function() {
           currentHopIndex = i;
@@ -786,6 +822,15 @@
         });
         grid.appendChild(chip);
       });
+      // Only five hops are scored, and they are all citrus or pine, so four of
+      // the six categories currently match nothing. An empty strip reads as a
+      // broken filter; say what it is instead.
+      if (currentFilter !== 'all' && !grid.children.length) {
+        var none = document.createElement('p');
+        none.className = 'hop-explorer-note';
+        none.textContent = 'No hop is scored for ' + currentFilter.toLowerCase() + ' yet. Choose All to see every hop.';
+        grid.appendChild(none);
+      }
       // If current hop is filtered out, jump to the first visible
       var visible = HOPS.findIndex(function(h, i) {
         if (currentFilter === 'all') return true;
