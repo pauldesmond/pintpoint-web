@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-30",
- "count": 1291,
+ "generated_at": "2026-12-01",
+ "count": 1289,
  "venues": [
   {
    "slug": "le-bettignies-bbp-lille-lille",
@@ -91,6 +91,14 @@
    "kind": "live"
   },
   {
+   "slug": "the-firkin-newton-le-willows",
+   "name": "The Firkin",
+   "city": "Newton-le-Willows",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "gamma-nv-k-benhavn",
    "name": "Gamma NV",
    "city": "København",
@@ -102,6 +110,14 @@
    "slug": "the-john-fielding-cwmbran",
    "name": "The John Fielding",
    "city": "Cwmbran",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "cricketers-gillingham",
+   "name": "Cricketers",
+   "city": "Gillingham",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -192,14 +208,6 @@
    "city": "Auckland",
    "country_code": "NZ",
    "country_name": "New Zealand",
-   "kind": "live"
-  },
-  {
-   "slug": "the-wellington-hotel-waterloo-london",
-   "name": "The Wellington Hotel, Waterloo",
-   "city": "London",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -520,6 +528,14 @@
    "city": "Swords",
    "country_code": "IE",
    "country_name": "Ireland",
+   "kind": "live"
+  },
+  {
+   "slug": "the-blue-bell-warrington",
+   "name": "The Blue Bell",
+   "city": "Warrington",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -846,6 +862,14 @@
    "slug": "the-wellington-birmingham",
    "name": "The Wellington",
    "city": "Birmingham",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "the-railway-gillingham",
+   "name": "The Railway",
+   "city": "Gillingham",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -1531,14 +1555,6 @@
    "kind": "live"
   },
   {
-   "slug": "the-bulls-head-hailsham",
-   "name": "The Bull's Head",
-   "city": "Hailsham",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "b148-the-place-to-beer-lille",
    "name": "B148 - The Place to Beer",
    "city": "Lille",
@@ -2203,14 +2219,6 @@
    "kind": "live"
   },
   {
-   "slug": "brauart-d-sseldorf-d-sseldorf",
-   "name": "BrauArt Düsseldorf",
-   "city": "Düsseldorf",
-   "country_code": "DE",
-   "country_name": "Germany",
-   "kind": "live"
-  },
-  {
    "slug": "smiths-craft-beer-house-queenstown",
    "name": "Smiths Craft Beer House",
    "city": "Queenstown",
@@ -2371,22 +2379,6 @@
    "kind": "live"
   },
   {
-   "slug": "caf-smagl-s-aarhus",
-   "name": "Café Smagløs",
-   "city": "Aarhus",
-   "country_code": "DK",
-   "country_name": "Denmark",
-   "kind": "live"
-  },
-  {
-   "slug": "queen-st-brewhouse-colchester",
-   "name": "Queen St Brewhouse",
-   "city": "Colchester",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "elysian-brewing-capitol-hill-pub-seattle",
    "name": "Elysian Brewing - Capitol Hill Pub",
    "city": "Seattle",
@@ -2424,6 +2416,14 @@
    "city": "København K",
    "country_code": "DK",
    "country_name": "Denmark",
+   "kind": "live"
+  },
+  {
+   "slug": "the-ferry-boat-runcorn",
+   "name": "The Ferry Boat",
+   "city": "Runcorn",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -2574,14 +2574,6 @@
    "slug": "the-coach-and-horses-london",
    "name": "The Coach & Horses",
    "city": "London",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "6-barrels-totton",
-   "name": "6 Barrels",
-   "city": "Totton",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -3174,14 +3166,6 @@
    "slug": "sunflower-belfast",
    "name": "Sunflower",
    "city": "Belfast",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "the-harp-inn-little-neston",
-   "name": "The Harp Inn",
-   "city": "Little Neston",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -4395,14 +4379,6 @@
    "kind": "live"
   },
   {
-   "slug": "liquorice-brentwood",
-   "name": "Liquorice",
-   "city": "Brentwood",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "mcleans-pub-montr-al",
    "name": "McLean's Pub",
    "city": "Montréal",
@@ -4510,6 +4486,14 @@
    "slug": "the-station-tavern-cambridge",
    "name": "The Station Tavern",
    "city": "Cambridge",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "the-kings-arms-london",
+   "name": "The Kings Arms",
+   "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
