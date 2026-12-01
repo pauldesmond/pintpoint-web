@@ -97,10 +97,16 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://pintpoint.co.uk/blog/a-cask-christened-father-christmas.html</loc>
+    <loc>https://pintpoint.co.uk/blog/what-the-dickens-did-he-drink-and-where.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pintpoint.co.uk/blog/a-cask-christened-father-christmas.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://pintpoint.co.uk/blog/calverts-best-in-hogarths-beer-street.html</loc>
@@ -112,7 +118,7 @@
     <loc>https://pintpoint.co.uk/blog/old-tom-strong-ale-sweet-gin-and-a-cat.html</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://pintpoint.co.uk/blog/the-golden-hind-a-boots-kit-and-a-plastic-dustbin.html</loc>
