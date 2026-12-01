@@ -38,7 +38,35 @@
     .path .path-q { font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 8px; font-style: italic; }
     .path .path-route { font-size: 0.95rem; color: var(--muted); line-height: 1.7; }
     .path .path-route a { color: var(--ink); }
-    .essay-card { border: 1px solid var(--rule-soft); border-radius: 0; padding: 24px 26px; margin-bottom: 16px; }
+    .essay-card { border: 1px solid var(--rule-soft); border-radius: 0; padding: 24px 26px; margin-bottom: 16px;
+      display: grid; grid-template-columns: 132px 1fr; gap: 18px; align-items: start; }
+    .essay-card > .cover { display: block; line-height: 0; border: 1px solid var(--rule); }
+    .essay-card > .cover:hover, .essay-card > .cover:focus-visible { border-color: var(--amber-ink); outline: none; }
+    .essay-card > .cover img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+    .essay-card > div > .ec-desc:last-child { margin-bottom: 0; }
+    @media (max-width: 560px) {
+      .essay-card { grid-template-columns: 1fr; gap: 12px; }
+      .essay-card > .cover { max-width: 180px; }
+    }
+
+    /* Long-press a cover to see the art at its own size, the same gesture the
+       shelf on /blog/ uses. The tiles are cut small enough to recognise a
+       cover and not to read one, and the lettering is half the point of
+       these. The callout has to go or iOS answers the press with its own
+       share sheet first. */
+    .essay-card > .cover { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+    .tile-zoom { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center;
+      justify-content: center; padding: 20px; background: rgba(12, 10, 8, .94); cursor: zoom-out; }
+    .tile-zoom[hidden] { display: none; }
+    .tile-zoom figure { margin: 0; float: none; width: min(94vw, 84vh, 1100px);
+      display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .tile-zoom figure img { display: block; width: 100%; height: auto; max-height: 84vh;
+      outline: none; border: 1px solid rgba(255, 255, 255, .22); }
+    .tile-zoom figcaption { margin: 0; padding: 0; border-top: 0; font-family: var(--sans);
+      font-size: .78rem; letter-spacing: .04em; color: rgba(255, 255, 255, .82);
+      text-align: center; max-width: 46ch; line-height: 1.5; }
+    .tile-zoom .dismiss { display: block; margin-top: 2px; font-size: .68rem; letter-spacing: .12em;
+      text-transform: uppercase; color: rgba(255, 255, 255, .5); }
     .essay-card .ec-role { display: inline-block; font-size: 0.7rem; letter-spacing: 2px; color: var(--ink); text-transform: uppercase; font-weight: 700; margin-bottom: 8px; }
     .essay-card .ec-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.3px; }
     .essay-card .ec-title a { color: var(--ink); text-decoration: none; }
@@ -130,27 +158,59 @@
     <h2>The four essays</h2>
 
     <div class="essay-card">
-      <span class="ec-role">1 · Problem</span>
-      <div class="ec-title"><a href="beer-recommendation-systems-what-most-get-wrong.html">Beer Recommendation Systems: What Most Get Wrong</a></div>
-      <p class="ec-desc">Why collaborative-filtering recommenders, the ones built on top of Untappd ratings or RateBeer reviews, keep producing the same disappointing pours. Cold start, popularity bias, geography-blindness. A response to two public academic attempts, and the design constraint PINtPOINT optimises against instead.</p>
+      <a class="cover" href="beer-recommendation-systems-what-most-get-wrong.html" data-full="/blog/images/beer-recommendation-systems-what-most-get-wrong.jpg" aria-label="Beer Recommendation Systems: What Most Get Wrong" aria-hidden="true" tabindex="-1">
+        <picture>
+          <source type="image/webp" srcset="/blog/images/tiles/beer-recommendation-systems-what-most-get-wrong-240.webp 240w, /blog/images/tiles/beer-recommendation-systems-what-most-get-wrong-480.webp 480w" sizes="132px" />
+          <img src="/blog/images/tiles/beer-recommendation-systems-what-most-get-wrong-240.jpg" srcset="/blog/images/tiles/beer-recommendation-systems-what-most-get-wrong-240.jpg 240w, /blog/images/tiles/beer-recommendation-systems-what-most-get-wrong-480.jpg 480w" sizes="132px" width="240" height="240" loading="lazy" decoding="async" alt="" />
+        </picture>
+      </a>
+      <div>
+        <span class="ec-role">1 · Problem</span>
+        <div class="ec-title"><a href="beer-recommendation-systems-what-most-get-wrong.html">Beer Recommendation Systems: What Most Get Wrong</a></div>
+        <p class="ec-desc">Why collaborative-filtering recommenders, the ones built on top of Untappd ratings or RateBeer reviews, keep producing the same disappointing pours. Cold start, popularity bias, geography-blindness. A response to two public academic attempts, and the design constraint PINtPOINT optimises against instead.</p>
+      </div>
     </div>
 
     <div class="essay-card">
-      <span class="ec-role">2 · Engine</span>
-      <div class="ec-title"><a href="under-the-hood-how-pintdexter-picks-your-pint.html">Under the Hood: How PINtDEXTER Picks Your Pint</a></div>
-      <p class="ec-desc">The engineering essay. How PINtDEXTER learns taste quickly, builds a profile for each beer, and matches both against what is actually on tap nearby. The mechanics, the architecture, the bug that exposed the need for a better fermentation signal, and the <span class="highlight">BEERS LIKE THIS</span> twin-finder that reads the full BEER DNA (six main axes, body, ABV bucket, family, and personality across five sub-families) into a here's-where-to-drink-its-cousins lookup.</p>
+      <a class="cover" href="under-the-hood-how-pintdexter-picks-your-pint.html" data-full="/blog/images/under-the-hood-how-pintdexter-picks-your-pint.jpg" aria-label="Under the Hood: How PINtDEXTER Picks Your Pint" aria-hidden="true" tabindex="-1">
+        <picture>
+          <source type="image/webp" srcset="/blog/images/tiles/under-the-hood-how-pintdexter-picks-your-pint-240.webp 240w, /blog/images/tiles/under-the-hood-how-pintdexter-picks-your-pint-480.webp 480w" sizes="132px" />
+          <img src="/blog/images/tiles/under-the-hood-how-pintdexter-picks-your-pint-240.jpg" srcset="/blog/images/tiles/under-the-hood-how-pintdexter-picks-your-pint-240.jpg 240w, /blog/images/tiles/under-the-hood-how-pintdexter-picks-your-pint-480.jpg 480w" sizes="132px" width="240" height="240" loading="lazy" decoding="async" alt="" />
+        </picture>
+      </a>
+      <div>
+        <span class="ec-role">2 · Engine</span>
+        <div class="ec-title"><a href="under-the-hood-how-pintdexter-picks-your-pint.html">Under the Hood: How PINtDEXTER Picks Your Pint</a></div>
+        <p class="ec-desc">The engineering essay. How PINtDEXTER learns taste quickly, builds a profile for each beer, and matches both against what is actually on tap nearby. The mechanics, the architecture, the bug that exposed the need for a better fermentation signal, and the <span class="highlight">BEERS LIKE THIS</span> twin-finder that reads the full BEER DNA (six main axes, body, ABV bucket, family, and personality across five sub-families) into a here's-where-to-drink-its-cousins lookup.</p>
+      </div>
     </div>
 
     <div class="essay-card">
-      <span class="ec-role">3 · Ingredients</span>
-      <div class="ec-title"><a href="hops-what-each-one-tastes-like.html">The Drinker's Guide to Hops</a></div>
-      <p class="ec-desc">A practical taxonomy for the ingredient that does most of the personality work in modern beer. Six teaching categories (citrus, tropical, pine &amp; resin, stone fruit &amp; berry, floral &amp; herbal, earthy &amp; spicy), the chemistry behind them, and per-variety cards for the hops you'll actually meet on a tap list, the vocabulary you'll need to read a recommendation or steer one.</p>
+      <a class="cover" href="hops-what-each-one-tastes-like.html" data-full="/blog/images/hops-what-each-one-tastes-like.jpg" aria-label="The Drinker&rsquo;s Guide to Hops" aria-hidden="true" tabindex="-1">
+        <picture>
+          <source type="image/webp" srcset="/blog/images/tiles/hops-what-each-one-tastes-like-240.webp 240w, /blog/images/tiles/hops-what-each-one-tastes-like-480.webp 480w" sizes="132px" />
+          <img src="/blog/images/tiles/hops-what-each-one-tastes-like-240.jpg" srcset="/blog/images/tiles/hops-what-each-one-tastes-like-240.jpg 240w, /blog/images/tiles/hops-what-each-one-tastes-like-480.jpg 480w" sizes="132px" width="240" height="240" loading="lazy" decoding="async" alt="" />
+        </picture>
+      </a>
+      <div>
+        <span class="ec-role">3 · Ingredients</span>
+        <div class="ec-title"><a href="hops-what-each-one-tastes-like.html">The Drinker's Guide to Hops</a></div>
+        <p class="ec-desc">A practical taxonomy for the ingredient that does most of the personality work in modern beer. Six teaching categories (citrus, tropical, pine &amp; resin, stone fruit &amp; berry, floral &amp; herbal, earthy &amp; spicy), the chemistry behind them, and per-variety cards for the hops you'll actually meet on a tap list, the vocabulary you'll need to read a recommendation or steer one.</p>
+      </div>
     </div>
 
     <div class="essay-card">
-      <span class="ec-role">4 · Experience</span>
-      <div class="ec-title"><a href="beerology-anatomy-of-a-pint.html">Beerology: Anatomy of a Pint</a></div>
-      <p class="ec-desc">A reading method for the pint in front of you. Eight axes (Body, Bitterness, Sweetness, Roast, Fruit, Finish, Softness, Complexity) plus drinker cues, a drinkability bucket, and one plain-English "what it feels like" sentence per beer. Sits alongside the in-app personality picker, which now spans <span class="highlight">five families</span> (Hop · Malt · Fruit · Yeast · Finish) and <span class="highlight">twenty-three labels</span>: saisons get <em>Spicy</em>, lambics get <em>Funky</em>, helles get <em>Bready / Crisp</em>, rauchbiers get <em>Smoky</em>, instead of falling back to the old generic Hoppy/Malty/Fruity triple.</p>
+      <a class="cover" href="beerology-anatomy-of-a-pint.html" data-full="/blog/images/beerology-anatomy-of-a-pint.jpg" aria-label="Beerology: Anatomy of a Pint" aria-hidden="true" tabindex="-1">
+        <picture>
+          <source type="image/webp" srcset="/blog/images/tiles/beerology-anatomy-of-a-pint-240.webp 240w, /blog/images/tiles/beerology-anatomy-of-a-pint-480.webp 480w" sizes="132px" />
+          <img src="/blog/images/tiles/beerology-anatomy-of-a-pint-240.jpg" srcset="/blog/images/tiles/beerology-anatomy-of-a-pint-240.jpg 240w, /blog/images/tiles/beerology-anatomy-of-a-pint-480.jpg 480w" sizes="132px" width="240" height="240" loading="lazy" decoding="async" alt="" />
+        </picture>
+      </a>
+      <div>
+        <span class="ec-role">4 · Experience</span>
+        <div class="ec-title"><a href="beerology-anatomy-of-a-pint.html">Beerology: Anatomy of a Pint</a></div>
+        <p class="ec-desc">A reading method for the pint in front of you. Eight axes (Body, Bitterness, Sweetness, Roast, Fruit, Finish, Softness, Complexity) plus drinker cues, a drinkability bucket, and one plain-English "what it feels like" sentence per beer. Sits alongside the in-app personality picker, which now spans <span class="highlight">five families</span> (Hop · Malt · Fruit · Yeast · Finish) and <span class="highlight">twenty-three labels</span>: saisons get <em>Spicy</em>, lambics get <em>Funky</em>, helles get <em>Bready / Crisp</em>, rauchbiers get <em>Smoky</em>, instead of falling back to the old generic Hoppy/Malty/Fruity triple.</p>
+      </div>
     </div>
 
     <h2>Sources</h2>
@@ -212,5 +272,6 @@
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon='{"token": "6971c676a791477aa5c33ef62298efc0"}'></script>
     <script defer src="../js/pageview.js"></script>
+  <script defer src="/blog/cover-zoom.js"></script>
 </body>
 </html>
