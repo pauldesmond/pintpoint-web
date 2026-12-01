@@ -36,7 +36,6 @@ const RELEASED = new Map([
   ['1779',   'established-1779'],
   ['six',    'everything-good-starts-at-six'],
   ['asked',  'nobody-asked-for-most-of-it'],
-  ['bishop', 'the-melancholy-tavern'],   // URL kept from the earlier title; already shared
 ]);
 
 /* Drafts cross-link each other at the address the piece WILL have. That is a
