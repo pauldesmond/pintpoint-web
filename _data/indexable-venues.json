@@ -1,7 +1,15 @@
 {
  "generated_at": "2026-12-01",
- "count": 1289,
+ "count": 1298,
  "venues": [
+  {
+   "slug": "the-queens-arms-edinburgh",
+   "name": "The Queens Arms",
+   "city": "Edinburgh",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
   {
    "slug": "le-bettignies-bbp-lille-lille",
    "name": "Le Bettignies - BBP Lille",
@@ -43,6 +51,14 @@
    "kind": "live"
   },
   {
+   "slug": "loch-leven-brewery-kinross",
+   "name": "Loch Leven Brewery",
+   "city": "Kinross",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "dartlogen-b-vs-copenhagen",
    "name": "Dartlogen Bøvs",
    "city": "Copenhagen",
@@ -64,6 +80,14 @@
    "city": "Newcastle upon Tyne",
    "country_code": "GB",
    "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "paddy-mcnaughtons-irish-pub-christchurch",
+   "name": "Paddy McNaughton's Irish Pub",
+   "city": "Christchurch",
+   "country_code": "NZ",
+   "country_name": "New Zealand",
    "kind": "live"
   },
   {
@@ -118,14 +142,6 @@
    "slug": "cricketers-gillingham",
    "name": "Cricketers",
    "city": "Gillingham",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "the-prae-wood-arms-st-albans",
-   "name": "The Prae Wood Arms",
-   "city": "St Albans",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -299,6 +315,14 @@
    "kind": "live"
   },
   {
+   "slug": "pomeroys-old-brewery-inn-christchurch",
+   "name": "Pomeroy's Old Brewery Inn",
+   "city": "Christchurch",
+   "country_code": "NZ",
+   "country_name": "New Zealand",
+   "kind": "live"
+  },
+  {
    "slug": "the-craufurd-arms-milton-keynes",
    "name": "The Craufurd Arms",
    "city": "Milton Keynes",
@@ -312,6 +336,14 @@
    "city": "Sheffield",
    "country_code": "GB",
    "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "the-little-fiddle-christchurch",
+   "name": "The Little Fiddle",
+   "city": "Christchurch",
+   "country_code": "NZ",
+   "country_name": "New Zealand",
    "kind": "live"
   },
   {
@@ -352,6 +384,14 @@
    "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "the-rockpool-bar-christchurch",
+   "name": "The Rockpool Bar",
+   "city": "Christchurch",
+   "country_code": "NZ",
+   "country_name": "New Zealand",
    "kind": "live"
   },
   {
@@ -715,14 +755,6 @@
    "kind": "live"
   },
   {
-   "slug": "the-paternoster-london",
-   "name": "The Paternoster",
-   "city": "London",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "brewhouse-and-kitchen-cheltenham-cheltenham",
    "name": "Brewhouse & Kitchen - Cheltenham",
    "city": "Cheltenham",
@@ -744,6 +776,14 @@
    "city": "Aarhus",
    "country_code": "DK",
    "country_name": "Denmark",
+   "kind": "live"
+  },
+  {
+   "slug": "the-devils-advocate-edinburgh",
+   "name": "The Devil's Advocate",
+   "city": "Edinburgh",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -883,14 +923,6 @@
    "kind": "live"
   },
   {
-   "slug": "forest-gate-tavern-london",
-   "name": "Forest Gate Tavern",
-   "city": "London",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "the-beer-bar-london",
    "name": "The Beer Bar",
    "city": "London",
@@ -971,14 +1003,6 @@
    "kind": "live"
   },
   {
-   "slug": "the-old-windmill-chelmsford",
-   "name": "The Old Windmill",
-   "city": "Chelmsford",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "the-horniman-at-hays-london",
    "name": "The Horniman at Hays",
    "city": "London",
@@ -1043,6 +1067,14 @@
    "kind": "live"
   },
   {
+   "slug": "canterbury-brewers-collective-christchurch",
+   "name": "Canterbury Brewers Collective",
+   "city": "Christchurch",
+   "country_code": "NZ",
+   "country_name": "New Zealand",
+   "kind": "live"
+  },
+  {
    "slug": "the-shakespeare-birmingham",
    "name": "The Shakespeare",
    "city": "Birmingham",
@@ -1080,6 +1112,14 @@
    "city": "Lille",
    "country_code": "FR",
    "country_name": "France",
+   "kind": "live"
+  },
+  {
+   "slug": "old-aberlady-inn-longniddry",
+   "name": "Old Aberlady Inn",
+   "city": "Longniddry",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -1326,14 +1366,6 @@
    "slug": "the-elephant-british-pub-adelaide",
    "name": "The Elephant British Pub",
    "city": "Adelaide",
-   "country_code": "AU",
-   "country_name": "Australia",
-   "kind": "live"
-  },
-  {
-   "slug": "the-scratch-bar-milton",
-   "name": "The Scratch Bar",
-   "city": "Milton",
    "country_code": "AU",
    "country_name": "Australia",
    "kind": "live"
@@ -1651,14 +1683,6 @@
    "kind": "live"
   },
   {
-   "slug": "the-pulpit-swindon",
-   "name": "The Pulpit",
-   "city": "Swindon",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "17-s-bar-bratislava-star-mesto",
    "name": "17’s BAR",
    "city": "Bratislava-Staré Mesto",
@@ -1672,6 +1696,14 @@
    "city": "Auckland",
    "country_code": "NZ",
    "country_name": "New Zealand",
+   "kind": "live"
+  },
+  {
+   "slug": "the-four-priests-sandbach",
+   "name": "The Four Priests",
+   "city": "Sandbach",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -1702,6 +1734,14 @@
    "slug": "london-road-brew-house-southampton",
    "name": "London Road Brew House",
    "city": "Southampton",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "the-ferry-tavern-warrington",
+   "name": "The Ferry Tavern",
+   "city": "Warrington",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -1744,6 +1784,14 @@
    "city": "Aalborg",
    "country_code": "DK",
    "country_name": "Denmark",
+   "kind": "live"
+  },
+  {
+   "slug": "albanach-edinburgh",
+   "name": "Albanach",
+   "city": "Edinburgh",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -1806,14 +1854,6 @@
    "slug": "brewdog-birmingham-birmingham",
    "name": "BrewDog Birmingham",
    "city": "Birmingham",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "the-lamb-london",
-   "name": "The Lamb",
-   "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -1979,9 +2019,25 @@
    "kind": "live"
   },
   {
+   "slug": "campervan-brewery-taproom-edinburgh",
+   "name": "Campervan Brewery Taproom",
+   "city": "Edinburgh",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "the-plough-chelmsford",
    "name": "The Plough",
    "city": "Chelmsford",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "jeremiahs-taproom-edinburgh",
+   "name": "Jeremiah's Taproom",
+   "city": "Edinburgh",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -2003,6 +2059,14 @@
    "kind": "live"
   },
   {
+   "slug": "the-booking-office-edinburgh",
+   "name": "The Booking Office",
+   "city": "Edinburgh",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "cheltenham-motor-club-cheltenham",
    "name": "Cheltenham Motor Club",
    "city": "Cheltenham",
@@ -2011,9 +2075,9 @@
    "kind": "live"
   },
   {
-   "slug": "georges-meeting-house-exeter",
-   "name": "George's Meeting House",
-   "city": "Exeter",
+   "slug": "moonwake-beer-co-brewery-and-taproom-edinburgh",
+   "name": "Moonwake Beer Co. | Brewery & Taproom",
+   "city": "Edinburgh",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -2134,14 +2198,6 @@
    "slug": "newland-tap-hull",
    "name": "Newland Tap",
    "city": "Hull",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "hop-kettle-tap-and-brew-swindon",
-   "name": "Hop Kettle Tap & Brew",
-   "city": "Swindon",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -2280,14 +2336,6 @@
    "city": "København K",
    "country_code": "DK",
    "country_name": "Denmark",
-   "kind": "live"
-  },
-  {
-   "slug": "hand-in-hand-brighton",
-   "name": "Hand In Hand",
-   "city": "Brighton",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -2467,14 +2515,6 @@
    "kind": "live"
   },
   {
-   "slug": "the-exeter-arms-oakham",
-   "name": "The Exeter Arms",
-   "city": "Oakham",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "the-moon-under-water-cheltenham",
    "name": "The Moon Under Water",
    "city": "Cheltenham",
@@ -2499,17 +2539,17 @@
    "kind": "live"
   },
   {
-   "slug": "magic-dragon-brewery-tap-wrexham",
-   "name": "Magic Dragon Brewery Tap",
-   "city": "Wrexham",
+   "slug": "the-vine-cheltenham",
+   "name": "The Vine",
+   "city": "Cheltenham",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
   },
   {
-   "slug": "the-vine-cheltenham",
-   "name": "The Vine",
-   "city": "Cheltenham",
+   "slug": "the-black-cat-edinburgh",
+   "name": "The Black Cat",
+   "city": "Edinburgh",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -2766,14 +2806,6 @@
    "slug": "coach-and-horses-wellington-street-london",
    "name": "Coach & Horses (Wellington Street)",
    "city": "London",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "flower-pot-sunbury-on-thames",
-   "name": "Flower Pot",
-   "city": "Sunbury-on-Thames",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -3147,6 +3179,14 @@
    "kind": "live"
   },
   {
+   "slug": "athletic-arms-edinburgh",
+   "name": "Athletic Arms",
+   "city": "Edinburgh",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "the-nag-s-head-reading",
    "name": "The Nag’s Head",
    "city": "Reading",
@@ -3187,9 +3227,9 @@
    "kind": "live"
   },
   {
-   "slug": "the-white-horse-inn-edwardstone",
-   "name": "The White Horse Inn",
-   "city": "Edwardstone",
+   "slug": "the-cumberland-bar-edinburgh",
+   "name": "The Cumberland Bar",
+   "city": "Edinburgh",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -3619,6 +3659,14 @@
    "kind": "live"
   },
   {
+   "slug": "the-church-pub-christchurch",
+   "name": "The Church Pub",
+   "city": "Christchurch",
+   "country_code": "NZ",
+   "country_name": "New Zealand",
+   "kind": "live"
+  },
+  {
    "slug": "the-white-horse-brigg",
    "name": "The White Horse",
    "city": "Brigg",
@@ -3683,6 +3731,22 @@
    "kind": "live"
   },
   {
+   "slug": "let-them-talk-bar-east-rutherford",
+   "name": "Let Them Talk Bar",
+   "city": "East Rutherford",
+   "country_code": "US",
+   "country_name": "United States of America",
+   "kind": "live"
+  },
+  {
+   "slug": "beach-bar-christchurch",
+   "name": "Beach Bar",
+   "city": "Christchurch",
+   "country_code": "NZ",
+   "country_name": "New Zealand",
+   "kind": "live"
+  },
+  {
    "slug": "the-knave-of-clubs-london",
    "name": "The Knave of Clubs",
    "city": "London",
@@ -3704,6 +3768,14 @@
    "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "the-little-taphouse-christchurch",
+   "name": "The Little Taphouse",
+   "city": "Christchurch",
+   "country_code": "NZ",
+   "country_name": "New Zealand",
    "kind": "live"
   },
   {
@@ -3939,14 +4011,6 @@
    "kind": "live"
   },
   {
-   "slug": "tap-and-spile-birmingham",
-   "name": "Tap & Spile",
-   "city": "Birmingham",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "the-plough-at-simpson-milton-keynes",
    "name": "The Plough at Simpson",
    "city": "Milton Keynes",
@@ -3995,17 +4059,17 @@
    "kind": "live"
   },
   {
-   "slug": "the-white-horse-slough",
-   "name": "The White Horse",
-   "city": "Slough",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
+   "slug": "cassels-and-sons-brewery-christchurch",
+   "name": "Cassels & Sons Brewery",
+   "city": "Christchurch",
+   "country_code": "NZ",
+   "country_name": "New Zealand",
    "kind": "live"
   },
   {
-   "slug": "the-royal-steamer-chelmsford",
-   "name": "The Royal Steamer",
-   "city": "Chelmsford",
+   "slug": "the-white-horse-slough",
+   "name": "The White Horse",
+   "city": "Slough",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -4048,6 +4112,14 @@
    "city": "Salt Lake City",
    "country_code": "US",
    "country_name": "United States of America",
+   "kind": "live"
+  },
+  {
+   "slug": "east-port-bar-dunfermline",
+   "name": "East Port Bar",
+   "city": "Dunfermline",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -4643,6 +4715,14 @@
    "kind": "live"
   },
   {
+   "slug": "moon-under-water-christchurch",
+   "name": "Moon Under Water",
+   "city": "Christchurch",
+   "country_code": "NZ",
+   "country_name": "New Zealand",
+   "kind": "live"
+  },
+  {
    "slug": "old-town-bar-new-york",
    "name": "Old Town Bar",
    "city": "New York",
@@ -4744,14 +4824,6 @@
    "city": "Docklands",
    "country_code": "AU",
    "country_name": "Australia",
-   "kind": "live"
-  },
-  {
-   "slug": "mabels-tavern-london",
-   "name": "Mabel's Tavern",
-   "city": "London",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
