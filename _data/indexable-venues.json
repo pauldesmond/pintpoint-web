@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-01",
- "count": 1298,
+ "generated_at": "2026-12-02",
+ "count": 1296,
  "venues": [
   {
    "slug": "the-queens-arms-edinburgh",
@@ -80,14 +80,6 @@
    "city": "Newcastle upon Tyne",
    "country_code": "GB",
    "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "paddy-mcnaughtons-irish-pub-christchurch",
-   "name": "Paddy McNaughton's Irish Pub",
-   "city": "Christchurch",
-   "country_code": "NZ",
-   "country_name": "New Zealand",
    "kind": "live"
   },
   {
@@ -171,7 +163,7 @@
    "kind": "live"
   },
   {
-   "slug": "ben-aarhus-aarhus-c",
+   "slug": "ben-aarhus",
    "name": "ÅBEN Aarhus",
    "city": "Aarhus C",
    "country_code": "DK",
@@ -315,7 +307,7 @@
    "kind": "live"
   },
   {
-   "slug": "pomeroys-old-brewery-inn-christchurch",
+   "slug": "pomeroys-old-brewery-inn",
    "name": "Pomeroy's Old Brewery Inn",
    "city": "Christchurch",
    "country_code": "NZ",
@@ -619,7 +611,7 @@
    "kind": "live"
   },
   {
-   "slug": "hennessys-irish-bar-rotorua",
+   "slug": "hennessys-irish-bar",
    "name": "Hennessy's Irish Bar",
    "city": "Rotorua",
    "country_code": "NZ",
@@ -659,7 +651,7 @@
    "kind": "live"
   },
   {
-   "slug": "lillustration-lille",
+   "slug": "lillustration",
    "name": "L'Illustration",
    "city": "Lille",
    "country_code": "FR",
@@ -707,7 +699,7 @@
    "kind": "live"
   },
   {
-   "slug": "founders-hall-manchester",
+   "slug": "founders-hall",
    "name": "Founder's Hall",
    "city": "Manchester",
    "country_code": "GB",
@@ -731,7 +723,7 @@
    "kind": "live"
   },
   {
-   "slug": "galbraiths-alehouse-auckland",
+   "slug": "galbraiths-alehouse",
    "name": "Galbraith's Alehouse",
    "city": "Auckland",
    "country_code": "NZ",
@@ -779,7 +771,7 @@
    "kind": "live"
   },
   {
-   "slug": "the-devils-advocate-edinburgh",
+   "slug": "the-devils-advocate",
    "name": "The Devil's Advocate",
    "city": "Edinburgh",
    "country_code": "GB",
@@ -995,7 +987,7 @@
    "kind": "live"
   },
   {
-   "slug": "two-chairmen-london",
+   "slug": "two-chairmen",
    "name": "Two Chairmen",
    "city": "London",
    "country_code": "GB",
@@ -1331,7 +1323,7 @@
    "kind": "live"
   },
   {
-   "slug": "the-peoples-republic-bar-hull",
+   "slug": "the-peoples-republic-bar",
    "name": "The People's Republic Bar",
    "city": "Hull",
    "country_code": "GB",
@@ -1395,7 +1387,7 @@
    "kind": "live"
   },
   {
-   "slug": "the-kings-arms-london",
+   "slug": "the-kings-arms",
    "name": "The Kings Arms",
    "city": "London",
    "country_code": "GB",
@@ -1683,7 +1675,7 @@
    "kind": "live"
   },
   {
-   "slug": "17-s-bar-bratislava-star-mesto",
+   "slug": "17s-bar-bratislava-stare-mesto",
    "name": "17’s BAR",
    "city": "Bratislava-Staré Mesto",
    "country_code": "SK",
@@ -1875,7 +1867,7 @@
    "kind": "live"
   },
   {
-   "slug": "the-ship-london",
+   "slug": "the-ship-london-6",
    "name": "The Ship",
    "city": "London",
    "country_code": "GB",
@@ -2035,7 +2027,7 @@
    "kind": "live"
   },
   {
-   "slug": "jeremiahs-taproom-edinburgh",
+   "slug": "jeremiahs-taproom",
    "name": "Jeremiah's Taproom",
    "city": "Edinburgh",
    "country_code": "GB",
@@ -2339,7 +2331,7 @@
    "kind": "live"
   },
   {
-   "slug": "chucks-hop-shop-greenwood-seattle",
+   "slug": "chucks-hop-shop-greenwood-wa",
    "name": "Chuck's Hop Shop Greenwood",
    "city": "Seattle",
    "country_code": "US",
@@ -2371,7 +2363,7 @@
    "kind": "live"
   },
   {
-   "slug": "lbaren-copenhagen",
+   "slug": "olbaren-copenhagen",
    "name": "Ølbaren",
    "city": "Copenhagen",
    "country_code": "DK",
@@ -2459,7 +2451,7 @@
    "kind": "live"
   },
   {
-   "slug": "lhaven-k-benhavn-k",
+   "slug": "lhaven",
    "name": "Ølhaven",
    "city": "København K",
    "country_code": "DK",
@@ -2611,7 +2603,7 @@
    "kind": "live"
   },
   {
-   "slug": "the-coach-and-horses-london",
+   "slug": "the-coach-and-horses-london-3",
    "name": "The Coach & Horses",
    "city": "London",
    "country_code": "GB",
@@ -2691,7 +2683,7 @@
    "kind": "live"
   },
   {
-   "slug": "mcgillins-olde-ale-house-philadelphia",
+   "slug": "mcgillins-olde-ale-house-pa",
    "name": "McGillin's Olde Ale House",
    "city": "Philadelphia",
    "country_code": "US",
@@ -2755,7 +2747,7 @@
    "kind": "live"
   },
   {
-   "slug": "cest-what-toronto",
+   "slug": "cest-what",
    "name": "C'est What",
    "city": "Toronto",
    "country_code": "CA",
@@ -2835,7 +2827,7 @@
    "kind": "live"
   },
   {
-   "slug": "spread-eagle-london",
+   "slug": "spread-eagle-london-3",
    "name": "Spread Eagle",
    "city": "London",
    "country_code": "GB",
@@ -2851,7 +2843,7 @@
    "kind": "live"
   },
   {
-   "slug": "the-white-hart-london",
+   "slug": "the-white-hart-london-4",
    "name": "The White Hart",
    "city": "London",
    "country_code": "GB",
@@ -3011,7 +3003,7 @@
    "kind": "live"
   },
   {
-   "slug": "kelly-s-cellars-belfast",
+   "slug": "kellys-cellars-belfast",
    "name": "Kelly’s Cellars",
    "city": "Belfast",
    "country_code": "GB",
@@ -3187,7 +3179,7 @@
    "kind": "live"
   },
   {
-   "slug": "the-nag-s-head-reading",
+   "slug": "the-nags-head-reading",
    "name": "The Nag’s Head",
    "city": "Reading",
    "country_code": "GB",
@@ -3435,7 +3427,7 @@
    "kind": "live"
   },
   {
-   "slug": "mr-moody-s-tavern-hull",
+   "slug": "mr-moodys-tavern-hull",
    "name": "Mr. Moody’s Tavern",
    "city": "Hull",
    "country_code": "GB",
@@ -3579,7 +3571,7 @@
    "kind": "live"
   },
   {
-   "slug": "queens-head-london",
+   "slug": "queens-head-shoreditch-high-street",
    "name": "Queen's Head",
    "city": "London",
    "country_code": "GB",
@@ -3803,7 +3795,7 @@
    "kind": "live"
   },
   {
-   "slug": "barley-mow-london",
+   "slug": "barley-mow-curtain-road",
    "name": "Barley Mow",
    "city": "London",
    "country_code": "GB",
@@ -3856,14 +3848,6 @@
    "city": "Salt Lake City",
    "country_code": "US",
    "country_name": "United States of America",
-   "kind": "live"
-  },
-  {
-   "slug": "the-fishermans-tavern-broughty-ferry",
-   "name": "The Fisherman's Tavern",
-   "city": "Broughty Ferry",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -4139,7 +4123,7 @@
    "kind": "live"
   },
   {
-   "slug": "laughing-monk-brewing-san-francisco",
+   "slug": "laughing-monk-brewing-san-francisco-2",
    "name": "Laughing Monk Brewing",
    "city": "San Francisco",
    "country_code": "US",
@@ -4195,7 +4179,7 @@
    "kind": "live"
   },
   {
-   "slug": "the-wheatsheaf-london",
+   "slug": "the-wheatsheaf-london-2",
    "name": "The Wheatsheaf",
    "city": "London",
    "country_code": "GB",
@@ -4371,7 +4355,7 @@
    "kind": "live"
   },
   {
-   "slug": "white-swan-london",
+   "slug": "white-swan-alie-street",
    "name": "White Swan",
    "city": "London",
    "country_code": "GB",
@@ -4563,7 +4547,7 @@
    "kind": "live"
   },
   {
-   "slug": "the-kings-arms-london",
+   "slug": "the-kings-arms-london-2",
    "name": "The Kings Arms",
    "city": "London",
    "country_code": "GB",
@@ -4675,7 +4659,7 @@
    "kind": "live"
   },
   {
-   "slug": "the-running-horse-london",
+   "slug": "the-running-horse-piazza-walk",
    "name": "The Running Horse",
    "city": "London",
    "country_code": "GB",
@@ -4755,7 +4739,7 @@
    "kind": "live"
   },
   {
-   "slug": "the-phoenix-london",
+   "slug": "the-phoenix-london-2",
    "name": "The Phoenix",
    "city": "London",
    "country_code": "GB",
@@ -4931,7 +4915,7 @@
    "kind": "live"
   },
   {
-   "slug": "all-bar-one-london",
+   "slug": "all-bar-one-henrietta-street",
    "name": "All Bar One",
    "city": "London",
    "country_code": "GB",
@@ -4987,7 +4971,7 @@
    "kind": "live"
   },
   {
-   "slug": "the-bell-london",
+   "slug": "the-bell-london-2",
    "name": "The Bell",
    "city": "London",
    "country_code": "GB",
@@ -5179,7 +5163,7 @@
    "kind": "live"
   },
   {
-   "slug": "red-lion-london",
+   "slug": "red-lion-london-2",
    "name": "Red Lion",
    "city": "London",
    "country_code": "GB",
@@ -5187,7 +5171,7 @@
    "kind": "live"
   },
   {
-   "slug": "the-ship-london",
+   "slug": "the-ship-london-2",
    "name": "The Ship",
    "city": "London",
    "country_code": "GB",
@@ -5251,7 +5235,7 @@
    "kind": "live"
   },
   {
-   "slug": "bricklayers-arms-london",
+   "slug": "bricklayers-arms-london-2",
    "name": "Bricklayers Arms",
    "city": "London",
    "country_code": "GB",
@@ -5427,7 +5411,7 @@
    "kind": "live"
   },
   {
-   "slug": "red-lion-london",
+   "slug": "red-lion-london-3",
    "name": "Red Lion",
    "city": "London",
    "country_code": "GB",
@@ -5475,7 +5459,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "simpson-s-tavern-london",
+   "slug": "simpsons-tavern-london",
    "name": "Simpson’s Tavern",
    "city": "London",
    "country_code": "GB",
@@ -5571,7 +5555,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "duke-of-clarence-london",
+   "slug": "duke-of-clarence-london-2",
    "name": "Duke of Clarence",
    "city": "London",
    "country_code": "GB",
@@ -5619,7 +5603,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "royal-oak-london",
+   "slug": "royal-oak-london-2",
    "name": "Royal Oak",
    "city": "London",
    "country_code": "GB",
@@ -5627,7 +5611,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "seven-stars-london",
+   "slug": "seven-stars-london-2",
    "name": "Seven Stars",
    "city": "London",
    "country_code": "GB",
@@ -5659,7 +5643,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "the-north-pole-london",
+   "slug": "the-north-pole-london-2",
    "name": "The North Pole",
    "city": "London",
    "country_code": "GB",
@@ -5675,7 +5659,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "the-ship-london",
+   "slug": "the-ship-london-5",
    "name": "The Ship",
    "city": "London",
    "country_code": "GB",
@@ -5755,7 +5739,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "kings-arms-london",
+   "slug": "kings-arms-acton",
    "name": "Kings Arms",
    "city": "London",
    "country_code": "GB",
@@ -5779,7 +5763,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "nags-head-london",
+   "slug": "nags-head-battersea",
    "name": "Nag's Head",
    "city": "London",
    "country_code": "GB",
@@ -5931,7 +5915,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "the-blue-anchor-london",
+   "slug": "the-blue-anchor-london-2",
    "name": "The Blue Anchor",
    "city": "London",
    "country_code": "GB",
@@ -5939,7 +5923,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "george-and-dragon-london",
+   "slug": "george-and-dragon-brentford",
    "name": "George & Dragon",
    "city": "London",
    "country_code": "GB",
@@ -5963,7 +5947,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "sawyers-arms-london",
+   "slug": "sawyers-arms-bromley-common",
    "name": "Sawyer's Arms",
    "city": "London",
    "country_code": "GB",
@@ -5979,7 +5963,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "stags-head-london",
+   "slug": "stags-head-camden-town",
    "name": "Stag's Head",
    "city": "London",
    "country_code": "GB",
@@ -6059,7 +6043,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "queens-elm-london",
+   "slug": "queens-elm-chelsea",
    "name": "Queen's Elm",
    "city": "London",
    "country_code": "GB",
@@ -6075,7 +6059,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "the-windmill-london",
+   "slug": "the-windmill-chiswick",
    "name": "The Windmill",
    "city": "London",
    "country_code": "GB",
@@ -6347,7 +6331,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "kings-arms-london",
+   "slug": "kings-arms-london-2",
    "name": "Kings Arms",
    "city": "London",
    "country_code": "GB",
@@ -6387,7 +6371,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "white-hart-london",
+   "slug": "white-hart-london-2",
    "name": "White Hart",
    "city": "London",
    "country_code": "GB",
@@ -6723,7 +6707,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "george-london",
+   "slug": "george-london-2",
    "name": "George",
    "city": "London",
    "country_code": "GB",
@@ -6763,7 +6747,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "white-hart-london",
+   "slug": "white-hart-london-3",
    "name": "White Hart",
    "city": "London",
    "country_code": "GB",
@@ -6771,7 +6755,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "white-swan-london",
+   "slug": "white-swan-fetter-lane-london",
    "name": "White Swan",
    "city": "London",
    "country_code": "GB",
@@ -6875,7 +6859,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "jamies-london",
+   "slug": "jamies-london-2",
    "name": "Jamie's",
    "city": "London",
    "country_code": "GB",
@@ -6915,7 +6899,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "red-lion-london",
+   "slug": "red-lion-watling-street",
    "name": "Red Lion",
    "city": "London",
    "country_code": "GB",
@@ -6923,7 +6907,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "the-saint-london",
+   "slug": "the-saint-paternoster-square",
    "name": "The Saint",
    "city": "London",
    "country_code": "GB",
@@ -6931,7 +6915,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "ship-aground-london",
+   "slug": "ship-aground-clapton",
    "name": "Ship Aground",
    "city": "London",
    "country_code": "GB",
@@ -7051,7 +7035,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "beehive-london",
+   "slug": "beehive-bedfont",
    "name": "Beehive",
    "city": "London",
    "country_code": "GB",
@@ -7059,7 +7043,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "britannia-london",
+   "slug": "britannia-hammersmith",
    "name": "Britannia",
    "city": "London",
    "country_code": "GB",
@@ -7075,7 +7059,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "duke-of-york-london",
+   "slug": "duke-of-york-chiswick",
    "name": "Duke of York",
    "city": "London",
    "country_code": "GB",
@@ -7091,7 +7075,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "green-man-london",
+   "slug": "green-man-west-ealing",
    "name": "Green Man",
    "city": "London",
    "country_code": "GB",
@@ -7179,7 +7163,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "red-lion-london",
+   "slug": "red-lion-brentford-high-street",
    "name": "Red Lion",
    "city": "London",
    "country_code": "GB",
@@ -7195,7 +7179,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "the-angel-london",
+   "slug": "the-angel-hayes",
    "name": "The Angel",
    "city": "London",
    "country_code": "GB",
@@ -7203,7 +7187,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "the-castle-london",
+   "slug": "the-castle-north-acton",
    "name": "The Castle",
    "city": "London",
    "country_code": "GB",
@@ -7219,7 +7203,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "the-crown-london",
+   "slug": "the-crown-colham-green",
    "name": "The Crown",
    "city": "London",
    "country_code": "GB",
@@ -7227,7 +7211,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "the-feathers-london",
+   "slug": "the-feathers-ealing",
    "name": "The Feathers",
    "city": "London",
    "country_code": "GB",
@@ -7235,7 +7219,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "the-roebuck-london",
+   "slug": "the-roebuck-lewisham",
    "name": "The Roebuck",
    "city": "London",
    "country_code": "GB",
@@ -7243,7 +7227,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "the-star-london",
+   "slug": "the-star-hillingdon",
    "name": "The Star",
    "city": "London",
    "country_code": "GB",
@@ -7267,7 +7251,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "white-hart-london",
+   "slug": "white-hart-hanwell",
    "name": "White Hart",
    "city": "London",
    "country_code": "GB",
@@ -7275,7 +7259,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "white-hart-london",
+   "slug": "white-hart-northolt",
    "name": "White Hart",
    "city": "London",
    "country_code": "GB",
@@ -7283,7 +7267,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "white-lion-london",
+   "slug": "white-lion-southall",
    "name": "White Lion",
    "city": "London",
    "country_code": "GB",
@@ -7315,7 +7299,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "black-horse-london",
+   "slug": "black-horse-greenford",
    "name": "Black Horse",
    "city": "London",
    "country_code": "GB",
@@ -7339,7 +7323,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "harrys-bar-london",
+   "slug": "harrys-bar-st-brides-passage",
    "name": "Harry's Bar",
    "city": "London",
    "country_code": "GB",
@@ -7411,7 +7395,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "duke-of-clarence-london",
+   "slug": "duke-of-clarence-tooley-street",
    "name": "Duke of Clarence",
    "city": "London",
    "country_code": "GB",
@@ -7443,7 +7427,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "the-plough-london",
+   "slug": "plough-northolt",
    "name": "The Plough",
    "city": "London",
    "country_code": "GB",
@@ -7451,7 +7435,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "duke-of-clarence-london",
+   "slug": "duke-of-clarence-notting-hill",
    "name": "Duke of Clarence",
    "city": "London",
    "country_code": "GB",
@@ -7523,7 +7507,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "revolution-london",
+   "slug": "revolution-fenchurch-street-london",
    "name": "Revolution",
    "city": "London",
    "country_code": "GB",
@@ -7547,7 +7531,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "manor-tavern-london",
+   "slug": "manor-tavern-rotherhithe",
    "name": "Manor Tavern",
    "city": "London",
    "country_code": "GB",
@@ -7667,7 +7651,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "britannia-london",
+   "slug": "britannia-london-2",
    "name": "Britannia",
    "city": "London",
    "country_code": "GB",
@@ -7747,7 +7731,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "crown-and-anchor-london",
+   "slug": "crown-and-anchor-london-2",
    "name": "Crown and Anchor",
    "city": "London",
    "country_code": "GB",
@@ -7795,7 +7779,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "duke-of-york-london",
+   "slug": "duke-of-york-london-2",
    "name": "Duke of York",
    "city": "London",
    "country_code": "GB",
@@ -8243,7 +8227,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "beehive-london",
+   "slug": "beehive-london-2",
    "name": "Beehive",
    "city": "London",
    "country_code": "GB",
@@ -8251,7 +8235,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "britannia-london",
+   "slug": "britannia-london-3",
    "name": "Britannia",
    "city": "London",
    "country_code": "GB",
@@ -8355,7 +8339,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "royal-standard-london",
+   "slug": "royal-standard-london-2",
    "name": "Royal Standard",
    "city": "London",
    "country_code": "GB",
@@ -8371,7 +8355,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "spread-eagle-london",
+   "slug": "spread-eagle-london-2",
    "name": "Spread Eagle",
    "city": "London",
    "country_code": "GB",
@@ -8467,7 +8451,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "crown-london",
+   "slug": "crown-london-2",
    "name": "Crown",
    "city": "London",
    "country_code": "GB",
@@ -8531,7 +8515,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "lord-nelson-london",
+   "slug": "lord-nelson-london-2",
    "name": "Lord Nelson",
    "city": "London",
    "country_code": "GB",
@@ -8555,7 +8539,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "prince-of-wales-london",
+   "slug": "prince-of-wales-london-2",
    "name": "Prince of Wales",
    "city": "London",
    "country_code": "GB",
@@ -8563,7 +8547,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "prince-of-wales-london",
+   "slug": "prince-of-wales-london-3",
    "name": "Prince of Wales",
    "city": "London",
    "country_code": "GB",
@@ -8571,7 +8555,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "queens-arms-london",
+   "slug": "queens-arms-london-2",
    "name": "Queen's Arms",
    "city": "London",
    "country_code": "GB",
@@ -8659,7 +8643,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "balls-brothers-london",
+   "slug": "balls-brothers-london-2",
    "name": "Balls Brothers",
    "city": "London",
    "country_code": "GB",
@@ -8683,7 +8667,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "coach-and-horses-london",
+   "slug": "coach-and-horses-london-2",
    "name": "Coach and Horses",
    "city": "London",
    "country_code": "GB",
@@ -8867,7 +8851,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "prince-of-wales-london",
+   "slug": "prince-of-wales-london-4",
    "name": "Prince of Wales",
    "city": "London",
    "country_code": "GB",
@@ -8875,7 +8859,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "princes-head-london",
+   "slug": "princes-head-battersea-london",
    "name": "Prince's Head",
    "city": "London",
    "country_code": "GB",
@@ -8931,7 +8915,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "canterbury-arms-london",
+   "slug": "canterbury-arms-london-2",
    "name": "Canterbury Arms",
    "city": "London",
    "country_code": "GB",
@@ -8947,7 +8931,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "crown-london",
+   "slug": "crown-london-3",
    "name": "Crown",
    "city": "London",
    "country_code": "GB",
@@ -8955,7 +8939,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "green-man-london",
+   "slug": "green-man-london-2",
    "name": "Green Man",
    "city": "London",
    "country_code": "GB",
@@ -9083,7 +9067,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "white-hart-london",
+   "slug": "white-hart-london-4",
    "name": "White Hart",
    "city": "London",
    "country_code": "GB",
@@ -9099,7 +9083,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "the-angel-london",
+   "slug": "the-angel-london-2",
    "name": "The Angel",
    "city": "London",
    "country_code": "GB",
@@ -9203,7 +9187,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "seven-stars-london",
+   "slug": "seven-stars-west-kensington",
    "name": "Seven Stars",
    "city": "London",
    "country_code": "GB",
@@ -9243,7 +9227,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "all-bar-one-london",
+   "slug": "all-bar-one-london-3",
    "name": "All Bar One",
    "city": "London",
    "country_code": "GB",
@@ -9427,7 +9411,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "the-white-horse-chelmsford",
+   "slug": "the-white-horse-chelmsford-2",
    "name": "The White Horse",
    "city": "Chelmsford",
    "country_code": "GB",
@@ -9435,7 +9419,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "city-boot-london",
+   "slug": "city-boot-highwalk-london",
    "name": "City Boot",
    "city": "London",
    "country_code": "GB",
@@ -9883,7 +9867,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "revolution-london",
+   "slug": "revolution-london-2",
    "name": "Revolution",
    "city": "London",
    "country_code": "GB",
@@ -10123,7 +10107,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "the-coach-and-horses-london",
+   "slug": "the-coach-and-horses-london-2",
    "name": "The Coach and Horses",
    "city": "London",
    "country_code": "GB",
@@ -10251,7 +10235,7 @@
    "kind": "ghost"
   },
   {
-   "slug": "horseshoe-london",
+   "slug": "horseshoe-london-2",
    "name": "Horseshoe",
    "city": "London",
    "country_code": "GB",
