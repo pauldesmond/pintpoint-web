@@ -74,12 +74,29 @@ if (from === -1 || to === -1 || to < from) {
   process.exit(1);
 }
 
-const next =
+let next =
   html.slice(0, from + START.length) +
   '\n' +
   collections.map(card).join('\n') +
   '\n        ' +
   html.slice(to);
+
+// The ItemList in the page's JSON-LD used to be maintained by hand, so it went
+// stale the moment a collection was added: Thurrock 1972 gave the page ten
+// cards above a list of nine, and check-structured-data could not see it
+// because that guard only proves the JSON parses. The generator already knows
+// every published collection, so it owns this block too now.
+const itemsJson = collections
+  .map((c, i) => `      { "@type": "ListItem", "position": ${i + 1},`
+    + ` "url": "https://pintpoint.co.uk/collections/${c.slug}",`
+    + ` "name": ${JSON.stringify(c.title)} }`)
+  .join(',\n');
+const listRe = /("numberOfItems":\s*)\d+(,\s*"itemListElement":\s*\[)[\s\S]*?(\n\s*\])/;
+if (!listRe.test(next)) {
+  console.error('ItemList block not found in collections/index.html; refusing to leave it stale.');
+  process.exit(1);
+}
+next = next.replace(listRe, `$1${collections.length}$2\n${itemsJson}$3`);
 
 if (next === html) {
   console.log(`collections index: ${collections.length} cards, no change`);
