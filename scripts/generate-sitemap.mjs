@@ -60,10 +60,20 @@ const staticUrls = [
   { loc: '/faq.html', lastmod: TODAY, changefreq: 'monthly', priority: '0.7' },
 ];
 
+// Letters Unicode NFD will not take apart, as extensions.unaccent maps them.
+const UNACCENT_SINGLETONS = {
+  '\u00f8': 'o', '\u00d8': 'O', '\u00e6': 'ae', '\u00c6': 'AE', '\u0153': 'oe', '\u0152': 'OE',
+  '\u00df': 'ss', '\u0142': 'l', '\u0141': 'L', '\u0111': 'd', '\u00d0': 'D', '\u00f0': 'd',
+  '\u00fe': 'th', '\u00de': 'TH',
+};
+
 function slugify(value) {
   return String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\u00f8\u00d8\u00e6\u00c6\u0153\u0152\u00df\u0142\u0141\u0111\u00d0\u00f0\u00fe\u00de]/g, (c) => UNACCENT_SINGLETONS[c] ?? c)
     .toLowerCase()
-    .replace(/['']/g, '')
+    .replace(/['\u2018\u2019\u02bc]/g, '')
     .replace(/&/g, 'and')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
@@ -76,7 +86,22 @@ function cleanCityForSlug(value) {
     .trim();
 }
 
+/**
+ * The /pubs/ URL for a venue: its STORED web_slug, and only a construction
+ * when it hasn't got one.
+ *
+ * This script used to build the slug every time and never read the column,
+ * which is the same fault crawl-page had until 2026-12-01. Two ways it hurt.
+ * The trigger disambiguates two pubs of the same name in the same town as
+ * red-lion-london and red-lion-london-3; building the slug collapses them,
+ * which is where "skipped N duplicate canonical venue slug(s)" came from, and
+ * every skip is a real page left out of the sitemap. And the construction
+ * disagreed with the database about apostrophes and accents, so the sitemap
+ * advertised URLs that only worked because the resolver was lenient.
+ */
 function canonicalSlug(venue) {
+  const stored = String(venue?.web_slug ?? '').trim();
+  if (stored) return stored;
   const name = slugify(venue.name);
   const city = slugify(cleanCityForSlug(venue.city));
   return city ? `${name}-${city}` : name;
@@ -243,7 +268,7 @@ async function fetchVenues() {
   const venues = [];
   for (let offset = 0; ; offset += PAGE_SIZE) {
     const endpoint = new URL('/rest/v1/venues', supabaseUrl);
-    endpoint.searchParams.set('select', 'id,name,city,country_code,country_name,untappd_id,untappd_type,untappd_category,created_at,updated_at,last_scraped_at');
+    endpoint.searchParams.set('select', 'id,name,city,web_slug,country_code,country_name,untappd_id,untappd_type,untappd_category,created_at,updated_at,last_scraped_at');
     endpoint.searchParams.set('deleted_at', 'is.null');
     endpoint.searchParams.set('closed_down', 'eq.false');
     endpoint.searchParams.set('order', 'id.asc');
@@ -272,7 +297,7 @@ async function fetchCuratedGhosts() {
   const ghosts = [];
   for (let offset = 0; ; offset += PAGE_SIZE) {
     const endpoint = new URL('/rest/v1/venues', supabaseUrl);
-    endpoint.searchParams.set('select', 'id,name,city,country_code,country_name,updated_at,historical_note,historical_photos,last_pour_beer,last_pour_date');
+    endpoint.searchParams.set('select', 'id,name,city,web_slug,country_code,country_name,updated_at,historical_note,historical_photos,last_pour_beer,last_pour_date');
     endpoint.searchParams.set('deleted_at', 'is.null');
     endpoint.searchParams.set('closed_down', 'eq.true');
     endpoint.searchParams.set('order', 'id.asc');
