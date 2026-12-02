@@ -254,6 +254,11 @@ const CACHE_VERSION = 'v16'; // v16 2026-11-18: venue pages now show tap history
 // — see [[feedback_no_cache_key_bumps_under_egress_pressure]]). Falls
 // back to CACHE_VERSION when a route hasn't declared its own.
 const COLLECTIONS_CACHE_VERSION = 'v26'; // v26 2026-11-19: the key now carries the row's own updated_at, so this constant is only for renderer changes
+// /crawl/<id>/map.png. Bump this when a crawl's STOPS change, not just when
+// the renderer does: the cache key cannot carry the row's own version without
+// a database read on every request, which is the cost this whole file exists
+// to avoid. v1 2026-12-02: first cut, and the Ripper crawl went 6 stops to 9.
+const CRAWL_MAP_VERSION = 'v1';
 
 // HOW A COLLECTION PAGE GETS CLEARED, AND WHY THIS EXISTS.
 //
@@ -756,6 +761,66 @@ export default {
       });
       ctx.waitUntil(colCache.put(colCacheKey, resp.clone()));
       return resp;
+    }
+
+    // /crawl/<id>/map.png → server-side Static Map proxy, same shape and the
+    // same secret key as the collections one above. MUST stay above the
+    // /crawl/ proxy below or that will swallow it.
+    //
+    // Drawn differently from a collection's, on purpose. A collection is a set
+    // and gets loose markers; a crawl is an ORDER, so this draws the path
+    // through the stops in position order and numbers them where it can.
+    // Google's Static Maps takes a single character for a marker label, from
+    // A-Z0-9, so numbering works up to nine stops and anything longer gets the
+    // line alone rather than a confusing run of digits into letters.
+    //
+    // One colour for every marker, deliberately. Order is carried by the
+    // numbers and the line, never by hue.
+    if (pathname.startsWith('/crawl/') && pathname.endsWith('/map.png')) {
+      const crawlId = pathname.slice('/crawl/'.length, -'/map.png'.length);
+      if (!/^[a-z0-9-]+$/i.test(crawlId)) return new Response('Bad request', { status: 400 });
+      const cmUrl = new URL(request.url);
+      cmUrl.searchParams.set('_cv', CRAWL_MAP_VERSION);
+      const cmKey = new Request(cmUrl.toString(), { method: 'GET' });
+      const cmCache = caches.default;
+      const hit = await cmCache.match(cmKey);
+      if (hit) return hit;
+
+      const postgrest = 'https://rvokskoevmcekkgiglpa.supabase.co/rest/v1';
+      const sResp = await fetch(
+        `${postgrest}/preset_crawl_stops?crawl_id=eq.${encodeURIComponent(crawlId)}` +
+        '&select=position,venues(latitude,longitude)&order=position.asc&limit=100',
+        { headers: { 'apikey': env.SUPABASE_SERVICE_ROLE_KEY, 'Authorization': `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` } },
+      );
+      if (!sResp.ok) return cacheable404(ctx, cmCache, cmKey, 'Map unavailable');
+      const rows = await sResp.json();
+      const pts = (rows || [])
+        .map((r) => r.venues)
+        .filter((v) => v && v.latitude != null && v.longitude != null)
+        .map((v) => `${v.latitude},${v.longitude}`);
+      if (pts.length === 0) return cacheable404(ctx, cmCache, cmKey, 'No pins');
+
+      const LINE = '0x9B59B6';
+      const path = `path=color:${LINE}CC|weight:4|${pts.join('|')}`;
+      const markers = pts.length <= 9
+        ? pts.map((p, i) => `markers=color:${LINE}|label:${i + 1}|${p}`).join('&')
+        : `markers=color:${LINE}|size:small|${pts.join('|')}`;
+      const staticUrl =
+        `https://maps.googleapis.com/maps/api/staticmap?size=800x400&scale=2&maptype=roadmap` +
+        `&${path}&${markers}&key=${env.GOOGLE_STATIC_MAPS_KEY}`;
+      const gResp = await fetch(staticUrl);
+      if (!gResp.ok) return cacheable404(ctx, cmCache, cmKey, 'Static map error');
+      const out = new Response(await gResp.arrayBuffer(), {
+        status: 200,
+        headers: {
+          'Content-Type': 'image/png',
+          'X-Content-Type-Options': 'nosniff',
+          'Cache-Control': 'public, max-age=604800, s-maxage=2592000, immutable',
+          'X-Rendered-By': 'pintpoint-crawl-map-worker',
+        },
+      });
+      ctx.waitUntil(cmCache.put(cmKey, out.clone()));
+      return out;
     }
 
     // /crawl/<slug> → proxy to the crawl-page edge function
