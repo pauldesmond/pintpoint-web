@@ -20,6 +20,8 @@ routes = [
   { pattern = "pintpoint.co.uk/og/venue/*", zone_name = "pintpoint.co.uk" },
   { pattern = "pintpoint.co.uk/crawl/*", zone_name = "pintpoint.co.uk" },
   { pattern = "pintpoint.co.uk/collections/*", zone_name = "pintpoint.co.uk" },
+  # unlisted collection previews (drafts); see the /r/ branch in src/index.js
+  { pattern = "pintpoint.co.uk/r/*", zone_name = "pintpoint.co.uk" },
   { pattern = "pintpoint.co.uk/blog/*", zone_name = "pintpoint.co.uk" },
   { pattern = "pintpoint.co.uk/about", zone_name = "pintpoint.co.uk" },
   { pattern = "pintpoint.co.uk/about/", zone_name = "pintpoint.co.uk" },

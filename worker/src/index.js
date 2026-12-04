@@ -728,6 +728,43 @@ export default {
     // /collections/<slug> → proxy to the collections-page edge function.
     // Curated Collections are editorial themed pub sets — long-arc reference
     // maps distinct from crawls (route/session) and watchlists (personal).
+    // /r/<slug> — unlisted preview of a collection that is not published yet.
+    //
+    // Collections had no equivalent of /blog/drafts/: collections-page filters
+    // `published_at IS NOT NULL`, so a draft 404s on its real URL and nobody,
+    // including whoever has to approve it, could look at it. The only way to
+    // see one was to publish it, which is the move we specifically don't make.
+    //
+    // Unlisted, not private — same bargain as the blog's drafts. Anyone who
+    // guesses a slug can read it, so it carries X-Robots-Tag noindex,nofollow
+    // and is never cached at the edge: a draft changes every few minutes while
+    // it is being worked on, and a stale preview is worse than a slow one.
+    if (pathname.startsWith('/r/')) {
+      const rSlug = pathname.slice('/r/'.length).replace(/\/$/, '');
+      if (!rSlug || !/^[a-z0-9-]+$/i.test(rSlug)) {
+        return new Response('Not found', { status: 404 });
+      }
+      const rUpstream = new URL(COLLECTIONS_FN);
+      rUpstream.searchParams.set('slug', rSlug);
+      rUpstream.searchParams.set('preview', '1');
+      const rResp = await fetch(rUpstream.toString(), {
+        method: 'GET',
+        headers: { 'Accept': 'text/html' },
+        cf: { cacheEverything: false },
+      });
+      if (rResp.status === 404) return new Response('Collection not found', { status: 404 });
+      if (!rResp.ok) return new Response('Upstream error', { status: 502 });
+      return new Response(await rResp.text(), {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'no-store',
+          'X-Robots-Tag': 'noindex, nofollow',
+          'X-Rendered-By': 'pintpoint-collections-preview',
+        },
+      });
+    }
+
     if (pathname.startsWith('/collections/')) {
       let slug = pathname.slice('/collections/'.length);
       if (slug.endsWith('/')) slug = slug.slice(0, -1);
