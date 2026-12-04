@@ -699,12 +699,15 @@ export default {
       const ids = (col.regions || []).flatMap((r) => r.venue_ids || []);
       if (ids.length === 0) return cacheable404(ctx, mapCache, mapCacheKey, 'No venues');
       const inList = ids.map((s) => `"${s}"`).join(',');
-      const vResp = await fetch(`${postgrest}/venues?id=in.(${encodeURIComponent(inList)})&select=id,latitude,longitude`, {
+      const vResp = await fetch(`${postgrest}/venues?id=in.(${encodeURIComponent(inList)})&select=id,latitude,longitude,map_pin`, {
         headers: { 'apikey': env.SUPABASE_SERVICE_ROLE_KEY, 'Authorization': `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` },
       });
       if (!vResp.ok) return cacheable404(ctx, mapCache, mapCacheKey, 'Venues fetch failed');
       const venues = await vResp.json();
-      const pins = venues.filter((v) => v.latitude != null && v.longitude != null);
+      // map_pin = false means the coordinates are a placeholder (a street
+      // midpoint, where the source gives no house number). Listed on the page,
+      // never placed on the map.
+      const pins = venues.filter((v) => v.latitude != null && v.longitude != null && v.map_pin !== false);
       if (pins.length === 0) return cacheable404(ctx, mapCache, mapCacheKey, 'No pins');
 
       const markers = pins.map((v) => `color:0x9B59B6|${v.latitude},${v.longitude}`).join('&markers=');
@@ -866,14 +869,14 @@ export default {
       const postgrest = 'https://rvokskoevmcekkgiglpa.supabase.co/rest/v1';
       const sResp = await fetch(
         `${postgrest}/preset_crawl_stops?crawl_id=eq.${encodeURIComponent(crawlId)}` +
-        '&select=position,venues(latitude,longitude)&order=position.asc&limit=100',
+        '&select=position,venues(latitude,longitude,map_pin)&order=position.asc&limit=100',
         { headers: { 'apikey': env.SUPABASE_SERVICE_ROLE_KEY, 'Authorization': `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` } },
       );
       if (!sResp.ok) return cacheable404(ctx, cmCache, cmKey, 'Map unavailable');
       const rows = await sResp.json();
       const pts = (rows || [])
         .map((r) => r.venues)
-        .filter((v) => v && v.latitude != null && v.longitude != null)
+        .filter((v) => v && v.latitude != null && v.longitude != null && v.map_pin !== false)
         .map((v) => `${v.latitude},${v.longitude}`);
       if (pts.length === 0) return cacheable404(ctx, cmCache, cmKey, 'No pins');
 
