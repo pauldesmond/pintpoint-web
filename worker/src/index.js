@@ -707,7 +707,7 @@ export default {
       // map_pin = false means the coordinates are a placeholder (a street
       // midpoint, where the source gives no house number). Listed on the page,
       // never placed on the map.
-      const pins = venues.filter((v) => v.latitude != null && v.longitude != null && v.map_pin !== false);
+      const pins = venues.filter((v) => v.latitude != null && v.longitude != null && v.map_pin === true);
       if (pins.length === 0) return cacheable404(ctx, mapCache, mapCacheKey, 'No pins');
 
       const markers = pins.map((v) => `color:0x9B59B6|${v.latitude},${v.longitude}`).join('&markers=');
@@ -876,7 +876,7 @@ export default {
       const rows = await sResp.json();
       const pts = (rows || [])
         .map((r) => r.venues)
-        .filter((v) => v && v.latitude != null && v.longitude != null && v.map_pin !== false)
+        .filter((v) => v && v.latitude != null && v.longitude != null && v.map_pin === true)
         .map((v) => `${v.latitude},${v.longitude}`);
       if (pts.length === 0) return cacheable404(ctx, cmCache, cmKey, 'No pins');
 
