@@ -769,6 +769,17 @@ export default {
       // Not a collection -> it is one of the static /r/ pages. Fall through.
       if (rResp.status === 404) return fetch(request);
       if (!rResp.ok) return fetch(request);
+      // The preview is for a collection that is NOT published yet, as the
+      // comment above says. Once it is published the two URLs serve the same
+      // page, and the draft one is the wrong one to be reading or linking: it
+      // is uncached, so it is slower, and it carries whatever the row says
+      // right now rather than what the edge is serving everyone else. The
+      // renderer tells us which state this is; send the reader to the real URL.
+      if (rResp.headers.get('X-Collection-Published') === '1') {
+        const live = new URL(url);
+        live.pathname = `/collections/${rSlug}`;
+        return Response.redirect(live.toString(), 301);
+      }
       return new Response(await rResp.text(), {
         status: 200,
         headers: {
