@@ -357,7 +357,7 @@ function cacheable404(ctx, cache, cacheKey, label, version) {
     // must be able to validate their 404s too, or every miss re-asks upstream
     // and the negative cache does nothing.
     headers: version
-      ? { 'Cache-Control': NOT_FOUND_CACHE_CONTROL, 'X-Col-Version': version }
+      ? { 'Cache-Control': NOT_FOUND_CACHE_CONTROL, 'X-Cache-Version': version }
       : { 'Cache-Control': NOT_FOUND_CACHE_CONTROL },
   });
   ctx.waitUntil(cache.put(cacheKey, resp.clone()));
@@ -365,10 +365,12 @@ function cacheable404(ctx, cache, cacheKey, label, version) {
 }
 
 // Build a cacheable 301, store it, and return it.
-function cacheable301(ctx, cache, cacheKey, location) {
+function cacheable301(ctx, cache, cacheKey, location, version) {
   const resp = new Response(null, {
     status: 301,
-    headers: { 'Location': location, 'Cache-Control': REDIRECT_CACHE_CONTROL },
+    headers: version
+      ? { 'Location': location, 'Cache-Control': REDIRECT_CACHE_CONTROL, 'X-Cache-Version': version }
+      : { 'Location': location, 'Cache-Control': REDIRECT_CACHE_CONTROL },
   });
   ctx.waitUntil(cache.put(cacheKey, resp.clone()));
   return resp;
@@ -769,7 +771,7 @@ export default {
       const colCacheKey = new Request(request.url, { method: 'GET' });
       const colCache = caches.default;
       const cachedCol = await colCache.match(colCacheKey);
-      if (cachedCol && cachedCol.headers.get('X-Col-Version') === colWantVersion) return cachedCol;
+      if (cachedCol && cachedCol.headers.get('X-Cache-Version') === colWantVersion) return cachedCol;
 
       const colUpstream = new URL(COLLECTIONS_FN);
       colUpstream.searchParams.set('slug', slug);
@@ -787,7 +789,7 @@ export default {
         headers: {
           'Content-Type': 'text/html; charset=utf-8',
           'Cache-Control': colCC,
-          'X-Col-Version': colWantVersion,
+          'X-Cache-Version': colWantVersion,
           'X-Rendered-By': 'pintpoint-collections-worker',
         },
       });
@@ -939,13 +941,21 @@ export default {
       return fetch(request);
     }
 
-    const cacheUrl = new URL(request.url);
-    cacheUrl.searchParams.set('_cv', CACHE_VERSION);
-    const cacheKey = new Request(cacheUrl.toString(), { method: 'GET' });
+    // Bare URL as the key, version on the stored response — the same shape as
+    // the collections branch above, and for the same reason: a key carrying
+    // `?_cv=` cannot be reached by Purge by URL, which takes /pubs/<slug>. A
+    // corrected pin or a rewritten note had no way to be cleared by hand and
+    // simply waited out s-maxage, a day.
+    //
+    // EVERY stored response in this branch must carry the header — the 200
+    // below, and the 301 and 404 helpers. One that does not is ignored on
+    // read and re-fetched every time, which would turn a cached page into a
+    // database hit on each request.
+    const cacheKey = new Request(request.url, { method: 'GET' });
     const cache = caches.default;
 
     let response = await cache.match(cacheKey);
-    if (response) {
+    if (response && response.headers.get('X-Cache-Version') === CACHE_VERSION) {
       return response;
     }
 
@@ -967,12 +977,12 @@ export default {
     if (upstreamResp.status === 301 || upstreamResp.status === 302) {
       const location = upstreamResp.headers.get('Location');
       if (location) {
-        return cacheable301(ctx, cache, cacheKey, location);
+        return cacheable301(ctx, cache, cacheKey, location, CACHE_VERSION);
       }
     }
 
     if (upstreamResp.status === 404) {
-      return cacheable404(ctx, cache, cacheKey, 'Venue not found');
+      return cacheable404(ctx, cache, cacheKey, 'Venue not found', CACHE_VERSION);
     }
 
     if (!upstreamResp.ok) {
@@ -989,6 +999,7 @@ export default {
       headers: {
         'Content-Type': 'text/html; charset=utf-8',
         'Cache-Control': upstreamCacheControl,
+        'X-Cache-Version': CACHE_VERSION,
         'X-Rendered-By': 'pintpoint-pubs-worker',
       },
     });
