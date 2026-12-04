@@ -47,7 +47,12 @@
     .stop .name { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 2px; }
     .stop .addr { font-size: 0.82rem; color: #666; margin-bottom: 10px; }
     .stop p { margin-bottom: 8px; }
-    .stop .go { font-size: 0.85rem; margin-bottom: 0; }
+    /* The pub name IS the link now. Underlined, so it does not depend on
+       the teal to read as one. */
+    .stop .name a { color: inherit; text-decoration: underline;
+      text-decoration-color: var(--teal); text-decoration-thickness: 2px;
+      text-underline-offset: 4px; }
+    .stop .name a:hover, .stop .name a:focus-visible { color: var(--teal); }
 
     /* The verdict line is the point of this page, so it is labelled rather
        than left to tone of voice. */
@@ -100,73 +105,69 @@
       <div class="stop">
         <div class="num">1</div>
         <div class="body">
-          <div class="name">The White Hart</div>
+          <div class="name"><a href="/pubs/the-white-hart-london-4">The White Hart</a></div>
           <div class="addr">89 Whitechapel High Street</div>
           <div class="verdict">A yard, not a bar</div>
           <p>The archway beside the pub led into George Yard. Martha Tabram was found dead on a stair landing inside it in August 1888, about fifty feet from the back wall. That distance is the documented connection, and it is a connection to the yard rather than to the room.</p>
           <p>The pub&rsquo;s claim to her last drink is contested, and other accounts of the night put her at the Angel and Crown. Severin Klosowski, who took the name George Chapman and was hanged in 1903 for poisoning three women, did keep a barber&rsquo;s shop in the cellar here, but Casebook dates that to about 1890, after the murders had stopped.</p>
-          <p class="go"><a href="/pubs/the-white-hart-london-4">Open in PINtPOINT &rarr;</a></p>
         </div>
       </div>
 
       <div class="stop">
         <div class="num">2</div>
         <div class="body">
-          <div class="name">The Frying Pan</div>
+          <div class="name"><a href="/pubs/the-frying-pan-brick-lane">The Frying Pan</a></div>
           <div class="addr">13 Brick Lane, at the corner of Thrawl Street. No longer a pub.</div>
           <div class="verdict">A police report, not an inquest</div>
           <p>Mary Ann Nichols was <em>allegedly</em> seen leaving here at about half past midnight on 31 August 1888. Casebook uses that word and cites a report by Inspector Helson in the Metropolitan Police file, not evidence given on oath. It is one of the last times she was seen rather than the last: her fellow lodger Emily Holland gave inquest evidence of speaking to her about two hours later.</p>
           <p>The landlord in 1888 was William Farrow. It was a Truman&rsquo;s house, it was modernised inside in 1966, and it went on selling beer until 1991. There is a restaurant in it now with rooms above, and the original name is still legible in the terracotta relief at the top of the building, which is the thing to look up at.</p>
-          <p class="go"><a href="/pubs/the-frying-pan-brick-lane">Open in PINtPOINT &rarr;</a> <span style="color:#666">&middot; a ghost, so no tap list</span></p>
+          <p class="go"><span style="color:#666">A ghost, so no tap list.</span></p>
         </div>
       </div>
 
       <div class="stop">
         <div class="num">3</div>
         <div class="body">
-          <div class="name">The Culpeper</div>
+          <div class="name"><a href="/pubs/the-culpeper-london">The Culpeper</a></div>
           <div class="addr">40 Commercial Street, at the corner of Wentworth Street</div>
           <div class="verdict">Named by a suspect</div>
           <p>The Princess Alice when it mattered, built in 1850 and rebuilt in its present form in 1883. It became the City Darts by 1988, went back to Princess Alice by the mid 2000s, and reopened as the Culpeper in 2014. A crawl that lists the Princess Alice and the Culpeper as two stops is listing this corner twice.</p>
           <p>The Post Office Directory puts Arthur Ferrar behind the bar in 1888. John Pizer, the bootmaker the neighbourhood called Leather Apron, is credited with drinking here and was cleared at Annie Chapman&rsquo;s inquest. The firmest thing attached to the building is later: James Sadler, a merchant seaman discharged from the S.S. Fez on 11 February 1891, said he met Frances Coles here. Two days after that she was dead under a railway arch in Swallow Gardens, and Sadler was charged and then discharged.</p>
-          <p class="go"><a href="/pubs/the-culpeper-london">Open in PINtPOINT &rarr;</a></p>
         </div>
       </div>
 
       <div class="stop">
         <div class="num">4</div>
         <div class="body">
-          <div class="name">The Queen&rsquo;s Head</div>
+          <div class="name"><a href="/pubs/the-queens-head-commercial-street">The Queen&rsquo;s Head</a></div>
           <div class="addr">74 Commercial Street, at the corner of Fashion Street. No longer a pub.</div>
           <div class="verdict">Three witnesses and no beer</div>
           <p>The best-documented stop on the walk, and the reason the walk and the evidence are different shapes. Elizabeth Tanner, deputy of Elizabeth Stride&rsquo;s lodging house, told the inquest she saw her here at about half past six on the evening of 29 September 1888. The witness Charles Preston said Stride had been arrested at this pub for drunkenness on an earlier Saturday. And at around two in the morning on 9 November, George Hutchinson stood against the lamp of this house to get a look at the man walking with Mary Jane Kelly, which produced the most detailed suspect description anyone gave in three months of murders.</p>
           <p>Casebook names the 1888 landlord as Richard Dipple. Kelly&rsquo;s street directories have it finishing as a pub in 1927, after which it was a confectioner&rsquo;s and later a bank. The building is still on the corner. Three named witnesses, a police file and a landlord, and no handpumps.</p>
-          <p class="go"><a href="/pubs/the-queens-head-commercial-street">Open in PINtPOINT &rarr;</a> <span style="color:#666">&middot; a ghost, so no tap list</span></p>
+          <p class="go"><span style="color:#666">A ghost, so no tap list.</span></p>
         </div>
       </div>
 
       <div class="stop">
         <div class="num">5</div>
         <div class="body">
-          <div class="name">The Ten Bells</div>
+          <div class="name"><a href="/pubs/the-ten-bells-london">The Ten Bells</a></div>
           <div class="addr">84 Commercial Street, at the corner of Fournier Street</div>
           <div class="verdict">On every list, and the tiles are later</div>
           <p>The only pub on all five published crawls, and the strongest case of any building still serving. Tom Cullen&rsquo;s <em>Autumn of Terror</em> has it as Mary Kelly&rsquo;s regular house, and Casebook&rsquo;s survey says two of the victims were seen here before they died.</p>
           <p>Two corrections to what you will be told at the door. The present building is mid-nineteenth century, so it was standing in 1888, but a pub of the name goes back to the mid eighteenth century on or near the site and was once the Eight Bells. And the painted tile panel everyone is shown, <em>Spitalfields in ye Olden Time</em>, is dated by CAMRA&rsquo;s pub heritage listing to about 1900. The victims died in 1888. Look at the tiles because they are beautiful, not because they were looked at.</p>
           <p>From 1976 to 1988 the pub traded as The Jack the Ripper and sold case memorabilia at the bar. It took its old name back after years of local objection.</p>
-          <p class="go"><a href="/pubs/the-ten-bells-london">Open in PINtPOINT &rarr;</a></p>
         </div>
       </div>
 
       <div class="stop">
         <div class="num">6</div>
         <div class="body">
-          <div class="name">Kings Stores</div>
+          <div class="name"><a href="/pubs/kings-stores-london">Kings Stores</a></div>
           <div class="addr">14 Widegate Street, at Sandy&rsquo;s Row</div>
           <div class="verdict">A sign with no source</div>
           <p>The sign outside says Jack the Ripper was last seen here in 1888. Casebook&rsquo;s own survey says flatly that the pub appears in no Ripper literature at all, and then goes looking for a reason the sign might exist.</p>
           <p>What it found is real and is not a sighting of the killer. On the morning Mary Kelly&rsquo;s body was found, a Mrs Paumier was selling roasted chestnuts on this corner, and a stranger told her he knew more about the murder than she did. That is in Rumbelow and in the <em>Jack the Ripper A-Z</em>, and it happened here. It is a better story than the sign, and it is the one the pub does not advertise.</p>
-          <p class="go"><a href="/pubs/kings-stores-london">Open in PINtPOINT &rarr;</a></p>
         </div>
       </div>
     </div>

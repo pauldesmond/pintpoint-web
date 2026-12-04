@@ -47,7 +47,12 @@
     .stop .name { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 2px; }
     .stop .addr { font-size: 0.82rem; color: #666; margin-bottom: 10px; }
     .stop p { margin-bottom: 8px; }
-    .stop .go { font-size: 0.85rem; margin-bottom: 0; }
+    /* The pub name IS the link now. Underlined, so it does not depend on
+       the teal to read as one. */
+    .stop .name a { color: inherit; text-decoration: underline;
+      text-decoration-color: var(--teal); text-decoration-thickness: 2px;
+      text-underline-offset: 4px; }
+    .stop .name a:hover, .stop .name a:focus-visible { color: var(--teal); }
 
     .open-app { margin: 40px 0 0; padding: 24px 28px; background: linear-gradient(135deg, rgba(0,212,170,0.08), rgba(0,212,170,0.02)); border: 1px solid rgba(0,212,170,0.3); border-radius: 12px; }
     .open-app h2 { font-size: 1.2rem; font-weight: 800; color: var(--teal); margin-bottom: 10px; }
@@ -96,90 +101,81 @@
       <div class="stop">
         <div class="num">1</div>
         <div class="body">
-          <div class="name">The Royal Oak</div>
+          <div class="name"><a href="/pubs/the-royal-oak-lewes">The Royal Oak</a></div>
           <div class="addr">3 Station Street, BN7 2DA</div>
           <p>Two minutes from the platform, which makes it either the first pub or the last one depending on how the day goes. Greene King, with guest ales beside it, and a courtyard at the back.</p>
-          <p class="go"><a href="/pubs/the-royal-oak-lewes">Open in PINtPOINT &rarr;</a></p>
         </div>
       </div>
 
       <div class="stop">
         <div class="num">2</div>
         <div class="body">
-          <div class="name">Lansdown Arms</div>
+          <div class="name"><a href="/pubs/lansdown-arms-lewes">Lansdown Arms</a></div>
           <div class="addr">36 Lansdown Place, BN7 2JU</div>
           <p>Still in the station&rsquo;s orbit. Timothy Taylor Landlord is usually on, and it fills up on match days, so it is better early in the walk than late.</p>
-          <p class="go"><a href="/pubs/lansdown-arms-lewes">Open in PINtPOINT &rarr;</a></p>
         </div>
       </div>
 
       <div class="stop">
         <div class="num">3</div>
         <div class="body">
-          <div class="name">John Harvey Tavern</div>
+          <div class="name"><a href="/pubs/john-harvey-tavern-lewes">John Harvey Tavern</a></div>
           <div class="addr">Bear Yard, Cliffe High Street, BN7 2AN</div>
           <p>The brewery&rsquo;s own house, across the yard from where the beer is made. Seasonals turn up here first, some of it straight from the cask, and this is where Bonfire Boy appears every November. If you only make one stop on this list, it is this one.</p>
-          <p class="go"><a href="/pubs/john-harvey-tavern-lewes">Open in PINtPOINT &rarr;</a></p>
         </div>
       </div>
 
       <div class="stop">
         <div class="num">4</div>
         <div class="body">
-          <div class="name">The Gardeners Arms</div>
+          <div class="name"><a href="/pubs/the-gardeners-arms-lewes">The Gardeners Arms</a></div>
           <div class="addr">46 Cliffe High Street, BN7 2AN</div>
           <p>A few doors along and a different proposition: small, free of any brewery, and reliably carrying at least one dark beer. Cider too. The pub CAMRA members in this part of Sussex name first.</p>
-          <p class="go"><a href="/pubs/the-gardeners-arms-lewes">Open in PINtPOINT &rarr;</a></p>
         </div>
       </div>
 
       <div class="stop">
         <div class="num">5</div>
         <div class="body">
-          <div class="name">Rights of Man</div>
+          <div class="name"><a href="/pubs/rights-of-man-lewes">Rights of Man</a></div>
           <div class="addr">179 High Street, BN7 1YE</div>
           <p>Back over the river and up the hill. Harvey&rsquo;s showcase pub, named for the Thomas Paine connection the town never stops mentioning, and priced for the tourists it attracts. Terrace at the rear.</p>
-          <p class="go"><a href="/pubs/rights-of-man-lewes">Open in PINtPOINT &rarr;</a></p>
         </div>
       </div>
 
       <div class="stop">
         <div class="num">6</div>
         <div class="body">
-          <div class="name">The Lewes Arms</div>
+          <div class="name"><a href="/pubs/the-lewes-arms-lewes">The Lewes Arms</a></div>
           <div class="addr">1 Mount Place, BN7 1YH</div>
           <p>Tucked behind the castle, beside the old ditch where the pea-throwing happens. Fuller&rsquo;s own it now, and Harvey&rsquo;s Sussex Best is on all year, which is the whole story: in 2006 Greene King took that beer off and the town boycotted the pub until it came back.</p>
-          <p class="go"><a href="/pubs/the-lewes-arms-lewes">Open in PINtPOINT &rarr;</a></p>
         </div>
       </div>
 
       <div class="stop">
         <div class="num">7</div>
         <div class="body">
-          <div class="name">Elephant &amp; Castle</div>
+          <div class="name"><a href="/pubs/elephant-and-castle-lewes">Elephant &amp; Castle</a></div>
           <div class="addr">White Hill, BN7 2DJ</div>
           <p>A locals&rsquo; pub with guest ales, a pool table and the football on, none of which gets in the way. Built in 1838 to stable the horses on a new road into town, and by CAMRA&rsquo;s own account it still hosts one of the bonfire societies and a Saturday folk club, which tells you more about the place than any tasting note.</p>
-          <p class="go"><a href="/pubs/elephant-and-castle-lewes">Open in PINtPOINT &rarr;</a></p>
         </div>
       </div>
 
       <div class="stop">
         <div class="num">8</div>
         <div class="body">
-          <div class="name">The Brewers Arms</div>
+          <div class="name"><a href="/pubs/the-brewers-arms-lewes">The Brewers Arms</a></div>
           <div class="addr">91 High Street, BN7 1XN</div>
           <p>A free house, so the range moves: regional and local, and cider on. Two rooms with two moods, the back one loud when there is sport, the front one not.</p>
-          <p class="go"><a href="/pubs/the-brewers-arms-lewes">Open in PINtPOINT &rarr;</a></p>
         </div>
       </div>
 
       <div class="stop">
         <div class="num">9</div>
         <div class="body">
-          <div class="name">The Black Horse</div>
+          <div class="name"><a href="/pubs/the-black-horse-lewes">The Black Horse</a></div>
           <div class="addr">55 Western Road, BN7 1RS</div>
           <p>The furthest west and the reason to keep walking. Greene King own it and stock a good range of Sussex beer that is not theirs, which is rarer than it sounds. It also sits on the Greenwich meridian: our own record puts it at four hundred-thousandths of a degree east of zero, which is about three metres. Finish your pint in the eastern hemisphere and step outside into both.</p>
-          <p class="go"><a href="/pubs/the-black-horse-lewes">Open in PINtPOINT &rarr;</a></p>
         </div>
       </div>
     </div>
