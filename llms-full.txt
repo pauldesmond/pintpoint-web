@@ -36,7 +36,7 @@ What is PINtPOINT?
 PINtPOINT is a beer-first pub discovery app that shows you what is actually on tap before you arrive. A live radar ranks nearby venues by what they are pouring right now, filterable by beer style, so every suggestion is already relevant to the kind of pint you want next. Less bimble, more pint. Currently tracking
 8,200+ venues across
 82 countries, with
-29,600+ beers matched to tap lists.
+29,900+ beers matched to tap lists.
 
 Most beer apps help you remember what you drank. PINtPOINT helps you decide what to drink next.
 
@@ -102,7 +102,7 @@ Coverage
 
 Europe Barcelona, Berlin, London, Prague
 
-6,500+ venues · 21,600+ beers
+6,600+ venues · 21,900+ beers
 
 North America Nashville, New York, San Diego
 
@@ -114,9 +114,9 @@ Oceania Christchurch, Melbourne
 
 Asia Singapore, Tokyo
 
-300+ venues · 500+ beers
+300+ venues · 600+ beers
 
-29,600+ Beers · 8,200+ Venues · 82 Countries and growing
+29,900+ Beers · 8,200+ Venues · 82 Countries and growing
 
 Browse recent venues →
 
@@ -1659,9 +1659,9 @@ Source: https://pintpoint.co.uk/pubs/
 
 Every venue with beer on the board
 
-PINtPOINT holds 8,206 open venues across 82 countries, and every one of them has a page. Listed below are the 1,298 with beer logged on them in the last month, grouped by town and newest first. Pubs marked closed have a page for what was there.
+PINtPOINT holds 8,280 open venues across 82 countries, and every one of them has a page. Listed below are the 1,330 with beer logged on them in the last month, grouped by town and newest first. Pubs marked closed have a page for what was there.
 
-United Kingdom 1,098
+United Kingdom 1,105
 
 London 772
 
@@ -1686,8 +1686,6 @@ London 772
 - Alchemistclosed
 
 - The Aldgate Tap
-
-- All Bar One
 
 - All Bar Oneclosed
 
@@ -1975,6 +1973,8 @@ London 772
 
 - Chequersclosed
 
+- Chesham Arms
+
 - China Hallclosed
 
 - Cicadaclosed
@@ -2028,6 +2028,8 @@ London 772
 - Coatesclosed
 
 - Coates, Cowcross Streetclosed
+
+- The Cock Tavern
 
 - Coin Laundry
 
@@ -2201,6 +2203,8 @@ London 772
 
 - Fieldclosed
 
+- Filly Brook
+
 - The Fine Lineclosed
 
 - Finoclosed
@@ -2338,8 +2342,6 @@ London 772
 - Hatchetclosed
 
 - Havelock Armsclosed
-
-- The Hawthorn
 
 - Heavenly Angellsclosed
 
@@ -2809,8 +2811,6 @@ London 772
 
 - Red Lionclosed
 
-- The Red Lion & Pineapple
-
 - Red Monkeyclosed
 
 - Redwood Sports Pub & Kitchen
@@ -2963,8 +2963,6 @@ London 772
 
 - Square Mileclosed
 
-- The Square Pig
-
 - Square Riggerclosed
 
 - St Brides Tavernclosed
@@ -2994,6 +2992,8 @@ London 772
 - Sterling Castleclosed
 
 - Stone Horse Paper Cowclosed
+
+- Stone Mini Market
 
 - Stormbird
 
@@ -3305,7 +3305,7 @@ Edinburgh 17
 
 - The Royal Oak
 
-Birmingham 15
+Birmingham 13
 
 - The Anchor
 
@@ -3325,11 +3325,7 @@ Birmingham 15
 
 - KILDER
 
-- Malt House
-
 - The Old Contemptibles
-
-- The Shakespeare
 
 - The Square Peg
 
@@ -3361,24 +3357,6 @@ Sheffield 11
 
 - The Washington
 
-Belfast 8
-
-- Bullhouse East
-
-- The Crown Liquor Saloon
-
-- HellCat Maggies
-
-- Kelly’s Cellars
-
-- McHughs Bar & Restaurant
-
-- The Points
-
-- Sunflower
-
-- The Woodworkers
-
 Bristol 8
 
 - The Christmas Steps
@@ -3397,15 +3375,13 @@ Bristol 8
 
 - Sidney & Eden Portishead
 
-Cheltenham 8
+Cheltenham 7
 
 - The Beehive
 
 - Brewhouse & Kitchen - Cheltenham
 
 - Cheltenham Motor Club
-
-- The Moon Under Water
 
 - Sandford Park Alehouse
 
@@ -3447,22 +3423,6 @@ Lewes 7
 
 - The Royal Oak
 
-Manchester 7
-
-- Balance Taproom
-
-- Founder's Hall
-
-- Piccadilly Tap
-
-- Society
-
-- Sureshot Taproom
-
-- Track Brewing Co Taproom
-
-- Unit 9 Cloudwater Taproom
-
 Southampton 7
 
 - The Dirty Barrel
@@ -3479,6 +3439,20 @@ Southampton 7
 
 - The White Star Tavern, Southampton
 
+Belfast 6
+
+- Bullhouse East
+
+- The Crown Liquor Saloon
+
+- Kelly’s Cellars
+
+- The Points
+
+- Sunflower
+
+- The Woodworkers
+
 Hull 6
 
 - Hop & Vine
@@ -3492,6 +3466,20 @@ Hull 6
 - Station Inn
 
 - Ye Olde White Harte
+
+Manchester 6
+
+- Balance Taproom
+
+- Founder's Hall
+
+- Piccadilly Tap
+
+- Sureshot Taproom
+
+- Track Brewing Co Taproom
+
+- Unit 9 Cloudwater Taproom
 
 Newcastle upon Tyne 6
 
@@ -3520,6 +3508,18 @@ Romford 6
 - The Pompadoursclosed
 
 - William the Conquerorclosed
+
+Ambleside 5
+
+- Ambleside Tap Yard
+
+- The Flying Fleece
+
+- The Golden Rule
+
+- Lakes Brew Co Tap
+
+- The Royal Oak
 
 Milton Keynes 5
 
@@ -3578,6 +3578,14 @@ Chesterfield 3
 - The Portland Hotel
 
 - Ye Royal Oak
+
+Louth 3
+
+- Consortium
+
+- The Joseph Morton (Wetherspoon)
+
+- Ye Olde Whyte Swanne
 
 Norwich 3
 
@@ -3641,12 +3649,6 @@ Barnsley 2
 
 - Tin Oyle
 
-Berkhamsted 2
-
-- The Crown
-
-- The Lamb
-
 Billericay 2
 
 - The Blue Boar (Wetherspoon)
@@ -3670,6 +3672,12 @@ Cwmbran 2
 - The Bush Inn
 
 - The John Fielding
+
+Dumfries 2
+
+- The Fleshers Arms
+
+- Riverside Tap
 
 Frodsham 2
 
@@ -3777,6 +3785,10 @@ Ampthill 1
 
 - The Albion
 
+Annan 1
+
+- The Blue Bell Inn
+
 Barnet 1
 
 - The Railway Bell
@@ -3792,6 +3804,10 @@ Bedford 1
 Berkeley 1
 
 - The Salutation
+
+Berkhamsted 1
+
+- The Crown
 
 Beverley 1
 
@@ -3812,6 +3828,10 @@ Bradford 1
 Braintree 1
 
 - The Picture Palace - JD Wetherspoon
+
+Braithwaite 1
+
+- Royal Oak
 
 Brentwood 1
 
@@ -3877,10 +3897,6 @@ Epsom 1
 
 - South Hatchclosed
 
-Freshwater 1
-
-- The Red Lion
-
 Gosforth 1
 
 - The County
@@ -3888,6 +3904,14 @@ Gosforth 1
 Great Baddow 1
 
 - Chelmsford Brewing Company
+
+Great Broughton 1
+
+- The Punch Bowl Inn
+
+Great Langdale 1
+
+- The Old Dungeon Ghyll Hotel
 
 Halifax 1
 
@@ -3925,6 +3949,10 @@ Ilkley 1
 
 - The Ilkley Tap
 
+Keswick 1
+
+- The Royal Oak
+
 Kinmuck 1
 
 - Boars Head Innclosed
@@ -3960,10 +3988,6 @@ Liverpool 1
 Longniddry 1
 
 - Old Aberlady Inn
-
-Louth 1
-
-- The Joseph Morton (Wetherspoon)
 
 Ludlow 1
 
@@ -4125,6 +4149,10 @@ Tring 1
 
 - Tring Brewery Co.
 
+Tunbridge Wells 1
+
+- Fuggles Beer Café Tunbridge Wells
+
 Uxbridge 1
 
 - Miller's Tap, Uxbridgeclosed
@@ -4149,7 +4177,7 @@ Wymondham 1
 
 - The White Hart
 
-United States of America 44
+United States of America 43
 
 San Diego 5
 
@@ -4257,10 +4285,6 @@ Los Gatos 1
 
 - Loma Brewing Company
 
-Nashville 1
-
-- Category 10
-
 Norfolk 1
 
 - Tap It Local
@@ -4289,11 +4313,13 @@ Sunnyvale 1
 
 - Laughing Monk Brewing
 
-New Zealand 37
+New Zealand 39
 
-Auckland 24
+Auckland 26
 
 - 16 Tun
+
+- Andrew Andrew
 
 - The Beer Spot
 
@@ -4306,6 +4332,8 @@ Auckland 24
 - Churly's - Brew Pub & Eatery
 
 - Churly's Rise
+
+- Danny Doolan's
 
 - Epic Taproom
 
@@ -4341,7 +4369,7 @@ Auckland 24
 
 - Urbanaut
 
-Christchurch 9
+Christchurch 8
 
 - Beach Bar
 
@@ -4353,17 +4381,17 @@ Christchurch 9
 
 - The Little Fiddle
 
-- The Little Taphouse
-
 - Moon Under Water
 
 - Pomeroy's Old Brewery Inn
 
 - The Rockpool Bar
 
-Rotorua 2
+Rotorua 3
 
 - Brew | Craft Beer Pub
+
+- Good Eastern Taphouse Rotorua
 
 - Hennessy's Irish Bar
 
@@ -4459,7 +4487,7 @@ Ribe 1
 
 - Strygejernet
 
-Australia 22
+Australia 23
 
 Melbourne 4
 
@@ -4501,6 +4529,10 @@ Brisbane City 1
 
 - Miss Demeanour
 
+Carlton 1
+
+- The Lincoln
+
 Collingwood 1
 
 - Stomping Ground Brewery & Beer Hall
@@ -4533,9 +4565,9 @@ Woolloongabba 1
 
 - Brisbane Brewing Co. Woolloongabba
 
-France 13
+France 20
 
-Lille 12
+Lille 19
 
 - 3 Brasseurs Lille
 
@@ -4545,6 +4577,14 @@ Lille 12
 
 - Beer Square
 
+- BisousBécots
+
+- Brasserie Fives Cail
+
+- Café Society
+
+- Delirium Café Lille
+
 - Dernier Bar avant la Fin du Monde - Lille
 
 - hôp[i]
@@ -4552,6 +4592,8 @@ Lille 12
 - L'Illustration
 
 - La Capsule Lille
+
+- La Mousse Touch'
 
 - Le Bettignies - BBP Lille
 
@@ -4561,9 +4603,55 @@ Lille 12
 
 - Les Berthom
 
+- O' SCOTLAND
+
+- Sikaru
+
 Marcq-en-Barœul 1
 
 - Hoppiness Craft Beer
+
+Belgium 18
+
+Brugge 17
+
+- 't Brugs Beertje
+
+- ‘t Hof van Beroep
+
+- 't Poatersgat
+
+- 2be - The Beer Wall
+
+- Bar Des Amis
+
+- Bauhaus Bar
+
+- Bernie's Beer Bar
+
+- Brewery Bourgogne des Flandres
+
+- Bruges Beer Experience
+
+- Brugespub
+
+- Café Cambrinus
+
+- De Garre
+
+- Delaney's Irish Pub & Restaurant
+
+- Duvelorium Grand Beer Café
+
+- Fort Lapin Brouwerij
+
+- Het Hof Van Rembrandt
+
+- Le Trappiste
+
+Bruges 1
+
+- Huisbrouwerij De Halve Maan
 
 Canada 11
 
@@ -4659,17 +4747,21 @@ Stockholm 5
 
 - Omnipollos hatt
 
-Belgium 4
+Norway 4
 
-Brugge 4
+Oslo 2
 
-- 't Brugs Beertje
+- The Dubliner Folk Pub
 
-- 't Poatersgat
+- Sir Winston's Public House
 
-- Brugespub
+Bryne 1
 
-- Le Trappiste
+- Mellombels ølstove
+
+Lillehammer 1
+
+- Heim Lillehammer
 
 Montenegro 3
 
@@ -4682,18 +4774,6 @@ Podgorica 2
 Kotor 1
 
 - Old Town Pub
-
-Norway 3
-
-Oslo 2
-
-- The Dubliner Folk Pub
-
-- Sir Winston's Public House
-
-Bryne 1
-
-- Mellombels ølstove
 
 Puerto Rico 2
 
@@ -4718,6 +4798,12 @@ Croatia 1
 Dubrovnik 1
 
 - Glam Beer Therapy
+
+Germany 1
+
+Hamburg 1
+
+- Beyond Beer Hamburg
 
 Hungary 1
 
@@ -6968,6 +7054,10 @@ The chair and the bedroom grew after the fact, on a house that genuinely had the
 What he actually drank
 
 Remarkably little is recorded, and half of it comes second hand.
+
+One document is the exception, and it is the only one in the whole subject that is neither fiction nor a friend’s memoir. The Charles Dickens Museum has shown a cellar inventory in his own hand, made in 1865 for Gad’s Hill Place, on loan from a private collector. Reporting it in 2017, Museum Crush gives a fifty gallon cask of ale, an eighteen gallon cask of gin, nine gallons of brandy and nine of rum, and beneath the casks the bottles: champagne, Chablis, Sauterne, Metternich hock, claret. Ale and gin in cask, side by side, in the same cellar.
+
+Which makes the ale the largest single thing in the room, outweighing the three spirits put together. That is worth saying slowly, because nobody else says it. Stuart Walton went through the same inventory in World of Fine Wine in May 2025 and counted the port, the champagne and the hock, and did not mention ale at all. The cask notebook kept in 1870 and sold at Sotheby’s lists sherry, brandy, rum and whisky, and no beer either. So the quantities above are Museum Crush’s reading of the manuscript rather than ours, and they are the only published account of it that counts the beer.
 
 His fiction is better supplied. Wardle’s Christmas Eve at Dingley Dell in Pickwick sits down to “a mighty bowl of wassail”, on Christmas Eve, the night the Nag’s Head would later advertise for the tapping of Father Christmas.
 
