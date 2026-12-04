@@ -275,14 +275,22 @@ const CRAWL_MAP_VERSION = 'v1';
 // and touches no other. The constant stays for the case it was actually for:
 // a change to the renderer, which no row's timestamp knows about.
 //
-// WHICH DEPENDS ON SOMETHING THAT WAS NOT TRUE WHEN THIS SHIPPED. There is
-// no trigger on public.collections, so updated_at does NOT move on its own:
-// an UPDATE setting the title to its own value left it where it had been
-// through three earlier edits. Every writer therefore has to set updated_at
-// itself, and one that forgets leaves its edit behind a day of cache with
-// nothing to show that anything is wrong. The trigger that fixes it is in
-// Desktop/collections-updated-at-trigger.sql; until it is run, treat
-// "set updated_at" as part of what editing a collection means.
+// WHICH DEPENDED ON SOMETHING THAT WAS NOT TRUE WHEN THIS SHIPPED, and now is.
+// There was no trigger on public.collections, so updated_at did NOT move on its
+// own: an UPDATE setting the title to its own value left it where it had been
+// through three earlier edits. Every writer had to set updated_at itself, and
+// one that forgot left its edit behind a day of cache with nothing to show that
+// anything was wrong, which is what happened across a run of edits to
+// thurrock-1972 on 4 December 2026.
+//
+// collections_set_updated_at (before update, for each row) was applied on
+// 4 December 2026 and a no-op write now moves the timestamp by itself. A page
+// clears about a minute after an edit: the TTL below, not a purge. Writers no
+// longer need to set updated_at, and one that still does is harmless, since the
+// trigger overwrites it with now() and every caller was already passing now().
+//
+// Note the knock-on: collections-page keys its static map image on the same
+// timestamp, so each edit also costs one Static Map render.
 //
 // The lookup is nine slugs and nine timestamps, edge-cached for a minute, so
 // the steady-state cost is at most one small PostgREST read a minute across
