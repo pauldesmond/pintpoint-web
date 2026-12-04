@@ -33,6 +33,15 @@
       color: var(--amber-ink); margin-bottom: 10px; }
     .factbox p { margin: 0 0 12px; font-size: 0.95rem; line-height: 1.7; }
     .factbox p:last-child { margin-bottom: 0; }
+
+    /* The title promises two things and the second one is a long way down.
+       Underlined and arrowed, so it does not rely on the amber to read as a link. */
+    .jump-to { font-family: var(--sans); font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.2px; margin: 0 0 30px; }
+    .jump-to a { color: var(--amber-ink); text-decoration: underline;
+      text-underline-offset: 3px; }
+    .jump-to a::after { content: " \2193"; text-decoration: none; }
+    #what-he-drank { scroll-margin-top: 24px; }
   </style>
   <script type="application/ld+json">
   {
@@ -71,6 +80,8 @@
     <h1>What the Dickens Did He Drink, and Where?</h1>
 
     <p class="standfirst">Five famous Dickens pubs on one London crawl. Even the two best cases are thin, and the George &amp; Vulture is understood to open on weekday lunchtimes only.</p>
+
+    <p class="jump-to"><a href="#what-he-drank">In a hurry? What Dickens drank</a></p>
 
         <p class="lede">On the front of the Red Lion in Parliament Street there is a bust of Charles Dickens, standing in a niche.</p>
 
@@ -157,7 +168,7 @@
       <p>The chair and the bedroom grew after the fact, on a house that genuinely had the man to dinner. Neither is there to see, and nor is the pub: <a href="https://camra.org.uk/pubs/jack-straws-castle-hampstead-125292" target="_blank" rel="noopener noreferrer">CAMRA&rsquo;s entry</a> has it closed in 2002 and the building converted to flats.</p>
     </div>
 
-    <h2>What he actually drank</h2>
+    <h2 id="what-he-drank">What he actually drank</h2>
 
     <p>The best record of what Dickens drank is one he kept himself. The Charles Dickens Museum has shown a cellar inventory in his own hand, made in 1865 for Gad&rsquo;s Hill Place, the house he lived in from 1856 until he died there, on loan from a private collector. Reporting it in 2017, <a href="https://museumcrush.org/dickens-drinking-tastes-revealed-by-museum/" target="_blank" rel="noopener noreferrer">Museum Crush</a> gives a fifty gallon cask of ale, an eighteen gallon cask of gin, nine gallons of brandy and nine of rum, and beneath the casks the bottles: champagne, Chablis, Sauterne, Metternich hock, claret. Ale and gin in cask, side by side, in the same cellar.</p>
 
