@@ -342,10 +342,15 @@ const REDIRECT_CACHE_CONTROL = 'public, max-age=3600, s-maxage=86400';
 
 // Build a cacheable 404, store it against the request's cache key, and
 // return it. `label` keeps the per-route body text ("Venue not found").
-function cacheable404(ctx, cache, cacheKey, label) {
+function cacheable404(ctx, cache, cacheKey, label, version) {
   const resp = new Response(label, {
     status: 404,
-    headers: { 'Cache-Control': NOT_FOUND_CACHE_CONTROL },
+    // Callers that validate a stored copy by version (the collections branch)
+    // must be able to validate their 404s too, or every miss re-asks upstream
+    // and the negative cache does nothing.
+    headers: version
+      ? { 'Cache-Control': NOT_FOUND_CACHE_CONTROL, 'X-Col-Version': version }
+      : { 'Cache-Control': NOT_FOUND_CACHE_CONTROL },
   });
   ctx.waitUntil(cache.put(cacheKey, resp.clone()));
   return resp;
@@ -733,12 +738,30 @@ export default {
       // editorial edit clears this page by itself. See collectionVersions.
       const colVersions = await collectionVersions(env, ctx);
       const colRowVersion = colVersions[slug] ?? '0';
-      const colCacheUrl = new URL(request.url);
-      colCacheUrl.searchParams.set('_cv', `${COLLECTIONS_CACHE_VERSION}-${colRowVersion}`);
-      const colCacheKey = new Request(colCacheUrl.toString(), { method: 'GET' });
+      const colWantVersion = `${COLLECTIONS_CACHE_VERSION}-${colRowVersion}`;
+      // THE KEY IS THE BARE URL, and the version rides on the stored response.
+      //
+      // It used to be the URL plus `?_cv=<version>`. That self-invalidated on an
+      // editorial edit, which worked, but it also made the page impossible to
+      // purge by hand: "Purge by URL" in the dashboard takes
+      // /collections/<slug>, and no such key was ever written. Every manual
+      // purge silently missed, and the page sat behind s-maxage for a day.
+      //
+      // Keeping the version in a header gets both. A bare-URL key is what a
+      // dashboard purge removes, and a stored copy whose version no longer
+      // matches is ignored and re-fetched, so an editorial edit still clears
+      // the page by itself.
+      //
+      // NOT keyed on member venues' updated_at, though a stale pin is what sent
+      // us looking. That column moves for reasons the page never shows (tap
+      // lists, sightings, enrichment): on 4 Dec 2026 every one of the ten
+      // collections had a member touched that day and 13 venues had moved
+      // within the hour, so keying on it would leave these pages effectively
+      // uncacheable. A venue edit still needs a purge, which now works.
+      const colCacheKey = new Request(request.url, { method: 'GET' });
       const colCache = caches.default;
       const cachedCol = await colCache.match(colCacheKey);
-      if (cachedCol) return cachedCol;
+      if (cachedCol && cachedCol.headers.get('X-Col-Version') === colWantVersion) return cachedCol;
 
       const colUpstream = new URL(COLLECTIONS_FN);
       colUpstream.searchParams.set('slug', slug);
@@ -747,7 +770,7 @@ export default {
         headers: { 'Accept': 'text/html' },
         cf: { cacheEverything: false },
       });
-      if (colResp2.status === 404) return cacheable404(ctx, colCache, colCacheKey, 'Collection not found');
+      if (colResp2.status === 404) return cacheable404(ctx, colCache, colCacheKey, 'Collection not found', colWantVersion);
       if (!colResp2.ok) return new Response('Upstream error', { status: 502 });
       const colBody = await colResp2.text();
       const colCC = colResp2.headers.get('Cache-Control') || DEFAULT_CACHE_CONTROL;
@@ -756,6 +779,7 @@ export default {
         headers: {
           'Content-Type': 'text/html; charset=utf-8',
           'Cache-Control': colCC,
+          'X-Col-Version': colWantVersion,
           'X-Rendered-By': 'pintpoint-collections-worker',
         },
       });
