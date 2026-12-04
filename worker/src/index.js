@@ -741,8 +741,13 @@ export default {
     // it is being worked on, and a stale preview is worse than a slow one.
     if (pathname.startsWith('/r/')) {
       const rSlug = pathname.slice('/r/'.length).replace(/\/$/, '');
+      // /r/ ALREADY HOSTS 16 static short-link pages (/r/xmas/, /r/esb/, ...)
+      // served from the origin, and they were getting real traffic when this
+      // branch was added. So this must never answer for a path that is not a
+      // collection: anything the collections function does not know falls
+      // through to the origin exactly as it did before.
       if (!rSlug || !/^[a-z0-9-]+$/i.test(rSlug)) {
-        return new Response('Not found', { status: 404 });
+        return fetch(request);
       }
       const rUpstream = new URL(COLLECTIONS_FN);
       rUpstream.searchParams.set('slug', rSlug);
@@ -752,8 +757,9 @@ export default {
         headers: { 'Accept': 'text/html' },
         cf: { cacheEverything: false },
       });
-      if (rResp.status === 404) return new Response('Collection not found', { status: 404 });
-      if (!rResp.ok) return new Response('Upstream error', { status: 502 });
+      // Not a collection -> it is one of the static /r/ pages. Fall through.
+      if (rResp.status === 404) return fetch(request);
+      if (!rResp.ok) return fetch(request);
       return new Response(await rResp.text(), {
         status: 200,
         headers: {
