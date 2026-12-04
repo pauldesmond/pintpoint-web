@@ -679,6 +679,11 @@ export default {
     if (pathname.startsWith('/collections/') && pathname.endsWith('/map.png')) {
       const slug = pathname.slice('/collections/'.length, -'/map.png'.length);
       if (!/^[a-z0-9-]+$/i.test(slug)) return new Response('Bad request', { status: 400 });
+      // ?trading=1 renders the same collection with only the venues still
+      // open. The page's Still trading switch swaps the <img> between the two
+      // URLs, which is how a static map follows a client-side filter. The
+      // cache key is the full URL, so the two renders cache independently.
+      const tradingOnly = url.searchParams.get('trading') === '1';
       const mapCacheUrl = new URL(request.url);
       mapCacheUrl.searchParams.set('_cv', COLLECTIONS_CACHE_VERSION);
       const mapCacheKey = new Request(mapCacheUrl.toString(), { method: 'GET' });
@@ -699,7 +704,7 @@ export default {
       const ids = (col.regions || []).flatMap((r) => r.venue_ids || []);
       if (ids.length === 0) return cacheable404(ctx, mapCache, mapCacheKey, 'No venues');
       const inList = ids.map((s) => `"${s}"`).join(',');
-      const vResp = await fetch(`${postgrest}/venues?id=in.(${encodeURIComponent(inList)})&select=id,latitude,longitude,map_pin`, {
+      const vResp = await fetch(`${postgrest}/venues?id=in.(${encodeURIComponent(inList)})&select=id,latitude,longitude,map_pin,closed_down`, {
         headers: { 'apikey': env.SUPABASE_SERVICE_ROLE_KEY, 'Authorization': `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` },
       });
       if (!vResp.ok) return cacheable404(ctx, mapCache, mapCacheKey, 'Venues fetch failed');
@@ -707,7 +712,8 @@ export default {
       // map_pin = false means the coordinates are a placeholder (a street
       // midpoint, where the source gives no house number). Listed on the page,
       // never placed on the map.
-      const pins = venues.filter((v) => v.latitude != null && v.longitude != null && v.map_pin === true);
+      const pins = venues.filter((v) => v.latitude != null && v.longitude != null && v.map_pin === true
+        && (!tradingOnly || v.closed_down !== true));
       if (pins.length === 0) return cacheable404(ctx, mapCache, mapCacheKey, 'No pins');
 
       const markers = pins.map((v) => `color:0x9B59B6|${v.latitude},${v.longitude}`).join('&markers=');
