@@ -790,7 +790,7 @@ export default {
           const cx = g.reduce((a, v) => a + Number(v.longitude), 0) / g.length;
           const at = `${cy.toFixed(5)},${cx.toFixed(5)}`;
           bits.push(i === 9
-            ? `markers=anchor:center|icon:${encodeURIComponent(ORIGIN + '/collections/markers/area10.png')}|${at}`
+            ? `markers=anchor:center|icon:${encodeURIComponent(ORIGIN + '/collections/markers/area10b.png')}|${at}`
             : `markers=color:${AREA_COL[i % 10]}|label:${i + 1}|${at}`);
         });
         marksParam = bits.join('&');
