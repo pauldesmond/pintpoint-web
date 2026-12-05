@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-04",
- "count": 1360,
+ "generated_at": "2026-12-05",
+ "count": 1373,
  "venues": [
   {
    "slug": "the-queens-arms-edinburgh",
@@ -192,6 +192,14 @@
    "city": "Lewes",
    "country_code": "GB",
    "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "westhoek-brewery",
+   "name": "Westhoek Brewery",
+   "city": "Bergues",
+   "country_code": "FR",
+   "country_name": "France",
    "kind": "live"
   },
   {
@@ -771,6 +779,14 @@
    "kind": "live"
   },
   {
+   "slug": "the-firkin-alehouse",
+   "name": "The Firkin Alehouse",
+   "city": "Folkestone",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "lillustration",
    "name": "L'Illustration",
    "city": "Lille",
@@ -931,19 +947,19 @@
    "kind": "live"
   },
   {
+   "slug": "the-pullman",
+   "name": "The Pullman",
+   "city": "Folkestone",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "hop-house-city-k-benhavn-k",
    "name": "Hop House - City",
    "city": "København K",
    "country_code": "DK",
    "country_name": "Denmark",
-   "kind": "live"
-  },
-  {
-   "slug": "the-old-crown-london",
-   "name": "The Old Crown",
-   "city": "London",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -992,6 +1008,14 @@
    "city": "Palma",
    "country_code": "ES",
    "country_name": "Spain",
+   "kind": "live"
+  },
+  {
+   "slug": "the-blind-pig",
+   "name": "The Blind Pig",
+   "city": "Folkestone",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -1134,6 +1158,14 @@
    "slug": "two-chairmen",
    "name": "Two Chairmen",
    "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "old-dairy-taproom",
+   "name": "Old Dairy Taproom",
+   "city": "Tenterden",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -1635,6 +1667,14 @@
    "kind": "live"
   },
   {
+   "slug": "the-samuel-peto",
+   "name": "The Samuel Peto",
+   "city": "Folkestone",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "kings-stores-london",
    "name": "Kings Stores",
    "city": "London",
@@ -1680,6 +1720,14 @@
    "city": "Philadelphia",
    "country_code": "US",
    "country_name": "United States of America",
+   "kind": "live"
+  },
+  {
+   "slug": "tap-17-micro-bar-ashford",
+   "name": "Tap 17 Micro Bar",
+   "city": "Ashford",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -1784,6 +1832,14 @@
    "city": "Carshalton",
    "country_code": "GB",
    "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "de-struise-brouwers",
+   "name": "De Struise Brouwers",
+   "city": "Vleteren",
+   "country_code": "BE",
+   "country_name": "Belgium",
    "kind": "live"
   },
   {
@@ -1987,19 +2043,19 @@
    "kind": "live"
   },
   {
-   "slug": "albanach-edinburgh",
-   "name": "Albanach",
-   "city": "Edinburgh",
+   "slug": "the-potting-shed-hythe",
+   "name": "The Potting Shed",
+   "city": "Hythe",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
   },
   {
-   "slug": "3-sons-brewing-co-dania-beach",
-   "name": "3 Sons Brewing Co.",
-   "city": "Dania Beach",
-   "country_code": "US",
-   "country_name": "United States of America",
+   "slug": "albanach-edinburgh",
+   "name": "Albanach",
+   "city": "Edinburgh",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -2379,6 +2435,14 @@
    "kind": "live"
   },
   {
+   "slug": "three-daws",
+   "name": "Three Daws",
+   "city": "Gravesend",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "the-commercial-rooms-bristol",
    "name": "The Commercial Rooms",
    "city": "Bristol",
@@ -2619,6 +2683,14 @@
    "kind": "live"
   },
   {
+   "slug": "in-de-vrede",
+   "name": "In de Vrede",
+   "city": "Vleteren",
+   "country_code": "BE",
+   "country_name": "Belgium",
+   "kind": "live"
+  },
+  {
    "slug": "bootleggers-k-benhavn-k",
    "name": "Bootleggers",
    "city": "København K",
@@ -2736,6 +2808,14 @@
    "city": "Seattle",
    "country_code": "US",
    "country_name": "United States of America",
+   "kind": "live"
+  },
+  {
+   "slug": "brewing-brothers-at-source-park-hastings",
+   "name": "Brewing Brothers At Source Park",
+   "city": "Hastings",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -3406,6 +3486,14 @@
    "slug": "the-horseshoe-chipping-sodbury",
    "name": "The Horseshoe",
    "city": "Chipping Sodbury",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "the-halfway-house-brenchley",
+   "name": "The Halfway House",
+   "city": "Brenchley",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -4531,6 +4619,14 @@
    "kind": "live"
   },
   {
+   "slug": "yard-house-kansas-city-legends-outlets-kansas-city",
+   "name": "Yard House Kansas City - Legends Outlets",
+   "city": "Kansas City",
+   "country_code": "US",
+   "country_name": "United States of America",
+   "kind": "live"
+  },
+  {
    "slug": "the-hop-locker-london",
    "name": "The Hop Locker",
    "city": "London",
@@ -4856,6 +4952,14 @@
    "city": "Collingwood",
    "country_code": "AU",
    "country_name": "Australia",
+   "kind": "live"
+  },
+  {
+   "slug": "low-key-barrel-project-ashford",
+   "name": "Low Key Barrel Project",
+   "city": "Ashford",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -7334,8 +7438,8 @@
    "slug": "kings-arms-213-bishopsgate-london",
    "name": "Sir Paul Pindar",
    "city": "London",
-   "country_code": "",
-   "country_name": "",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
    "kind": "ghost"
   },
   {
@@ -9638,16 +9742,16 @@
    "slug": "the-billet-stanford-le-hope",
    "name": "The Billet",
    "city": "Stanford-le-Hope",
-   "country_code": "",
-   "country_name": "",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
    "kind": "ghost"
   },
   {
    "slug": "the-harrow-inn-bulphan",
    "name": "The Harrow Inn",
    "city": "Bulphan",
-   "country_code": "",
-   "country_name": "",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
    "kind": "ghost"
   },
   {
