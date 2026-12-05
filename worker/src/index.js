@@ -258,7 +258,15 @@ const COLLECTIONS_CACHE_VERSION = 'v59'; // v59 2026-12-05: POI labels off on th
 // the renderer does: the cache key cannot carry the row's own version without
 // a database read on every request, which is the cost this whole file exists
 // to avoid. v1 2026-12-02: first cut, and the Ripper crawl went 6 stops to 9.
-const CRAWL_MAP_VERSION = 'v1';
+const CRAWL_MAP_VERSION = 'v2'; // v2 2026-12-05: POI labels off
+
+// Google's own POI labels compete with our pins: Dishoom, Osteria Angelina and
+// Duck & Waffle were all captioned on a map whose whole subject is other pubs.
+// Labels only, not the features, so locality names (BARBICAN, BLACKFRIARS),
+// street names, the river and the tube roundels survive and still orient it.
+// ONE definition, shared by the collection map and the crawl map: two copies of
+// a style string is two things to change and one to forget.
+const POI_LABELS_OFF = 'style=feature:poi%7Celement:labels%7Cvisibility:off';
 
 // HOW A COLLECTION PAGE GETS CLEARED, AND WHY THIS EXISTS.
 //
@@ -732,12 +740,6 @@ export default {
       if (pins.length === 0) return cacheable404(ctx, mapCache, mapCacheKey, 'No pins');
 
       const markers = pins.map((v) => `color:0x9B59B6|${v.latitude},${v.longitude}`).join('&markers=');
-      // Google's own POI labels compete with the pins: Dishoom, Osteria
-      // Angelina and Duck & Waffle were all captioned on a map whose whole
-      // subject is other pubs. Labels off, the features themselves left alone.
-      // Scoped to POI, so locality names (BARBICAN, BLACKFRIARS), street names,
-      // the river and the tube roundels survive and still give orientation.
-      const POI_LABELS_OFF = 'style=feature:poi%7Celement:labels%7Cvisibility:off';
       const staticUrl = `https://maps.googleapis.com/maps/api/staticmap?size=800x400&scale=2&maptype=roadmap&${POI_LABELS_OFF}&markers=${markers}&key=${env.GOOGLE_STATIC_MAPS_KEY}`;
       const gResp = await fetch(staticUrl);
       if (!gResp.ok) return cacheable404(ctx, mapCache, mapCacheKey, 'Static map error');
@@ -930,9 +932,12 @@ export default {
       const markers = pts.length <= 9
         ? pts.map((p, i) => `markers=color:${LINE}|label:${i + 1}|${p}`).join('&')
         : `markers=color:${LINE}|size:small|${pts.join('|')}`;
+      // Same reason as the collection map: a crawl map that captions other
+      // people's restaurants is advertising them over the route it exists to
+      // draw. Labels only, so street names and the roundels still orient it.
       const staticUrl =
         `https://maps.googleapis.com/maps/api/staticmap?size=800x400&scale=2&maptype=roadmap` +
-        `&${path}&${markers}&key=${env.GOOGLE_STATIC_MAPS_KEY}`;
+        `&${POI_LABELS_OFF}&${path}&${markers}&key=${env.GOOGLE_STATIC_MAPS_KEY}`;
       const gResp = await fetch(staticUrl);
       if (!gResp.ok) return cacheable404(ctx, cmCache, cmKey, 'Static map error');
       const out = new Response(await gResp.arrayBuffer(), {
