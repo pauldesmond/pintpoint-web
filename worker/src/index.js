@@ -253,7 +253,7 @@ const CACHE_VERSION = 'v16'; // v16 2026-11-18: venue pages now show tap history
 // changed, so we don't cold-rehydrate the whole fleet (photos in particular
 // — see [[feedback_no_cache_key_bumps_under_egress_pressure]]). Falls
 // back to CACHE_VERSION when a route hasn't declared its own.
-const COLLECTIONS_CACHE_VERSION = 'v58'; // v58 2026-12-05: count-free map alt text, book entry numbers on cards, one status per card, closing invitation. v27 2026-12-04: map alt text counts what is actually pinned and says 'pubs and bars'. v26 2026-11-19: the key now carries the row's own updated_at, so this constant is only for renderer changes
+const COLLECTIONS_CACHE_VERSION = 'v59'; // v59 2026-12-05: POI labels off on the collection map. v58 2026-12-05: count-free map alt text, book entry numbers on cards, one status per card, closing invitation. v27 2026-12-04: map alt text counts what is actually pinned and says 'pubs and bars'. v26 2026-11-19: the key now carries the row's own updated_at, so this constant is only for renderer changes
 // /crawl/<id>/map.png. Bump this when a crawl's STOPS change, not just when
 // the renderer does: the cache key cannot carry the row's own version without
 // a database read on every request, which is the cost this whole file exists
@@ -732,7 +732,13 @@ export default {
       if (pins.length === 0) return cacheable404(ctx, mapCache, mapCacheKey, 'No pins');
 
       const markers = pins.map((v) => `color:0x9B59B6|${v.latitude},${v.longitude}`).join('&markers=');
-      const staticUrl = `https://maps.googleapis.com/maps/api/staticmap?size=800x400&scale=2&maptype=roadmap&markers=${markers}&key=${env.GOOGLE_STATIC_MAPS_KEY}`;
+      // Google's own POI labels compete with the pins: Dishoom, Osteria
+      // Angelina and Duck & Waffle were all captioned on a map whose whole
+      // subject is other pubs. Labels off, the features themselves left alone.
+      // Scoped to POI, so locality names (BARBICAN, BLACKFRIARS), street names,
+      // the river and the tube roundels survive and still give orientation.
+      const POI_LABELS_OFF = 'style=feature:poi%7Celement:labels%7Cvisibility:off';
+      const staticUrl = `https://maps.googleapis.com/maps/api/staticmap?size=800x400&scale=2&maptype=roadmap&${POI_LABELS_OFF}&markers=${markers}&key=${env.GOOGLE_STATIC_MAPS_KEY}`;
       const gResp = await fetch(staticUrl);
       if (!gResp.ok) return cacheable404(ctx, mapCache, mapCacheKey, 'Static map error');
       const buf = await gResp.arrayBuffer();
