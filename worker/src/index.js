@@ -253,7 +253,7 @@ const CACHE_VERSION = 'v16'; // v16 2026-11-18: venue pages now show tap history
 // changed, so we don't cold-rehydrate the whole fleet (photos in particular
 // — see [[feedback_no_cache_key_bumps_under_egress_pressure]]). Falls
 // back to CACHE_VERSION when a route hasn't declared its own.
-const COLLECTIONS_CACHE_VERSION = 'v57'; // v27 2026-12-04: map alt text counts what is actually pinned and says 'pubs and bars'. v26 2026-11-19: the key now carries the row's own updated_at, so this constant is only for renderer changes
+const COLLECTIONS_CACHE_VERSION = 'v58'; // v58 2026-12-05: count-free map alt text, book entry numbers on cards, one status per card, closing invitation. v27 2026-12-04: map alt text counts what is actually pinned and says 'pubs and bars'. v26 2026-11-19: the key now carries the row's own updated_at, so this constant is only for renderer changes
 // /crawl/<id>/map.png. Bump this when a crawl's STOPS change, not just when
 // the renderer does: the cache key cannot carry the row's own version without
 // a database read on every request, which is the cost this whole file exists
@@ -845,7 +845,14 @@ export default {
       // lists, sightings, enrichment): on 4 Dec 2026 every one of the ten
       // collections had a member touched that day and 13 venues had moved
       // within the hour, so keying on it would leave these pages effectively
-      // uncacheable. A venue edit still needs a purge, which now works.
+      // uncacheable.
+      //
+      // A venue edit no longer needs a hand purge. Since 5 Dec 2026 a database
+      // trigger (venues_touch_collections) moves the collection row's own
+      // updated_at when a column this page RENDERS changes, which moves
+      // colRowVersion above and clears the page by itself. The trigger is gated
+      // on that column list precisely so the churn described above, 248 of the
+      // 665 venues in a collection touched in a day, does not reach this key.
       const colCacheKey = new Request(request.url, { method: 'GET' });
       const colCache = caches.default;
       const cachedCol = await colCache.match(colCacheKey);
