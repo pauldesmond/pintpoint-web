@@ -290,7 +290,7 @@ function expandHull(hull, pad) {
 // maps.googleapis.com and silently 404 into a default pin.
 const ORIGIN = 'https://pintpoint.co.uk';
 
-const COLLECTIONS_CACHE_VERSION = 'v37'; // v27 2026-12-04: map alt text counts what is actually pinned and says 'pubs and bars'. v26 2026-11-19: the key now carries the row's own updated_at, so this constant is only for renderer changes
+const COLLECTIONS_CACHE_VERSION = 'v39'; // v27 2026-12-04: map alt text counts what is actually pinned and says 'pubs and bars'. v26 2026-11-19: the key now carries the row's own updated_at, so this constant is only for renderer changes
 // /crawl/<id>/map.png. Bump this when a crawl's STOPS change, not just when
 // the renderer does: the cache key cannot carry the row's own version without
 // a database read on every request, which is the cost this whole file exists
@@ -735,7 +735,7 @@ export default {
       // Pull venue coords for the collection from the DB via PostgREST
       // (service-role read). Same origin as edge functions.
       const postgrest = 'https://rvokskoevmcekkgiglpa.supabase.co/rest/v1';
-      const colResp = await fetch(`${postgrest}/collections?slug=eq.${encodeURIComponent(slug)}&select=regions&limit=1`, {
+      const colResp = await fetch(`${postgrest}/collections?slug=eq.${encodeURIComponent(slug)}&select=regions,map_sections&limit=1`, {
         headers: { 'apikey': env.SUPABASE_SERVICE_ROLE_KEY, 'Authorization': `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` },
       });
       if (!colResp.ok) return cacheable404(ctx, mapCache, mapCacheKey, 'Map unavailable');
@@ -768,10 +768,66 @@ export default {
       // blank), so 1 to 9 are free and only the tenth needs an image. One
       // icon against a budget of five, which is the documented ceiling.
       const areasView = url.searchParams.get('areas') === '1';
+      // ?region=<n>, 1-based to match the book's area numbers, renders that
+      // one area's pins and nothing else. The small map under each heading.
+      const regionParam = url.searchParams.get('region');
+      const regionIdx = regionParam && /^[0-9]{1,2}$/.test(regionParam) ? Number(regionParam) - 1 : -1;
+      // Ten hues for ten areas. The NUMBER is what identifies an area, here
+      // and in the key: these only have to be told apart from their own
+      // neighbours, which is a far weaker demand than ten readable hues.
       const AREA_COL = ['0xB03A2E','0xCA6F1E','0x8A6D0B','0x239B56','0x148F77',
-                        '0x2471A3','0x5B2C6F','0x8E44AD','0x7F8C8D','0x17202A'];
+                        '0x2471A3','0x5B2C6F','0x8E44AD','0x9C640C','0x17202A'];
+      // The overview of a sectioned collection: the areas themselves, drawn
+      // as thin borders, and NOT a pin for every venue. The base map is
+      // quietened first, because Duck & Waffle and the Sky Garden in full
+      // colour out-shout a hairline border every time.
+      const sec = col.map_sections;
+      if (areasView && sec?.sections?.length && sec?.view) {
+        const QUIET = [
+          'feature:poi|visibility:off',
+          'feature:poi.business|visibility:off',
+          'feature:transit|element:labels|visibility:off',
+          'feature:road|element:labels.icon|visibility:off',
+          'feature:landscape|element:geometry|color:0xf2f0eb',
+          'feature:water|element:geometry|color:0xdfe7ea',
+          'feature:road|element:geometry|color:0xffffff',
+          'feature:administrative|element:labels|visibility:simplified',
+        ].map((v) => `style=${encodeURIComponent(v)}`).join('&');
+        const paths = sec.sections.map((a) => {
+          const ring = (a.ring || []).map(([x, y]) => `${y},${x}`);
+          if (ring.length < 3) return null;
+          return `path=color:0x33333FCC|weight:2|${ring.join('|')}|${ring[0]}`;
+        }).filter(Boolean).join('&');
+        const [vw, vh] = sec.view.size;
+        const u = `https://maps.googleapis.com/maps/api/staticmap?size=${vw}x${vh}&scale=2`
+          + `&center=${sec.view.center[0]},${sec.view.center[1]}&zoom=${sec.view.zoom}`
+          + `&maptype=roadmap&${QUIET}&${paths}&key=${env.GOOGLE_STATIC_MAPS_KEY}`;
+        const r = await fetch(u);
+        if (!r.ok) return cacheable404(ctx, mapCache, mapCacheKey, 'Static map error');
+        const b = await r.arrayBuffer();
+        const out2 = new Response(b, { status: 200, headers: {
+          'Content-Type': 'image/png',
+          'X-Content-Type-Options': 'nosniff',
+          'Cache-Control': 'public, max-age=604800, s-maxage=2592000, immutable',
+          'X-Rendered-By': 'pintpoint-collection-map-worker',
+        } });
+        ctx.waitUntil(mapCache.put(mapCacheKey, out2.clone()));
+        return out2;
+      }
+
       let marksParam;
-      if (areasView) {
+      if (regionIdx >= 0) {
+        const byId = new Map(pins.map((v) => [v.id, v]));
+        const g = ((col.regions || [])[regionIdx]?.venue_ids || []).map((id) => byId.get(id)).filter(Boolean);
+        // An area with nothing left to show under the current filter is not
+        // an error: it is a 404 the page caches and hides, rather than a
+        // broken image or a map of the whole City with no pins on it.
+        if (g.length === 0) return cacheable404(ctx, mapCache, mapCacheKey, 'No pins in area');
+        const col1 = AREA_COL[regionIdx % 10];
+        marksParam = 'markers=' + g
+          .map((v) => `color:${col1}|${Number(v.latitude).toFixed(5)},${Number(v.longitude).toFixed(5)}`)
+          .join('&markers=');
+      } else if (areasView) {
         const byId = new Map(pins.map((v) => [v.id, v]));
         const groups = (col.regions || [])
           .map((r) => (r.venue_ids || []).map((id) => byId.get(id)).filter(Boolean))
@@ -797,7 +853,8 @@ export default {
       } else {
         marksParam = 'markers=' + pins.map((v) => `color:0x9B59B6|${v.latitude},${v.longitude}`).join('&markers=');
       }
-      const staticUrl = `https://maps.googleapis.com/maps/api/staticmap?size=800x400&scale=2&maptype=roadmap&${marksParam}&key=${env.GOOGLE_STATIC_MAPS_KEY}`;
+      const canvas = regionIdx >= 0 ? '640x260' : '800x400';
+      const staticUrl = `https://maps.googleapis.com/maps/api/staticmap?size=${canvas}&scale=2&maptype=roadmap&${marksParam}&key=${env.GOOGLE_STATIC_MAPS_KEY}`;
       const gResp = await fetch(staticUrl);
       if (!gResp.ok) return cacheable404(ctx, mapCache, mapCacheKey, 'Static map error');
       const buf = await gResp.arrayBuffer();
