@@ -253,7 +253,7 @@ const CACHE_VERSION = 'v16'; // v16 2026-11-18: venue pages now show tap history
 // changed, so we don't cold-rehydrate the whole fleet (photos in particular
 // — see [[feedback_no_cache_key_bumps_under_egress_pressure]]). Falls
 // back to CACHE_VERSION when a route hasn't declared its own.
-const COLLECTIONS_CACHE_VERSION = 'v50'; // v27 2026-12-04: map alt text counts what is actually pinned and says 'pubs and bars'. v26 2026-11-19: the key now carries the row's own updated_at, so this constant is only for renderer changes
+const COLLECTIONS_CACHE_VERSION = 'v52'; // v27 2026-12-04: map alt text counts what is actually pinned and says 'pubs and bars'. v26 2026-11-19: the key now carries the row's own updated_at, so this constant is only for renderer changes
 // /crawl/<id>/map.png. Bump this when a crawl's STOPS change, not just when
 // the renderer does: the cache key cannot carry the row's own version without
 // a database read on every request, which is the cost this whole file exists
@@ -689,6 +689,11 @@ export default {
       // filter the cards and leave the map showing every pin, which is the
       // disagreement the comment above exists to prevent.
       const goneOnly = url.searchParams.get('gone') === '1';
+      // ?area=N narrows the map to one of the collection's regions, so an
+      // opened area can show its own pins instead of all ten areas at once.
+      // Out of range or not a number means the whole collection.
+      const areaParam = Number(url.searchParams.get('area'));
+      const areaOnly = Number.isInteger(areaParam) && areaParam > 0 ? areaParam : 0;
       const mapCacheUrl = new URL(request.url);
       mapCacheUrl.searchParams.set('_cv', COLLECTIONS_CACHE_VERSION);
       const mapCacheKey = new Request(mapCacheUrl.toString(), { method: 'GET' });
@@ -706,7 +711,11 @@ export default {
       const cols = await colResp.json();
       const col = cols?.[0];
       if (!col?.regions) return cacheable404(ctx, mapCache, mapCacheKey, 'Collection not found');
-      const ids = (col.regions || []).flatMap((r) => r.venue_ids || []);
+      const allRegions = col.regions || [];
+      const chosen = areaOnly > 0 && areaOnly <= allRegions.length
+        ? [allRegions[areaOnly - 1]]
+        : allRegions;
+      const ids = chosen.flatMap((r) => r.venue_ids || []);
       if (ids.length === 0) return cacheable404(ctx, mapCache, mapCacheKey, 'No venues');
       const inList = ids.map((s) => `"${s}"`).join(',');
       const vResp = await fetch(`${postgrest}/venues?id=in.(${encodeURIComponent(inList)})&select=id,latitude,longitude,map_pin,closed_down`, {
