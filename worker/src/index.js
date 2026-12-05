@@ -253,6 +253,43 @@ const CACHE_VERSION = 'v16'; // v16 2026-11-18: venue pages now show tap history
 // changed, so we don't cold-rehydrate the whole fleet (photos in particular
 // — see [[feedback_no_cache_key_bumps_under_egress_pressure]]). Falls
 // back to CACHE_VERSION when a route hasn't declared its own.
+// Andrew's monotone chain. Fewer than three points back means the input was
+// collinear or tiny, which the caller reads as "no outline" rather than
+// drawing a degenerate sliver.
+function convexHull(points) {
+  const pts = points.filter((p) => Number.isFinite(p[0]) && Number.isFinite(p[1]))
+    .slice().sort((a, b) => (a[0] - b[0]) || (a[1] - b[1]));
+  if (pts.length < 3) return pts;
+  const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const build = (src) => {
+    const out = [];
+    for (const p of src) {
+      while (out.length >= 2 && cross(out[out.length - 2], out[out.length - 1], p) <= 0) out.pop();
+      out.push(p);
+    }
+    out.pop();
+    return out;
+  };
+  return build(pts).concat(build(pts.slice().reverse()));
+}
+
+// Push hull points out from the area's centre so the outline clears its pins.
+// At London's latitude a longitude degree is about 0.62 of a latitude one, so
+// x is scaled to keep the padding even to the eye.
+function expandHull(hull, pad) {
+  const cx = hull.reduce((a, p) => a + p[0], 0) / hull.length;
+  const cy = hull.reduce((a, p) => a + p[1], 0) / hull.length;
+  return hull.map(([x, y]) => {
+    const dx = (x - cx) / 0.62, dy = y - cy;
+    const d = Math.hypot(dx, dy) || 1;
+    return [x + (dx / d) * pad / 0.62, y + (dy / d) * pad];
+  });
+}
+
+// Google fetches marker icons itself, so a relative path would resolve against
+// maps.googleapis.com and silently 404 into a default pin.
+const ORIGIN = 'https://pintpoint.co.uk';
+
 const COLLECTIONS_CACHE_VERSION = 'v37'; // v27 2026-12-04: map alt text counts what is actually pinned and says 'pubs and bars'. v26 2026-11-19: the key now carries the row's own updated_at, so this constant is only for renderer changes
 // /crawl/<id>/map.png. Bump this when a crawl's STOPS change, not just when
 // the renderer does: the cache key cannot carry the row's own version without
@@ -676,6 +713,10 @@ export default {
     // visible key can be scraped). The Worker calls the API with a secret
     // key (env.GOOGLE_STATIC_MAPS_KEY) and edge-caches the PNG. Same
     // pattern as /photos/*.
+    // Marker icons live under /collections/ but are static files. The
+    // collection route treats everything after the prefix as a slug, so
+    // without this they get its 404 and Google quietly draws a default pin.
+    if (pathname.startsWith('/collections/markers/')) return fetch(request);
     if (pathname.startsWith('/collections/') && pathname.endsWith('/map.png')) {
       const slug = pathname.slice('/collections/'.length, -'/map.png'.length);
       if (!/^[a-z0-9-]+$/i.test(slug)) return new Response('Bad request', { status: 400 });
@@ -716,8 +757,47 @@ export default {
         && (!tradingOnly || v.closed_down !== true));
       if (pins.length === 0) return cacheable404(ctx, mapCache, mapCacheKey, 'No pins');
 
-      const markers = pins.map((v) => `color:0x9B59B6|${v.latitude},${v.longitude}`).join('&markers=');
-      const staticUrl = `https://maps.googleapis.com/maps/api/staticmap?size=800x400&scale=2&maptype=roadmap&markers=${markers}&key=${env.GOOGLE_STATIC_MAPS_KEY}`;
+      // ?areas=1 draws the collection the way its source book draws it: the
+      // ten areas, numbered, and NOT a pin for every venue. At 800x400 a
+      // hundred and fifty pins is one undifferentiated cloud that says
+      // nothing; the book is readable on paper only because it has a whole
+      // page and prints each dot small enough to carry its entry number.
+      //
+      // Area 10 is the single custom icon. Built-in markers take a label of
+      // exactly ONE character (tested: longer is dropped and the pin renders
+      // blank), so 1 to 9 are free and only the tenth needs an image. One
+      // icon against a budget of five, which is the documented ceiling.
+      const areasView = url.searchParams.get('areas') === '1';
+      const AREA_COL = ['0xB03A2E','0xCA6F1E','0x8A6D0B','0x239B56','0x148F77',
+                        '0x2471A3','0x5B2C6F','0x8E44AD','0x7F8C8D','0x17202A'];
+      let marksParam;
+      if (areasView) {
+        const byId = new Map(pins.map((v) => [v.id, v]));
+        const groups = (col.regions || [])
+          .map((r) => (r.venue_ids || []).map((id) => byId.get(id)).filter(Boolean))
+          .filter((g) => g.length > 0);
+        const bits = [];
+        groups.forEach((g, i) => {
+          const hull = convexHull(g.map((v) => [Number(v.longitude), Number(v.latitude)]));
+          if (hull.length >= 3) {
+            const pad = expandHull(hull, 0.0007);
+            const pts = pad.concat([pad[0]]).map(([x, y]) => `${y.toFixed(5)},${x.toFixed(5)}`).join('|');
+            bits.push(`path=fillcolor:${AREA_COL[i % 10]}14|color:${AREA_COL[i % 10]}B3|weight:2|${pts}`);
+          }
+        });
+        groups.forEach((g, i) => {
+          const cy = g.reduce((a, v) => a + Number(v.latitude), 0) / g.length;
+          const cx = g.reduce((a, v) => a + Number(v.longitude), 0) / g.length;
+          const at = `${cy.toFixed(5)},${cx.toFixed(5)}`;
+          bits.push(i === 9
+            ? `markers=anchor:center|icon:${encodeURIComponent(ORIGIN + '/collections/markers/area10.png')}|${at}`
+            : `markers=color:${AREA_COL[i % 10]}|label:${i + 1}|${at}`);
+        });
+        marksParam = bits.join('&');
+      } else {
+        marksParam = 'markers=' + pins.map((v) => `color:0x9B59B6|${v.latitude},${v.longitude}`).join('&markers=');
+      }
+      const staticUrl = `https://maps.googleapis.com/maps/api/staticmap?size=800x400&scale=2&maptype=roadmap&${marksParam}&key=${env.GOOGLE_STATIC_MAPS_KEY}`;
       const gResp = await fetch(staticUrl);
       if (!gResp.ok) return cacheable404(ctx, mapCache, mapCacheKey, 'Static map error');
       const buf = await gResp.arrayBuffer();
