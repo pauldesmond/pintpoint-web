@@ -253,7 +253,7 @@ const CACHE_VERSION = 'v16'; // v16 2026-11-18: venue pages now show tap history
 // changed, so we don't cold-rehydrate the whole fleet (photos in particular
 // — see [[feedback_no_cache_key_bumps_under_egress_pressure]]). Falls
 // back to CACHE_VERSION when a route hasn't declared its own.
-const COLLECTIONS_CACHE_VERSION = 'v43'; // v27 2026-12-04: map alt text counts what is actually pinned and says 'pubs and bars'. v26 2026-11-19: the key now carries the row's own updated_at, so this constant is only for renderer changes
+const COLLECTIONS_CACHE_VERSION = 'v50'; // v27 2026-12-04: map alt text counts what is actually pinned and says 'pubs and bars'. v26 2026-11-19: the key now carries the row's own updated_at, so this constant is only for renderer changes
 // /crawl/<id>/map.png. Bump this when a crawl's STOPS change, not just when
 // the renderer does: the cache key cannot carry the row's own version without
 // a database read on every request, which is the cost this whole file exists
@@ -684,6 +684,11 @@ export default {
       // URLs, which is how a static map follows a client-side filter. The
       // cache key is the full URL, so the two renders cache independently.
       const tradingOnly = url.searchParams.get('trading') === '1';
+      // ?gone=1 is the mirror of ?trading=1, for the third position of the
+      // All / Still trading / Gone control. Without it that control could
+      // filter the cards and leave the map showing every pin, which is the
+      // disagreement the comment above exists to prevent.
+      const goneOnly = url.searchParams.get('gone') === '1';
       const mapCacheUrl = new URL(request.url);
       mapCacheUrl.searchParams.set('_cv', COLLECTIONS_CACHE_VERSION);
       const mapCacheKey = new Request(mapCacheUrl.toString(), { method: 'GET' });
@@ -713,7 +718,8 @@ export default {
       // midpoint, where the source gives no house number). Listed on the page,
       // never placed on the map.
       const pins = venues.filter((v) => v.latitude != null && v.longitude != null && v.map_pin === true
-        && (!tradingOnly || v.closed_down !== true));
+        && (!tradingOnly || v.closed_down !== true)
+        && (!goneOnly || v.closed_down === true));
       if (pins.length === 0) return cacheable404(ctx, mapCache, mapCacheKey, 'No pins');
 
       const markers = pins.map((v) => `color:0x9B59B6|${v.latitude},${v.longitude}`).join('&markers=');
