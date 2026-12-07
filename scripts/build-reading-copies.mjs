@@ -31,7 +31,6 @@ const CHECK = process.argv.includes('--check');
 
 /** short name at /r/<name>/  →  the draft it copies */
 const RELEASED = new Map([
-  ['pint',   'beer-faults-drinkers-list'],
   ['1779',   'established-1779'],
   ['six',    'everything-good-starts-at-six'],
   ['asked',  'nobody-asked-for-most-of-it'],
