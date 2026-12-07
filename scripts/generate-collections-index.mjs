@@ -11,8 +11,12 @@
 // that are not featured, and the venue count is the number of DISTINCT ids across
 // those regions. Counting every id in every region double counts the featured ones.
 //
-// Order is published_at descending, newest first, which is how the page was built
-// by hand and means a new collection lands at the top without anyone deciding.
+// Order is alphabetical by title, Paul's call on 7 December 2026, ignoring a
+// leading "The" so The Green Man files under G where a reader looks for it.
+// It was published_at descending until then, which put the newest first; with
+// eleven collections and growing, a reader scanning for one by name beats a
+// reader being shown the latest. The trade is that a new collection no longer
+// surfaces at the top on its own.
 
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -39,12 +43,15 @@ const esc = (s) =>
 async function fetchCollections() {
   const endpoint = new URL(`${supabaseUrl}/rest/v1/collections`);
   endpoint.searchParams.set('select', 'slug,title,description,regions,noindex,published_at');
-  endpoint.searchParams.set('order', 'published_at.desc');
+  endpoint.searchParams.set('order', 'title.asc');
   const resp = await fetch(endpoint, {
     headers: { apikey: serviceRoleKey, Authorization: `Bearer ${serviceRoleKey}` },
   });
   if (!resp.ok) throw new Error(`collections: ${resp.status} ${await resp.text()}`);
-  return (await resp.json()).filter((c) => c.published_at && c.noindex !== true);
+  const sortKey = (c) => String(c.title ?? '').replace(/^the\s+/i, '').toLowerCase();
+  return (await resp.json())
+    .filter((c) => c.published_at && c.noindex !== true)
+    .sort((a, b) => sortKey(a).localeCompare(sortKey(b), 'en'));
 }
 
 function card(c) {
