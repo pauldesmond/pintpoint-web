@@ -2,7 +2,8 @@ name: Regenerate sitemap and pubs index
 
 # Runs nightly and on demand. Reads venues from Supabase, writes
 # sitemap.xml, regenerates the venue list inside pubs/index.html
-# (between PUBS-INDEX markers) and the Oktoberfest "pouring now" list. Commits + pushes if anything changed,
+# (between PUBS-INDEX markers), the cards and ItemList in collections/index.html
+# and the Oktoberfest "pouring now" list. Commits + pushes if anything changed,
 # then pings IndexNow so Bing/Yandex/DuckDuckGo recrawl.
 #
 # Required repo secrets:
@@ -47,6 +48,23 @@ jobs:
           PINTPOINT_SUPABASE_URL: ${{ secrets.PINTPOINT_SUPABASE_URL }}
           PINTPOINT_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.PINTPOINT_SUPABASE_SERVICE_ROLE_KEY }}
         run: node scripts/generate-pubs-index.mjs
+
+      # The collections index is generated from the collections rows, cards and
+      # JSON-LD ItemList both, and was run by hand until 2026-12-07. It had last
+      # been run on 2 December; City of London Pubs, 1973 published on the 4th
+      # and so had no card for three days, while the blog linked to it and the
+      # sitemap listed it. Thurrock 1972 and Gray & Sons had drifted on their
+      # venue and area counts in the same gap.
+      #
+      # Not continue-on-error, unlike the Oktoberfest step below: the generator
+      # refuses to rewrite the index if Supabase returns fewer than eight
+      # published collections, so a failure leaves the file correct and is
+      # worth turning the run red for.
+      - name: Regenerate collections/index.html
+        env:
+          PINTPOINT_SUPABASE_URL: ${{ secrets.PINTPOINT_SUPABASE_URL }}
+          PINTPOINT_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.PINTPOINT_SUPABASE_SERVICE_ROLE_KEY }}
+        run: node scripts/generate-collections-index.mjs
 
       - name: Regenerate Oktoberfest "pouring now" list
         env:
@@ -95,7 +113,7 @@ jobs:
           git config user.name  "pintpoint-sitemap-bot"
           git config user.email "noreply@pintpoint.co.uk"
           git add -u
-          git commit -m "nightly regeneration from Supabase: sitemap, pubs index, counts, headline stats, featured venues"
+          git commit -m "nightly regeneration from Supabase: sitemap, pubs index, collections index, counts, headline stats, featured venues"
           git push
 
       - name: Ping IndexNow (streaming, one URL per request)
