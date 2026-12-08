@@ -125,6 +125,16 @@ export default {
     });
 
     if (!upstreamResp.ok) {
+      // Supabase Storage answers 400, not 404, for an object that is not
+      // there, and passing that status through told the world "bad request"
+      // when the truth was "gone". Search engines keep a 400 in the index and
+      // the integrity monitor cannot tell a missing photo from a malformed
+      // one. A key that neither R2 nor the bucket holds is a 404.
+      //
+      // Anything else is the upstream failing rather than empty, which is a
+      // different thing and keeps its own status.
+      const missing = upstreamResp.status === 400 || upstreamResp.status === 404;
+      if (missing) return new Response('Not found', { status: 404 });
       return new Response(`Upstream error ${upstreamResp.status}`, { status: upstreamResp.status });
     }
 
