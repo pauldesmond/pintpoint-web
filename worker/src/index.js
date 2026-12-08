@@ -395,12 +395,23 @@ async function serveOgImage(request, ctx, prefix, fnUrl) {
   if (!slug || !/^[a-z0-9-]+$/i.test(slug)) {
     return new Response('Bad request', { status: 400 });
   }
-  const cacheUrl = new URL(request.url);
-  cacheUrl.searchParams.set('_cv', CACHE_VERSION);
-  const cacheKey = new Request(cacheUrl.toString(), { method: 'GET' });
+  // THE KEY IS THE BARE URL, and the version rides on the stored response.
+  //
+  // It used to be the URL plus `?_cv=<version>`. Nothing was ever written at
+  // the address a person types into "Purge by URL", so every hand purge of a
+  // share card silently missed and the old picture sat behind s-maxage for a
+  // day. Paul, 8 December 2026: "My purge of that exact URL didn't clear it
+  // either, so check whether the worker adds anything to the cache key, the
+  // way the photo CDN appends _cv=v1." It does, and this was it.
+  //
+  // Same fix the collections route took on 4 December, for the same reason
+  // and in the same words: a bare-URL key is what a dashboard purge removes,
+  // and a stored copy whose version no longer matches is ignored and
+  // re-fetched, so a renderer bump still clears every card by itself.
+  const cacheKey = new Request(request.url, { method: 'GET' });
   const ogCache = caches.default;
   const cached = await ogCache.match(cacheKey);
-  if (cached) return cached;
+  if (cached && cached.headers.get('X-Cache-Version') === CACHE_VERSION) return cached;
 
   const upstream = new URL(fnUrl);
   upstream.searchParams.set('slug', slug);
@@ -408,7 +419,12 @@ async function serveOgImage(request, ctx, prefix, fnUrl) {
   if (resp.status === 404) {
     // Was no-store — every bot revisit of a stale og URL re-invoked the
     // PNG renderer. Cache the miss (crawler-tax fix 2026-08-17).
-    return cacheable404(ctx, ogCache, cacheKey, 'Not found');
+    // The version goes with it. Now that the key is the bare URL and a
+    // stored copy is validated by header, a 404 written without one fails
+    // that check on every lookup and re-asks the renderer each time — the
+    // crawler tax this negative cache exists to stop, reintroduced by the
+    // fix above. cacheable404 warns about exactly this.
+    return cacheable404(ctx, ogCache, cacheKey, 'Not found', CACHE_VERSION);
   }
   if (!resp.ok) return new Response('Upstream error', { status: 502 });
   const buf = await resp.arrayBuffer();
@@ -423,6 +439,9 @@ async function serveOgImage(request, ctx, prefix, fnUrl) {
       'Content-Type': resp.headers.get('Content-Type') || 'image/png',
       'Cache-Control': resp.headers.get('Cache-Control') || 'public, max-age=600, s-maxage=86400',
       'X-Rendered-By': 'pintpoint-og-worker',
+      // Carried so the bare-URL key above can still tell a current card from
+      // one rendered before the last bump.
+      'X-Cache-Version': CACHE_VERSION,
     },
   });
   ctx.waitUntil(ogCache.put(cacheKey, out.clone()));
