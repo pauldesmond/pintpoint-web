@@ -253,7 +253,7 @@ const CACHE_VERSION = 'v16'; // v16 2026-11-18: venue pages now show tap history
 // changed, so we don't cold-rehydrate the whole fleet (photos in particular
 // — see [[feedback_no_cache_key_bumps_under_egress_pressure]]). Falls
 // back to CACHE_VERSION when a route hasn't declared its own.
-const COLLECTIONS_CACHE_VERSION = 'v59'; // v59 2026-12-05: POI labels off on the collection map. v58 2026-12-05: count-free map alt text, book entry numbers on cards, one status per card, closing invitation. v27 2026-12-04: map alt text counts what is actually pinned and says 'pubs and bars'. v26 2026-11-19: the key now carries the row's own updated_at, so this constant is only for renderer changes
+const COLLECTIONS_CACHE_VERSION = 'v60'; // v60 2026-12-08: renderer changes on 7 and 8 December (former-names suppression, Gow's) shipped without a bump and needed hand purges — this constant is the 'remember to bump' kind, and a test now holds it to the renderer. v59 2026-12-05: POI labels off on the collection map. v58 2026-12-05: count-free map alt text, book entry numbers on cards, one status per card, closing invitation. v27 2026-12-04: map alt text counts what is actually pinned and says 'pubs and bars'. v26 2026-11-19: the key now carries the row's own updated_at, so this constant is only for renderer changes
 // /crawl/<id>/map.png. Bump this when a crawl's STOPS change, not just when
 // the renderer does: the cache key cannot carry the row's own version without
 // a database read on every request, which is the cost this whole file exists
@@ -595,17 +595,22 @@ export default {
       if (!/^(?:(?:pending|historical|streetview|discover)\/)?[A-Za-z0-9][A-Za-z0-9._-]*$/.test(file)) {
         return new Response('Bad request', { status: 400 });
       }
+      // Bare-URL key, version on the stored response — see serveOgImage.
+      // `?_cv=<version>` as part of the key meant nothing was ever written
+      // at the address "Purge by URL" takes, so every hand purge of this
+      // route silently missed.
+      // The search string is still dropped: a photo is its path, and any
+      // query on it is somebody's cache-buster, not a different object.
       const photoCacheUrl = new URL(request.url);
       photoCacheUrl.search = '';
-      photoCacheUrl.searchParams.set('_cv', CACHE_VERSION);
       const photoCacheKey = new Request(photoCacheUrl.toString(), { method: 'GET' });
       const photoCache = caches.default;
       const cachedPhoto = await photoCache.match(photoCacheKey);
-      if (cachedPhoto) return cachedPhoto;
+      if (cachedPhoto && cachedPhoto.headers.get('X-Cache-Version') === CACHE_VERSION) return cachedPhoto;
 
       const photoResp = await fetch(STORAGE_PHOTOS + file, { method: 'GET' });
       if (photoResp.status === 400 || photoResp.status === 404) {
-        return cacheable404(ctx, photoCache, photoCacheKey, 'Not found');
+        return cacheable404(ctx, photoCache, photoCacheKey, 'Not found', CACHE_VERSION);
       }
       if (!photoResp.ok) return new Response('Upstream error', { status: 502 });
       // MIME allow-list: the venue-photos bucket accepts user submissions
@@ -617,7 +622,7 @@ export default {
       const upstreamType = (photoResp.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
       const ALLOWED_IMAGE_TYPES = { 'image/jpeg': 1, 'image/png': 1, 'image/webp': 1, 'image/gif': 1 };
       if (!ALLOWED_IMAGE_TYPES[upstreamType]) {
-        return cacheable404(ctx, photoCache, photoCacheKey, 'Not an image');
+        return cacheable404(ctx, photoCache, photoCacheKey, 'Not an image', CACHE_VERSION);
       }
       const photoBuf = await photoResp.arrayBuffer();
       const photoOut = new Response(photoBuf, {
@@ -627,6 +632,7 @@ export default {
           'X-Content-Type-Options': 'nosniff',
           'Cache-Control': PHOTO_CACHE_CONTROL,
           'X-Rendered-By': 'pintpoint-photo-worker',
+          'X-Cache-Version': CACHE_VERSION,
         },
       });
       ctx.waitUntil(photoCache.put(photoCacheKey, photoOut.clone()));
@@ -667,12 +673,14 @@ export default {
         return Response.redirect(canonical.toString(), 301);
       }
 
-      const beerCacheUrl = new URL(request.url);
-      beerCacheUrl.searchParams.set('_cv', CACHE_VERSION);
-      const beerCacheKey = new Request(beerCacheUrl.toString(), { method: 'GET' });
+      // Bare-URL key, version on the stored response — see serveOgImage.
+      // `?_cv=<version>` as part of the key meant nothing was ever written
+      // at the address "Purge by URL" takes, so every hand purge of this
+      // route silently missed.
+      const beerCacheKey = new Request(request.url, { method: 'GET' });
       const beerCache = caches.default;
       const cachedBeer = await beerCache.match(beerCacheKey);
-      if (cachedBeer) return cachedBeer;
+      if (cachedBeer && cachedBeer.headers.get('X-Cache-Version') === CACHE_VERSION) return cachedBeer;
 
       const beerUpstream = new URL(BEER_FN);
       beerUpstream.searchParams.set('slug', slug);
@@ -681,7 +689,7 @@ export default {
         headers: { 'Accept': 'text/html' },
         cf: { cacheEverything: false },
       });
-      if (beerResp.status === 404) return cacheable404(ctx, beerCache, beerCacheKey, 'Beer not found');
+      if (beerResp.status === 404) return cacheable404(ctx, beerCache, beerCacheKey, 'Beer not found', CACHE_VERSION);
       if (!beerResp.ok) return new Response('Upstream error', { status: 502 });
       const beerBody = await beerResp.text();
       const beerCC = beerResp.headers.get('Cache-Control') || DEFAULT_CACHE_CONTROL;
@@ -691,6 +699,7 @@ export default {
           'Content-Type': 'text/html; charset=utf-8',
           'Cache-Control': beerCC,
           'X-Rendered-By': 'pintpoint-beers-worker',
+          'X-Cache-Version': CACHE_VERSION,
         },
       });
       ctx.waitUntil(beerCache.put(beerCacheKey, resp.clone()));
@@ -721,12 +730,14 @@ export default {
       // Out of range or not a number means the whole collection.
       const areaParam = Number(url.searchParams.get('area'));
       const areaOnly = Number.isInteger(areaParam) && areaParam > 0 ? areaParam : 0;
-      const mapCacheUrl = new URL(request.url);
-      mapCacheUrl.searchParams.set('_cv', COLLECTIONS_CACHE_VERSION);
-      const mapCacheKey = new Request(mapCacheUrl.toString(), { method: 'GET' });
+      // Bare-URL key, version on the stored response — see serveOgImage.
+      // The ?area= parameter stays in the key, because it genuinely selects a
+      // different picture; only the synthetic ?_cv= is gone, and with it the
+      // reason a hand purge of this map could never land.
+      const mapCacheKey = new Request(request.url, { method: 'GET' });
       const mapCache = caches.default;
       const cached = await mapCache.match(mapCacheKey);
-      if (cached) return cached;
+      if (cached && cached.headers.get('X-Cache-Version') === COLLECTIONS_CACHE_VERSION) return cached;
 
       // Pull venue coords for the collection from the DB via PostgREST
       // (service-role read). Same origin as edge functions.
@@ -734,21 +745,21 @@ export default {
       const colResp = await fetch(`${postgrest}/collections?slug=eq.${encodeURIComponent(slug)}&select=regions&limit=1`, {
         headers: { 'apikey': env.SUPABASE_SERVICE_ROLE_KEY, 'Authorization': `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` },
       });
-      if (!colResp.ok) return cacheable404(ctx, mapCache, mapCacheKey, 'Map unavailable');
+      if (!colResp.ok) return cacheable404(ctx, mapCache, mapCacheKey, 'Map unavailable', COLLECTIONS_CACHE_VERSION);
       const cols = await colResp.json();
       const col = cols?.[0];
-      if (!col?.regions) return cacheable404(ctx, mapCache, mapCacheKey, 'Collection not found');
+      if (!col?.regions) return cacheable404(ctx, mapCache, mapCacheKey, 'Collection not found', COLLECTIONS_CACHE_VERSION);
       const allRegions = col.regions || [];
       const chosen = areaOnly > 0 && areaOnly <= allRegions.length
         ? [allRegions[areaOnly - 1]]
         : allRegions;
       const ids = chosen.flatMap((r) => r.venue_ids || []);
-      if (ids.length === 0) return cacheable404(ctx, mapCache, mapCacheKey, 'No venues');
+      if (ids.length === 0) return cacheable404(ctx, mapCache, mapCacheKey, 'No venues', COLLECTIONS_CACHE_VERSION);
       const inList = ids.map((s) => `"${s}"`).join(',');
       const vResp = await fetch(`${postgrest}/venues?id=in.(${encodeURIComponent(inList)})&select=id,latitude,longitude,map_pin,closed_down`, {
         headers: { 'apikey': env.SUPABASE_SERVICE_ROLE_KEY, 'Authorization': `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` },
       });
-      if (!vResp.ok) return cacheable404(ctx, mapCache, mapCacheKey, 'Venues fetch failed');
+      if (!vResp.ok) return cacheable404(ctx, mapCache, mapCacheKey, 'Venues fetch failed', COLLECTIONS_CACHE_VERSION);
       const venues = await vResp.json();
       // map_pin = false means the coordinates are a placeholder (a street
       // midpoint, where the source gives no house number). Listed on the page,
@@ -756,12 +767,12 @@ export default {
       const pins = venues.filter((v) => v.latitude != null && v.longitude != null && v.map_pin === true
         && (!tradingOnly || v.closed_down !== true)
         && (!goneOnly || v.closed_down === true));
-      if (pins.length === 0) return cacheable404(ctx, mapCache, mapCacheKey, 'No pins');
+      if (pins.length === 0) return cacheable404(ctx, mapCache, mapCacheKey, 'No pins', COLLECTIONS_CACHE_VERSION);
 
       const markers = pins.map((v) => `color:0x9B59B6|${v.latitude},${v.longitude}`).join('&markers=');
       const staticUrl = `https://maps.googleapis.com/maps/api/staticmap?size=800x400&scale=2&maptype=roadmap&${POI_LABELS_OFF}&markers=${markers}&key=${env.GOOGLE_STATIC_MAPS_KEY}`;
       const gResp = await fetch(staticUrl);
-      if (!gResp.ok) return cacheable404(ctx, mapCache, mapCacheKey, 'Static map error');
+      if (!gResp.ok) return cacheable404(ctx, mapCache, mapCacheKey, 'Static map error', COLLECTIONS_CACHE_VERSION);
       const buf = await gResp.arrayBuffer();
       const out = new Response(buf, {
         status: 200,
@@ -770,6 +781,7 @@ export default {
           'X-Content-Type-Options': 'nosniff',
           'Cache-Control': 'public, max-age=604800, s-maxage=2592000, immutable',
           'X-Rendered-By': 'pintpoint-collection-map-worker',
+          'X-Cache-Version': COLLECTIONS_CACHE_VERSION,
         },
       });
       ctx.waitUntil(mapCache.put(mapCacheKey, out.clone()));
@@ -925,12 +937,11 @@ export default {
     if (pathname.startsWith('/crawl/') && pathname.endsWith('/map.png')) {
       const crawlId = pathname.slice('/crawl/'.length, -'/map.png'.length);
       if (!/^[a-z0-9-]+$/i.test(crawlId)) return new Response('Bad request', { status: 400 });
-      const cmUrl = new URL(request.url);
-      cmUrl.searchParams.set('_cv', CRAWL_MAP_VERSION);
-      const cmKey = new Request(cmUrl.toString(), { method: 'GET' });
+      // Bare-URL key, version on the stored response — see serveOgImage.
+      const cmKey = new Request(request.url, { method: 'GET' });
       const cmCache = caches.default;
       const hit = await cmCache.match(cmKey);
-      if (hit) return hit;
+      if (hit && hit.headers.get('X-Cache-Version') === CRAWL_MAP_VERSION) return hit;
 
       const postgrest = 'https://rvokskoevmcekkgiglpa.supabase.co/rest/v1';
       const sResp = await fetch(
@@ -938,13 +949,13 @@ export default {
         '&select=position,venues(latitude,longitude,map_pin)&order=position.asc&limit=100',
         { headers: { 'apikey': env.SUPABASE_SERVICE_ROLE_KEY, 'Authorization': `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` } },
       );
-      if (!sResp.ok) return cacheable404(ctx, cmCache, cmKey, 'Map unavailable');
+      if (!sResp.ok) return cacheable404(ctx, cmCache, cmKey, 'Map unavailable', CRAWL_MAP_VERSION);
       const rows = await sResp.json();
       const pts = (rows || [])
         .map((r) => r.venues)
         .filter((v) => v && v.latitude != null && v.longitude != null && v.map_pin === true)
         .map((v) => `${v.latitude},${v.longitude}`);
-      if (pts.length === 0) return cacheable404(ctx, cmCache, cmKey, 'No pins');
+      if (pts.length === 0) return cacheable404(ctx, cmCache, cmKey, 'No pins', CRAWL_MAP_VERSION);
 
       const LINE = '0x9B59B6';
       const path = `path=color:${LINE}CC|weight:4|${pts.join('|')}`;
@@ -958,7 +969,7 @@ export default {
         `https://maps.googleapis.com/maps/api/staticmap?size=800x400&scale=2&maptype=roadmap` +
         `&${POI_LABELS_OFF}&${path}&${markers}&key=${env.GOOGLE_STATIC_MAPS_KEY}`;
       const gResp = await fetch(staticUrl);
-      if (!gResp.ok) return cacheable404(ctx, cmCache, cmKey, 'Static map error');
+      if (!gResp.ok) return cacheable404(ctx, cmCache, cmKey, 'Static map error', CRAWL_MAP_VERSION);
       const out = new Response(await gResp.arrayBuffer(), {
         status: 200,
         headers: {
@@ -966,6 +977,7 @@ export default {
           'X-Content-Type-Options': 'nosniff',
           'Cache-Control': 'public, max-age=604800, s-maxage=2592000, immutable',
           'X-Rendered-By': 'pintpoint-crawl-map-worker',
+          'X-Cache-Version': CRAWL_MAP_VERSION,
         },
       });
       ctx.waitUntil(cmCache.put(cmKey, out.clone()));
@@ -985,12 +997,14 @@ export default {
         return new Response('Crawl not found', { status: 404 });
       }
 
-      const crawlCacheUrl = new URL(request.url);
-      crawlCacheUrl.searchParams.set('_cv', CACHE_VERSION);
-      const crawlCacheKey = new Request(crawlCacheUrl.toString(), { method: 'GET' });
+      // Bare-URL key, version on the stored response — see serveOgImage.
+      // `?_cv=<version>` as part of the key meant nothing was ever written
+      // at the address "Purge by URL" takes, so every hand purge of this
+      // route silently missed.
+      const crawlCacheKey = new Request(request.url, { method: 'GET' });
       const crawlCache = caches.default;
       const cached = await crawlCache.match(crawlCacheKey);
-      if (cached) return cached;
+      if (cached && cached.headers.get('X-Cache-Version') === CACHE_VERSION) return cached;
 
       const crawlUpstream = new URL(CRAWL_FN);
       crawlUpstream.searchParams.set('slug', slug);
@@ -999,7 +1013,7 @@ export default {
         headers: { 'Accept': 'text/html' },
         cf: { cacheEverything: false },
       });
-      if (crawlResp.status === 404) return cacheable404(ctx, crawlCache, crawlCacheKey, 'Crawl not found');
+      if (crawlResp.status === 404) return cacheable404(ctx, crawlCache, crawlCacheKey, 'Crawl not found', CACHE_VERSION);
       if (!crawlResp.ok) return new Response('Upstream error', { status: 502 });
       const crawlBody = await crawlResp.text();
       const crawlCC = crawlResp.headers.get('Cache-Control') || DEFAULT_CACHE_CONTROL;
@@ -1009,6 +1023,7 @@ export default {
           'Content-Type': 'text/html; charset=utf-8',
           'Cache-Control': crawlCC,
           'X-Rendered-By': 'pintpoint-crawl-worker',
+          'X-Cache-Version': CACHE_VERSION,
         },
       });
       ctx.waitUntil(crawlCache.put(crawlCacheKey, resp.clone()));
