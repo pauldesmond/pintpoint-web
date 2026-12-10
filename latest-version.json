@@ -1,9 +1,9 @@
 {
-  "latest_version": "1.15.0",
+  "latest_version": "1.16.0",
   "min_supported_version": "1.7.0",
-  "apk_url": "https://expo.dev/artifacts/eas/8wRPZPpDTYaHzAcpUEVn_fKqs4d7sN-EynivVWCdZJU.apk",
+  "apk_url": "https://expo.dev/artifacts/eas/ocWpnnVmAtoWEmaGb-jxyKnWuHtdBzSimNIpuJyTXdQ.apk",
   "release_notes_url": "https://pintpoint.co.uk/download",
-  "released_at": "2026-11-09",
-  "notes": "Stops keyboards and dialogs coming up white.",
+  "released_at": "2026-12-10",
+  "notes": "Tell us what makes a pub yours, and Pick of the Pubs uses your answers.",
   "urgent": false
 }
