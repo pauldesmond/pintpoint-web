@@ -4,7 +4,12 @@ Notes that used to sit in HTML comments inside the pages themselves, where
 every reader got them in view-source. A note written to the next editor
 belongs with the tooling, not in the thing a reader fetches.
 
-Moved here 2026-12-14.
+Moved here 2026-12-14. First to `scripts/`, which was wrong: GitHub Pages
+serves this repo from the branch root, so `scripts/` is published and
+`pintpoint.co.uk/scripts/page-build-notes.md` answered 200 with this text in
+it. `robots.txt` only asks search engines not to index a path; it does not
+stop anybody opening it. A dot-directory is not published by Pages, which is
+why `.geo-audit/` has never been reachable, so that is where these live.
 
 ## blog/beer-world-cup-xi-fixtures.html, knockout bracket panel
 
