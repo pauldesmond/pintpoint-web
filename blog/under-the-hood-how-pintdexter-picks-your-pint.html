@@ -33,7 +33,7 @@
     "author": { "@id": "https://pintpoint.co.uk/#organization" },
     "publisher": { "@id": "https://pintpoint.co.uk/#organization" },
     "datePublished": "2026-05-20",
-    "dateModified": "2026-12-01",
+    "dateModified": "2026-12-14",
     "url": "https://pintpoint.co.uk/blog/under-the-hood-how-pintdexter-picks-your-pint.html",
     "image": "https://pintpoint.co.uk/blog/images/under-the-hood-how-pintdexter-picks-your-pint.jpg",
     "mainEntityOfPage": "https://pintpoint.co.uk/blog/under-the-hood-how-pintdexter-picks-your-pint.html"
@@ -175,6 +175,10 @@
       <li><span class="highlight">Body</span>: light, medium, or full.</li>
       <li><span class="highlight">Fermentation family</span>: ale, lager, mixed, wild, cider, or mead. The one that matters most for cross-style mistakes.</li>
     </ul>
+
+    <p>Bitter is scored rather than measured, and that is deliberate. The trade&rsquo;s number is the IBU, read off a spectrophotometer at 275 nanometres. It behaves well for beer bittered in the boil and badly for beer bittered by dry-hopping, a point <a href="https://www.beerandbrewing.com/flavor-fever-the-bitter-truth" target="_blank">Randy Mosher made in <em>Craft Beer &amp; Brewing</em></a> in December 2026. The evidence underneath it is <a href="https://ir.library.oregonstate.edu/concern/graduate_thesis_or_dissertations/2v23vx27q" target="_blank">Ellen Parkin&rsquo;s work with Thomas Shellhammer at Oregon State</a>. In her survey of commercial beers sampled before and after dry-hopping, humulinones, which are oxidised hop acids, came out as a major contributor to the bitterness reading, while total iso-alpha-acids, the compounds the measurement exists to quantify, fell by an average of 4.5 mg/L. The number can go up while the thing it claims to count goes down. For a catalogue that is largely modern hoppy beer, a figure that behaves like that is worse than no figure, so PINtDEXTER infers bitterness from the beer itself: its style, strength, brewery and the brewer&rsquo;s own description, read against style baselines.</p>
+
+    <p>There is a second reason no single number could be the last word. Sensitivity to bitterness differs from one drinker to the next. That is why <span class="highlight">TUNeDEXTER</span>&rsquo;s sliders exist: where the inferred profile disagrees with your palate, you overrule it rather than argue with it.</p>
 
     <p>Five axes become the visual signature in the app: Sweet, Sour, Body, Bitter and Strength (the last derived from ABV). The <span class="highlight">TastePentagon</span> renders them on a beer's detail card and in compact list views: a five-pointed silhouette built to recognise at thumbnail size.</p>
 
