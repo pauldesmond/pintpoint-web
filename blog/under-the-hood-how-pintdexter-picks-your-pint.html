@@ -182,7 +182,7 @@
 
     <p>Five axes become the visual signature in the app: Sweet, Sour, Body, Bitter and Strength (the last derived from ABV). The <span class="highlight">TastePentagon</span> renders them on a beer's detail card and in compact list views: a five-pointed silhouette built to recognise at thumbnail size.</p>
 
-    <p>The same five anchor a second view. The <span class="highlight">FlavourEqualizer</span> swaps the silhouette for eight vertical columns: the five fixed axes (Bitter, Sweet, Sour, Body, ABV) plus three adaptive personality slots that float across hop, malt, and fruit families by score. A NEIPA might surface Citrusy, Tropical, and Juicy; a stout, Roasty, Chocolatey, and Malty. The pentagon answers <em>is this beer my shape</em> at a glance; the equaliser answers it side-by-side, with vertical bars that compare cleanly when two beers sit next to each other in Head-to-Head. The four hop labels are a compressed view of the richer six-category teaching taxonomy covered separately in <a href="hops-what-each-one-tastes-like.html">The Drinker's Guide to Hops</a>.</p>
+    <p>A second view takes the same data further. The <span class="highlight">FlavourEqualizer</span> swaps the silhouette for eight vertical columns, and only two of them are fixed. Body and ABV always hold their place. Bitter, Sweet and Sour are swappable: when a beer&rsquo;s score on one of them is low, that column gives up its slot to the next personality descriptor down a ranked list. Three further columns are always personality, drawn from five families of hop, malt, fruit, yeast and finish character. So a NEIPA whose bitter, sweet and sour are all quiet surrenders all three and shows six personality bars, a gueuze keeps Sour, a West Coast IPA keeps Bitter. The layout stays eight columns and what fills them reflows per beer. <a href="beerology-anatomy-of-a-pint.html">Beerology: Anatomy of a Pint</a> sets out the full set of labels. The pentagon answers <em>is this beer my shape</em> at a glance; the equaliser answers it column by column, which is what makes two beers readable side by side. The hop labels are a compressed view of the richer six-category teaching taxonomy covered separately in <a href="hops-what-each-one-tastes-like.html">The Drinker's Guide to Hops</a>.</p>
 
     <!-- ── Interactive figure 1: TastePentagon ─────────────────────── -->
     <figure class="fig-block wide" id="taste-pentagon-fig">
@@ -210,10 +210,10 @@
           <g id="pent-labels-g"></g>
         </svg>
       </div>
-      <p class="pent-caption" id="pent-caption" aria-live="polite" aria-atomic="true">A pale-led IPA: high hoppy, moderate bitter and fruity, low sweet, no roast.</p>
+      <p class="pent-caption" id="pent-caption" aria-live="polite" aria-atomic="true">Bitterness and body both mid-scale, more sweetness than any of these but the stout, and the lowest strength of the six. Nothing reaches the rim.</p>
     </figure>
 
-    <!-- ── Interactive figure 2: Head-to-Head FlavourEqualizer ────── -->
+    <!-- ── Interactive figure 2: Head-to-Head, same five axes ────── -->
     <figure class="fig-block wide" id="head-to-head-fig">
       <div class="fig-head">
         <div>
@@ -248,7 +248,7 @@
           </div>
         </div>
       </div>
-      <p class="pent-caption ps-1">Same five axes; structural twins (e.g. two American IPAs) line up across the rows. Cross-family pairs (Landlord vs The Porter) show the swap: hop and fruit bars vs roast bars high.</p>
+      <p class="pent-caption ps-1">The same five axes, side by side. Landlord against The Porter is the clearest pair: identical bitterness, with body and strength far apart. Pick Landlord against Keller Pils instead and the rows nearly match, because these five describe how a beer is built rather than what it tastes of. Telling those two apart is the personality columns&rsquo; job in the app.</p>
     </figure>
 
     <h2>The four layers, end to end</h2>
@@ -345,30 +345,44 @@
   <!-- ─── Interactive figures script (2026-06-07) ────────────────
        Vanilla JS. Inline beer data from PINtPOINT's Supabase as of
        this date: real catalogue beers with full Phase A-2 LLM
-       inferences. Pentagon computes 5 vertex coords from beer axes;
-       Head-to-Head renders 5 horizontal bars per beer side-by-side. -->
+       inferences. Both figures project the SAME five brand axes the app
+       draws (TastePentagon.tsx / FlavourRadar.tsx): Sweet, Sour,
+       Strength, Body, Bitter. Pentagon computes 5 vertex coords;
+       Head-to-Head renders the same 5 as horizontal bars side-by-side.
+       Values go through axisValue() so the two cannot drift apart. -->
   <script>
   (function() {
-    // 5-axis projection used by both figures: hoppy, bitter, sweet, fruity, roast.
-    // Tart omitted (~0 for every chosen beer) to keep the pentagon a clean
-    // 5-pointed shape rather than a 6-pointed star with one dead vertex.
-    var AXES = ['hoppy','bitter','sweet','fruity','roast'];
-    var AXIS_LABELS = ['HOPPY','BITTER','SWEET','FRUITY','ROAST'];
+    // The five brand axes, 12 o'clock clockwise, exactly as the app orders
+    // them. Changed 2026-12-14: these figures used to plot hoppy, bitter,
+    // sweet, fruity, roast, which is a view PINtPOINT does not ship. Sour
+    // is 0 for all six beers here and the flat vertex stays, because that
+    // is what the app draws for them.
+    var AXES = ['sweet','tart','strength','body','bitter'];
+    var AXIS_LABELS = ['SWEET','SOUR','STRENGTH','BODY','BITTER'];
+
+    // Mirrors TastePentagon.tsx: abvToStrength clamps (abv - 2) / 1.6 into
+    // 0-5, body maps light 1 / medium 3 / full 5. Both figures read values
+    // through here, so neither can drift from the other or from the app.
+    function axisValue(beer, key) {
+      if (key === 'strength') return Math.max(0, Math.min(5, (beer.abv - 2) / 1.6));
+      if (key === 'body') return beer.body === 'light' ? 1 : beer.body === 'medium' ? 3 : 5;
+      return beer[key] || 0;
+    }
 
     // Real catalogue rows. Axes are 0-5 scale (matches LLM inference output).
     var BEERS = [
-      { name:'Landlord',            brewery:"Timothy Taylor's",  style:'Pale Ale - English',   abv:4.3, hoppy:3, bitter:3, sweet:2, fruity:2, roast:0, body:'medium',
-        caption:'The English pale ale benchmark: moderate hoppy, balanced bitter, soft malt sweetness, classic Goldings character.' },
-      { name:'Steady Rolling Man',  brewery:'DEYA',              style:'IPA (Pale)',           abv:5.2, hoppy:5, bitter:2, sweet:1, fruity:4, roast:0, body:'medium',
-        caption:'Cult New England pale: maximum hoppy and fruity, soft bitter, dry sweet.' },
-      { name:'Axe Edge',            brewery:'Buxton',            style:'Double IPA',           abv:6.8, hoppy:5, bitter:4, sweet:1, fruity:4, roast:0, body:'medium',
-        caption:'Imperial pale-led DIPA: max hoppy, big bitter, juicy fruit, dry finish.' },
-      { name:'Keller Pils',         brewery:'Lost & Grounded',   style:'Pilsner',              abv:4.8, hoppy:3, bitter:3, sweet:1, fruity:1, roast:0, body:'medium',
-        caption:'Bristol-brewed unfiltered Pilsner: clean low-everything shape: modest hops, modest bitter, no fruit or roast. Not every good beer is an IPA-shaped starburst.' },
-      { name:'The Porter',          brewery:'Anspach & Hobday',  style:'Porter (English)',     abv:6.7, hoppy:1, bitter:3, sweet:1, fruity:0, roast:4, body:'full',
-        caption:'Roast-led English porter: low hoppy, no fruit, big roast and body.' },
-      { name:'Broken Dream',        brewery:'Siren Craft Brew',  style:'Oatmeal Stout',        abv:6.5, hoppy:1, bitter:2, sweet:3, fruity:1, roast:4, body:'full',
-        caption:'Coffee-noted stout: high roast, soft sweetness from oats, full body.' }
+      { name:'Landlord',            brewery:"Timothy Taylor's",  style:'Pale Ale - English',   abv:4.3, hoppy:3, bitter:3, sweet:2, fruity:2, tart:0, roast:0, body:'medium',
+        caption:'Bitterness and body both mid-scale, more sweetness than any of these but the stout, and the lowest strength of the six. Nothing reaches the rim.' },
+      { name:'Steady Rolling Man',  brewery:'DEYA',              style:'IPA (Pale)',           abv:5.2, hoppy:5, bitter:2, sweet:1, fruity:4, tart:0, roast:0, body:'medium',
+        caption:'Bitterness as soft as anything here, low on sweetness, medium body, modest strength. On these five the pentagon says little, because what makes this beer is hop and fruit character, and that lives on the equaliser.' },
+      { name:'Axe Edge',            brewery:'Buxton',            style:'Double IPA',           abv:6.8, hoppy:5, bitter:4, sweet:1, fruity:4, tart:0, roast:0, body:'medium',
+        caption:'The only one of the six whose bitterness reaches 4, and the strongest of the set, though only just ahead of the two dark beers. Low sweetness, medium body.' },
+      { name:'Keller Pils',         brewery:'Lost & Grounded',   style:'Pilsner',              abv:4.8, hoppy:3, bitter:3, sweet:1, fruity:1, tart:0, roast:0, body:'medium',
+        caption:'Bitterness and body identical to Landlord, a point less sweetness and a shade more strength. Two beers nobody would confuse at the bar read almost alike on five structural axes, which is the reason the personality columns exist.' },
+      { name:'The Porter',          brewery:'Anspach & Hobday',  style:'Porter (English)',     abv:6.7, hoppy:1, bitter:3, sweet:1, fruity:0, tart:0, roast:4, body:'full',
+        caption:'Body at full, bitterness well ahead of sweetness, and strength just behind Axe Edge. Weight is what the shape says.' },
+      { name:'Broken Dream',        brewery:'Siren Craft Brew',  style:'Oatmeal Stout',        abv:6.5, hoppy:1, bitter:2, sweet:3, fruity:1, tart:0, roast:4, body:'full',
+        caption:'Full bodied like the porter, but the sweetest of the six and as soft on bitterness as anything here, so the oatmeal stout leans the other way.' }
     ];
 
     // ── TastePentagon ───────────────────────────────────────────
@@ -421,7 +435,7 @@
       var pts = [];
       vertsG.innerHTML = '';
       for (var i = 0; i < 5; i++) {
-        var v = vertex(i, beer[AXES[i]]);
+        var v = vertex(i, axisValue(beer, AXES[i]));
         pts.push(v.join(','));
         var c = document.createElementNS(SVG_NS, 'circle');
         c.setAttribute('class', 'pent-vert');
@@ -446,7 +460,7 @@
     });
     renderPentagon(0); // initial
 
-    // ── Head-to-Head FlavourEqualizer ───────────────────────────
+    // ── Head-to-Head: the same five axes as bars ────────────────
     function renderH2H(side, beerIndex) {
       var beer = BEERS[beerIndex];
       if (!beer) return;
@@ -465,7 +479,7 @@
         track.className = 'h2h-bar-track';
         var fill = document.createElement('div');
         fill.className = 'h2h-bar-fill';
-        fill.style.width = (beer[AXES[i]] / 5 * 100) + '%';
+        fill.style.width = (axisValue(beer, AXES[i]) / 5 * 100) + '%';
         track.appendChild(fill);
         barsEl.appendChild(axisLabel);
         barsEl.appendChild(track);
