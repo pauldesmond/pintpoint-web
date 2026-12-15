@@ -53,6 +53,31 @@ Disallow: /
 User-agent: meta-externalagent
 Disallow: /
 
+# SEO backlink crawlers — blocked 15 December 2026. These index the web to
+# sell link-graph reports; none of them sends a reader here, and none feeds
+# a search or AI-answer surface we appear in. Every page they take is a
+# venue render paid for out of the same budget the app runs on.
+#
+# Ahrefs and Semrush publish that they honour robots.txt, so for those two
+# this line is the whole fix. Keenable and Linkup make no such promise, so
+# treat this as asking rather than enforcing: if the logs still show them
+# after a week, they need blocking at the edge instead.
+#
+# Deliberately NOT listed: Googlebot, Bingbot and facebookexternalhit. The
+# first two are how people find the site, and the third is what draws the
+# share card when a link is posted.
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: KeenableBot
+Disallow: /
+
+User-agent: LinkupBot
+Disallow: /
+
 Sitemap: https://pintpoint.co.uk/sitemap.xml
 
 # Context files for AI crawlers and assistants. Not a standard robots
