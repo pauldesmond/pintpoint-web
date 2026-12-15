@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-14",
- "count": 1571,
+ "generated_at": "2026-12-15",
+ "count": 1621,
  "venues": [
   {
    "slug": "the-queens-arms-edinburgh",
@@ -35,14 +35,6 @@
    "kind": "live"
   },
   {
-   "slug": "the-ship-tavern-london",
-   "name": "The Ship Tavern",
-   "city": "London",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "il-verne-craft-beer-bar-bratislava",
    "name": "Žil Verne Craft Beer Bar",
    "city": "Bratislava",
@@ -67,9 +59,25 @@
    "kind": "live"
   },
   {
+   "slug": "glen-spean-brewery-spean-bridge",
+   "name": "Glen Spean Brewery",
+   "city": "Spean Bridge",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "the-white-lion-coaching-house",
    "name": "The White Lion Coaching House",
    "city": "Stockport",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "the-powder-monkey-gosport",
+   "name": "The Powder Monkey",
+   "city": "Gosport",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -115,6 +123,14 @@
    "kind": "live"
   },
   {
+   "slug": "gamma-nv-k-benhavn",
+   "name": "Gamma NV",
+   "city": "København",
+   "country_code": "DK",
+   "country_name": "Denmark",
+   "kind": "live"
+  },
+  {
    "slug": "geer-taproom",
    "name": "GEER嗝 TAPROOM",
    "city": "上海市",
@@ -144,6 +160,22 @@
    "city": "Rochester",
    "country_code": "GB",
    "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "anchor-tap-and-bottle-croxley-green",
+   "name": "Anchor, Tap & Bottle",
+   "city": "Croxley Green",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "anarkist-beer-and-food-lab-odense",
+   "name": "Anarkist Beer & Food Lab",
+   "city": "Odense",
+   "country_code": "DK",
+   "country_name": "Denmark",
    "kind": "live"
   },
   {
@@ -251,14 +283,6 @@
    "kind": "live"
   },
   {
-   "slug": "the-old-schoolhouse-swords",
-   "name": "The Old Schoolhouse",
-   "city": "Swords",
-   "country_code": "IE",
-   "country_name": "Ireland",
-   "kind": "live"
-  },
-  {
    "slug": "shakespeares-head-london",
    "name": "Shakespeare's Head",
    "city": "London",
@@ -347,6 +371,14 @@
    "kind": "live"
   },
   {
+   "slug": "pelican-harrys-homer-glen",
+   "name": "Pelican Harry's",
+   "city": "Homer Glen",
+   "country_code": "US",
+   "country_name": "United States",
+   "kind": "live"
+  },
+  {
    "slug": "the-one-crown-watford",
    "name": "The One Crown",
    "city": "Watford",
@@ -371,6 +403,14 @@
    "kind": "live"
   },
   {
+   "slug": "isaacs-on-the-quay",
+   "name": "Isaacs On The Quay",
+   "city": "Ipswich",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "the-swan-york",
    "name": "The Swan",
    "city": "York",
@@ -379,11 +419,11 @@
    "kind": "live"
   },
   {
-   "slug": "the-globe-tavern-london",
-   "name": "The Globe Tavern",
-   "city": "London",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
+   "slug": "tap-house-grill",
+   "name": "Tap House Grill",
+   "city": "Lemont",
+   "country_code": "US",
+   "country_name": "United States",
    "kind": "live"
   },
   {
@@ -454,6 +494,22 @@
    "slug": "the-sir-daniel-arms-swindon",
    "name": "The Sir Daniel Arms",
    "city": "Swindon",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "brewdog-newcastle-newcastle-upon-tyne",
+   "name": "BrewDog Newcastle",
+   "city": "Newcastle upon Tyne",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "arcadia-exeter-by-utopian-exeter",
+   "name": "Arcadia Exeter by Utopian",
+   "city": "Exeter",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -587,6 +643,14 @@
    "kind": "live"
   },
   {
+   "slug": "sir-evelyn-wood-pub-chelmsford",
+   "name": "Sir Evelyn Wood Pub",
+   "city": "Chelmsford",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "fraunces-tavern",
    "name": "Fraunces Tavern",
    "city": "New York",
@@ -651,14 +715,6 @@
    "kind": "live"
   },
   {
-   "slug": "local-burleigh",
-   "name": "Local Burleigh",
-   "city": "Burleigh Heads",
-   "country_code": "AU",
-   "country_name": "Australia",
-   "kind": "live"
-  },
-  {
    "slug": "the-fleshers-arms-dumfries",
    "name": "The Fleshers Arms",
    "city": "Dumfries",
@@ -715,6 +771,14 @@
    "kind": "live"
   },
   {
+   "slug": "mad-squirrel-watford-watford",
+   "name": "Mad Squirrel Watford",
+   "city": "Watford",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "the-firkin-alehouse",
    "name": "The Firkin Alehouse",
    "city": "Folkestone",
@@ -752,6 +816,14 @@
    "city": "Seattle",
    "country_code": "US",
    "country_name": "United States of America",
+   "kind": "live"
+  },
+  {
+   "slug": "london-pub-aalborg",
+   "name": "London Pub",
+   "city": "Aalborg",
+   "country_code": "DK",
+   "country_name": "Denmark",
    "kind": "live"
   },
   {
@@ -811,6 +883,14 @@
    "kind": "live"
   },
   {
+   "slug": "fermentoren-cph-copenhagen",
+   "name": "Fermentoren CPH",
+   "city": "Copenhagen",
+   "country_code": "DK",
+   "country_name": "Denmark",
+   "kind": "live"
+  },
+  {
    "slug": "brew-york-craft-brewery-and-tap-room-york",
    "name": "Brew York Craft Brewery & Tap Room",
    "city": "York",
@@ -864,6 +944,14 @@
    "city": "Adelaide",
    "country_code": "AU",
    "country_name": "Australia",
+   "kind": "live"
+  },
+  {
+   "slug": "the-magnet-pub",
+   "name": "The Magnet Pub",
+   "city": "Colchester",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -923,6 +1011,14 @@
    "kind": "live"
   },
   {
+   "slug": "amager-bryghus-taproom-n-rreport-k-benhavn-k",
+   "name": "Amager Bryghus Taproom Nørreport",
+   "city": "København K",
+   "country_code": "DK",
+   "country_name": "Denmark",
+   "kind": "live"
+  },
+  {
    "slug": "the-beer-spot-auckland",
    "name": "The Beer Spot",
    "city": "Auckland",
@@ -974,6 +1070,14 @@
    "slug": "twisted-mule-brewery-and-tap-house-rochdale",
    "name": "Twisted Mule Brewery and Tap House",
    "city": "Rochdale",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "brewdog-waterloo-london",
+   "name": "BrewDog Waterloo",
+   "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -1107,6 +1211,14 @@
    "kind": "live"
   },
   {
+   "slug": "the-champion-london",
+   "name": "The Champion",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "talbot-inn-milton-keynes",
    "name": "Talbot Inn",
    "city": "Milton Keynes",
@@ -1136,6 +1248,14 @@
    "city": "Stockholm",
    "country_code": "SE",
    "country_name": "Sweden",
+   "kind": "live"
+  },
+  {
+   "slug": "full-circle-brew-co-taproom-newcastle-upon-tyne",
+   "name": "Full Circle Brew Co Taproom",
+   "city": "Newcastle upon Tyne",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -1275,6 +1395,14 @@
    "kind": "live"
   },
   {
+   "slug": "le-trappiste-brugge",
+   "name": "Le Trappiste",
+   "city": "Brugge",
+   "country_code": "BE",
+   "country_name": "Belgium",
+   "kind": "live"
+  },
+  {
    "slug": "the-christmas-steps-bristol",
    "name": "The Christmas Steps",
    "city": "Bristol",
@@ -1291,6 +1419,14 @@
    "kind": "live"
   },
   {
+   "slug": "earl-of-lonsdale-london",
+   "name": "Earl of Lonsdale",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "founders-arms-london",
    "name": "Founder's Arms",
    "city": "London",
@@ -1299,11 +1435,27 @@
    "kind": "live"
   },
   {
+   "slug": "jamos-live",
+   "name": "Jamo's Live",
+   "city": "Mokena",
+   "country_code": "US",
+   "country_name": "United States",
+   "kind": "live"
+  },
+  {
    "slug": "the-bull-and-bear-inn-stockholm",
    "name": "The Bull and Bear Inn",
    "city": "Stockholm",
    "country_code": "SE",
    "country_name": "Sweden",
+   "kind": "live"
+  },
+  {
+   "slug": "ben-nevis-bar",
+   "name": "Ben Nevis Bar",
+   "city": "Fort William",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -1363,6 +1515,14 @@
    "kind": "live"
   },
   {
+   "slug": "the-strand-cheltenham",
+   "name": "The Strand",
+   "city": "Cheltenham",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "loma-brewing-company-los-gatos",
    "name": "Loma Brewing Company",
    "city": "Los Gatos",
@@ -1419,6 +1579,14 @@
    "kind": "live"
   },
   {
+   "slug": "brus-copenhagen",
+   "name": "BRUS",
+   "city": "Copenhagen",
+   "country_code": "DK",
+   "country_name": "Denmark",
+   "kind": "live"
+  },
+  {
    "slug": "bar-tat",
    "name": "Bar T'at",
    "city": "Ilkley",
@@ -1430,6 +1598,14 @@
    "slug": "the-old-fish-market-bristol-bristol",
    "name": "The Old Fish Market, Bristol",
    "city": "Bristol",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "beer-shop-stortford-bishops-stortford",
+   "name": "Beer Shop | Stortford",
+   "city": "Bishop's Stortford",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -1571,19 +1747,11 @@
    "kind": "live"
   },
   {
-   "slug": "the-sir-julian-huxley-selsdon",
-   "name": "The Sir Julian Huxley",
-   "city": "Selsdon",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "old-ferry-boat-st-ives",
-   "name": "Old Ferry Boat",
-   "city": "St. Ives",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
+   "slug": "taphouse-k-benhavn-k",
+   "name": "Taphouse",
+   "city": "København K",
+   "country_code": "DK",
+   "country_name": "Denmark",
    "kind": "live"
   },
   {
@@ -1683,14 +1851,6 @@
    "kind": "live"
   },
   {
-   "slug": "kings-stores-london",
-   "name": "Kings Stores",
-   "city": "London",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "beerfly-bedford",
    "name": "Beerfly",
    "city": "Bedford",
@@ -1755,27 +1915,11 @@
    "kind": "live"
   },
   {
-   "slug": "sandford-park-alehouse-cheltenham",
-   "name": "Sandford Park Alehouse",
-   "city": "Cheltenham",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "cassidys-dublin",
    "name": "Cassidy's",
    "city": "Dublin",
    "country_code": "IE",
    "country_name": "Ireland",
-   "kind": "live"
-  },
-  {
-   "slug": "the-church-house",
-   "name": "The Church House",
-   "city": "Sheffield",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -1819,14 +1963,6 @@
    "kind": "live"
   },
   {
-   "slug": "brewhouse-and-kitchen-gloucester-gloucester",
-   "name": "Brewhouse & Kitchen - Gloucester",
-   "city": "Gloucester",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "horse-and-groom-chelmsford",
    "name": "Horse & Groom",
    "city": "Chelmsford",
@@ -1851,6 +1987,14 @@
    "kind": "live"
   },
   {
+   "slug": "mikkeller-baghaven-copenhagen",
+   "name": "Mikkeller Baghaven",
+   "city": "Copenhagen",
+   "country_code": "DK",
+   "country_name": "Denmark",
+   "kind": "live"
+  },
+  {
    "slug": "the-grenadier-london",
    "name": "The Grenadier",
    "city": "London",
@@ -1869,6 +2013,14 @@
   {
    "slug": "penderels-oak-london",
    "name": "Penderel's Oak",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "mash-paddle-brewery-london",
+   "name": "Mash Paddle Brewery",
    "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
@@ -2115,6 +2267,14 @@
    "kind": "live"
   },
   {
+   "slug": "basement-beer-bar-aalborg",
+   "name": "Basement Beer Bar",
+   "city": "Aalborg",
+   "country_code": "DK",
+   "country_name": "Denmark",
+   "kind": "live"
+  },
+  {
    "slug": "the-potting-shed-hythe",
    "name": "The Potting Shed",
    "city": "Hythe",
@@ -2187,6 +2347,14 @@
    "kind": "live"
   },
   {
+   "slug": "brewdog-birmingham-birmingham",
+   "name": "BrewDog Birmingham",
+   "city": "Birmingham",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "fibbar-magees-sunnyvale",
    "name": "Fibbar MaGees",
    "city": "Sunnyvale",
@@ -2211,14 +2379,6 @@
    "kind": "live"
   },
   {
-   "slug": "the-woodworkers-belfast",
-   "name": "The Woodworkers",
-   "city": "Belfast",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "the-grapes-bath",
    "name": "The Grapes",
    "city": "Bath",
@@ -2240,14 +2400,6 @@
    "city": "Ljubljana",
    "country_code": "SI",
    "country_name": "Slovenia",
-   "kind": "live"
-  },
-  {
-   "slug": "frog-and-parrot-sheffield",
-   "name": "Frog & Parrot",
-   "city": "Sheffield",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -2285,6 +2437,14 @@
   {
    "slug": "the-surrey-docks-london",
    "name": "The Surrey Docks",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "the-crown-and-two-chairmen",
+   "name": "The Crown & Two Chairmen",
    "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
@@ -2419,17 +2579,17 @@
    "kind": "live"
   },
   {
-   "slug": "the-booking-office-edinburgh",
-   "name": "The Booking Office",
-   "city": "Edinburgh",
+   "slug": "the-whippet-inn-micropub-lichfield",
+   "name": "The Whippet Inn Micropub",
+   "city": "Lichfield",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
   },
   {
-   "slug": "cheltenham-motor-club-cheltenham",
-   "name": "Cheltenham Motor Club",
-   "city": "Cheltenham",
+   "slug": "the-booking-office-edinburgh",
+   "name": "The Booking Office",
+   "city": "Edinburgh",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -2443,17 +2603,17 @@
    "kind": "live"
   },
   {
-   "slug": "the-joker-brighton-brighton",
-   "name": "The Joker - Brighton",
-   "city": "Brighton",
+   "slug": "three-daws",
+   "name": "Three Daws",
+   "city": "Gravesend",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
   },
   {
-   "slug": "three-daws",
-   "name": "Three Daws",
-   "city": "Gravesend",
+   "slug": "defectors-weld",
+   "name": "Defectors Weld",
+   "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -2486,6 +2646,14 @@
    "slug": "the-godfrey-morgan-newport",
    "name": "The Godfrey Morgan",
    "city": "Newport",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "plug-and-taps-preston",
+   "name": "Plug & Taps",
+   "city": "Preston",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -2699,6 +2867,14 @@
    "kind": "live"
   },
   {
+   "slug": "bootleggers-k-benhavn-k",
+   "name": "Bootleggers",
+   "city": "København K",
+   "country_code": "DK",
+   "country_name": "Denmark",
+   "kind": "live"
+  },
+  {
    "slug": "drunken-night",
    "name": "酒宵 Drunken Night",
    "city": "上海市",
@@ -2867,11 +3043,27 @@
    "kind": "live"
   },
   {
+   "slug": "the-elgin-london",
+   "name": "The Elgin",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "the-elephant-and-wheelbarrow-melbourne",
    "name": "The Elephant & Wheelbarrow",
    "city": "Melbourne",
    "country_code": "AU",
    "country_name": "Australia",
+   "kind": "live"
+  },
+  {
+   "slug": "crafted-bottle-shop-and-tap-room-mokena",
+   "name": "Crafted Bottle Shop & Tap Room",
+   "city": "Mokena",
+   "country_code": "US",
+   "country_name": "United States",
    "kind": "live"
   },
   {
@@ -2910,6 +3102,14 @@
    "slug": "the-old-shoe-sheffield",
    "name": "The Old Shoe",
    "city": "Sheffield",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "the-express-tavern-brentford",
+   "name": "The Express Tavern",
+   "city": "Brentford",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -2995,11 +3195,27 @@
    "kind": "live"
   },
   {
+   "slug": "the-wharf-aalborg",
+   "name": "The Wharf",
+   "city": "Aalborg",
+   "country_code": "DK",
+   "country_name": "Denmark",
+   "kind": "live"
+  },
+  {
    "slug": "bernies-beer-bar-brugge",
    "name": "Bernie's Beer Bar",
    "city": "Brugge",
    "country_code": "BE",
    "country_name": "Belgium",
+   "kind": "live"
+  },
+  {
+   "slug": "maule-collective-northampton",
+   "name": "Maule Collective",
+   "city": "Northampton",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -3083,14 +3299,6 @@
    "kind": "live"
   },
   {
-   "slug": "the-swamp-cheltenham",
-   "name": "The Swamp",
-   "city": "Cheltenham",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "craft-and-growler-dallas",
    "name": "Craft and Growler",
    "city": "Dallas",
@@ -3147,6 +3355,22 @@
    "kind": "live"
   },
   {
+   "slug": "chicago-street-pub-joliet",
+   "name": "Chicago Street Pub",
+   "city": "Joliet",
+   "country_code": "US",
+   "country_name": "United States",
+   "kind": "live"
+  },
+  {
+   "slug": "chain-house-brewing-co-and-taproom-preston",
+   "name": "Chain House Brewing Co. and Taproom",
+   "city": "Preston",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "bar-des-amis-brugge",
    "name": "Bar Des Amis",
    "city": "Brugge",
@@ -3190,6 +3414,14 @@
    "slug": "the-keller-edinburgh",
    "name": "The Keller",
    "city": "Edinburgh",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "allsop-arms-london",
+   "name": "Allsop Arms",
+   "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -3325,14 +3557,6 @@
   {
    "slug": "porch-house-stow-on-the-wold",
    "name": "Porch House",
-   "city": "Stow-on-the-Wold",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "sheep-on-sheep-street-stow-on-the-wold",
-   "name": "Sheep on Sheep Street",
    "city": "Stow-on-the-Wold",
    "country_code": "GB",
    "country_name": "United Kingdom",
@@ -3515,14 +3739,6 @@
    "kind": "live"
   },
   {
-   "slug": "the-queens-head-london",
-   "name": "The Queen's Head",
-   "city": "London",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "the-wykeham-arms-winchester",
    "name": "The Wykeham Arms",
    "city": "Winchester",
@@ -3582,6 +3798,14 @@
    "slug": "the-barrels-hereford",
    "name": "The Barrels",
    "city": "Hereford",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "clachaig-inn-glencoe",
+   "name": "Clachaig Inn",
+   "city": "Glencoe",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -3739,6 +3963,14 @@
    "kind": "live"
   },
   {
+   "slug": "the-tamworth-tap-tamworth",
+   "name": "The Tamworth Tap",
+   "city": "Tamworth",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "the-old-spot-dursley",
    "name": "The Old Spot",
    "city": "Dursley",
@@ -3795,14 +4027,6 @@
    "kind": "live"
   },
   {
-   "slug": "consortium-louth",
-   "name": "Consortium",
-   "city": "Louth",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "gidea-park-micropub-romford",
    "name": "Gidea Park Micropub",
    "city": "Romford",
@@ -3832,14 +4056,6 @@
    "city": "Kingsville",
    "country_code": "AU",
    "country_name": "Australia",
-   "kind": "live"
-  },
-  {
-   "slug": "tap-it-local-norfolk",
-   "name": "Tap It Local",
-   "city": "Norfolk",
-   "country_code": "US",
-   "country_name": "United States of America",
    "kind": "live"
   },
   {
@@ -3878,6 +4094,14 @@
    "slug": "craft-beer-junction-london",
    "name": "Craft Beer Junction",
    "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "unbarred-brewery-and-taproom-brighton-and-hove",
+   "name": "UnBarred Brewery & Taproom",
+   "city": "Brighton and Hove",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -3971,6 +4195,14 @@
    "kind": "live"
   },
   {
+   "slug": "fountain-tap-london",
+   "name": "Fountain Tap",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "the-good-beer-company-china-square-singapore",
    "name": "The Good Beer Company - China Square",
    "city": "Singapore",
@@ -3992,6 +4224,14 @@
    "city": "Santa Cruz",
    "country_code": "US",
    "country_name": "United States of America",
+   "kind": "live"
+  },
+  {
+   "slug": "society-manchester",
+   "name": "Society",
+   "city": "Manchester",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -4019,19 +4259,19 @@
    "kind": "live"
   },
   {
-   "slug": "the-lord-napier-star-london",
-   "name": "The Lord Napier Star",
-   "city": "London",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "gr-nland-boule-bar-oslo",
    "name": "Grønland Boule Bar",
    "city": "Oslo",
    "country_code": "NO",
    "country_name": "Norway",
+   "kind": "live"
+  },
+  {
+   "slug": "valley-hops-brewing-fortitude-valley",
+   "name": "Valley Hops Brewing",
+   "city": "Fortitude Valley",
+   "country_code": "AU",
+   "country_name": "Australia",
    "kind": "live"
   },
   {
@@ -4107,6 +4347,14 @@
    "kind": "live"
   },
   {
+   "slug": "mosaic-tap-newcastle-upon-tyne",
+   "name": "Mosaic Tap",
+   "city": "Newcastle upon Tyne",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "other-half-rockefeller-center-taproom-new-york",
    "name": "Other Half Rockefeller Center Taproom",
    "city": "New York",
@@ -4179,14 +4427,6 @@
    "kind": "live"
   },
   {
-   "slug": "merchant-and-weaver-london",
-   "name": "Merchant & Weaver",
-   "city": "London",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "a-hoppy-place-maidenhead-park-st-maidenhead",
    "name": "A Hoppy Place Maidenhead",
    "city": "Park St Maidenhead",
@@ -4200,14 +4440,6 @@
    "city": "Montréal",
    "country_code": "CA",
    "country_name": "Canada",
-   "kind": "live"
-  },
-  {
-   "slug": "munich-cricket-club-london",
-   "name": "Munich Cricket Club",
-   "city": "London",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -4331,6 +4563,14 @@
    "kind": "live"
   },
   {
+   "slug": "tap-yard-raleigh",
+   "name": "Tap Yard",
+   "city": "Raleigh",
+   "country_code": "US",
+   "country_name": "United States",
+   "kind": "live"
+  },
+  {
    "slug": "hopster-roma",
    "name": "Hopster",
    "city": "Roma",
@@ -4424,6 +4664,14 @@
    "city": "Napoli",
    "country_code": "IT",
    "country_name": "Italy",
+   "kind": "live"
+  },
+  {
+   "slug": "so-slightly-off-luxembourg",
+   "name": "SO slightly off",
+   "city": "Luxembourg",
+   "country_code": "LU",
+   "country_name": "Luxembourg",
    "kind": "live"
   },
   {
@@ -4579,17 +4827,17 @@
    "kind": "live"
   },
   {
-   "slug": "west-walls-brewing-co-carlisle",
-   "name": "West Walls Brewing Co.",
-   "city": "Carlisle",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
+   "slug": "brisbane-german-club-kangaroo-point",
+   "name": "Brisbane German Club",
+   "city": "Kangaroo Point",
+   "country_code": "AU",
+   "country_name": "Australia",
    "kind": "live"
   },
   {
-   "slug": "the-lucky-anchor-london",
-   "name": "The Lucky Anchor",
-   "city": "London",
+   "slug": "west-walls-brewing-co-carlisle",
+   "name": "West Walls Brewing Co.",
+   "city": "Carlisle",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -4763,6 +5011,14 @@
    "kind": "live"
   },
   {
+   "slug": "hawkwinds-and-jokerman-micro-pub-wallasey",
+   "name": "Hawkwinds & Jokerman Micro Pub",
+   "city": "Wallasey",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "the-dial-london",
    "name": "The Dial",
    "city": "London",
@@ -4784,6 +5040,14 @@
    "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "bootleggers-valby-k-benhavn",
+   "name": "Bootleggers Valby",
+   "city": "København",
+   "country_code": "DK",
+   "country_name": "Denmark",
    "kind": "live"
   },
   {
@@ -4853,6 +5117,14 @@
   {
    "slug": "the-sugar-loaf-london",
    "name": "The Sugar Loaf",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "the-sindercombe-social-london",
+   "name": "The Sindercombe Social",
    "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
@@ -5091,6 +5363,14 @@
    "kind": "live"
   },
   {
+   "slug": "apollon-platebar-bergen",
+   "name": "Apollon Platebar",
+   "city": "Bergen",
+   "country_code": "NO",
+   "country_name": "Norway",
+   "kind": "live"
+  },
+  {
    "slug": "broadway-brewhouse-downtown-nashville",
    "name": "Broadway Brewhouse Downtown",
    "city": "Nashville",
@@ -5155,6 +5435,22 @@
    "kind": "live"
   },
   {
+   "slug": "brisbane-brewing-co-woolloongabba-woolloongabba",
+   "name": "Brisbane Brewing Co. Woolloongabba",
+   "city": "Woolloongabba",
+   "country_code": "AU",
+   "country_name": "Australia",
+   "kind": "live"
+  },
+  {
+   "slug": "arcade-street-tavern-ipswich",
+   "name": "Arcade Street Tavern",
+   "city": "Ipswich",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "east-liberty-tap-house-salt-lake-city",
    "name": "East Liberty Tap House",
    "city": "Salt Lake City",
@@ -5187,6 +5483,14 @@
    "kind": "live"
   },
   {
+   "slug": "florida-keys-brewing-company-islamorada",
+   "name": "Florida Keys Brewing Company",
+   "city": "Islamorada",
+   "country_code": "US",
+   "country_name": "United States",
+   "kind": "live"
+  },
+  {
    "slug": "the-william-walker-winchester-winchester",
    "name": "The William Walker, Winchester",
    "city": "Winchester",
@@ -5200,14 +5504,6 @@
    "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "laughing-monk-brewing-san-francisco-2",
-   "name": "Laughing Monk Brewing",
-   "city": "San Francisco",
-   "country_code": "US",
-   "country_name": "United States of America",
    "kind": "live"
   },
   {
@@ -5363,6 +5659,14 @@
    "kind": "live"
   },
   {
+   "slug": "strygejernet-ribe",
+   "name": "Strygejernet",
+   "city": "Ribe",
+   "country_code": "DK",
+   "country_name": "Denmark",
+   "kind": "live"
+  },
+  {
    "slug": "arizona-beer-house-tucson",
    "name": "Arizona Beer House",
    "city": "Tucson",
@@ -5392,14 +5696,6 @@
    "city": "Southampton",
    "country_code": "GB",
    "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "kehoes-dublin",
-   "name": "Kehoe's",
-   "city": "Dublin",
-   "country_code": "IE",
-   "country_name": "Ireland",
    "kind": "live"
   },
   {
@@ -5464,6 +5760,14 @@
    "city": "Portland",
    "country_code": "US",
    "country_name": "United States of America",
+   "kind": "live"
+  },
+  {
+   "slug": "missing-link-brewing-east-grinstead",
+   "name": "Missing Link Brewing",
+   "city": "East Grinstead",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -5627,6 +5931,14 @@
    "kind": "live"
   },
   {
+   "slug": "tipplers-tap-southbank-south-brisbane",
+   "name": "Tipplers Tap Southbank",
+   "city": "South Brisbane",
+   "country_code": "AU",
+   "country_name": "Australia",
+   "kind": "live"
+  },
+  {
    "slug": "the-shipwrights-arms-london",
    "name": "The Shipwrights Arms",
    "city": "London",
@@ -5654,14 +5966,6 @@
    "slug": "coach-and-horses-norwich",
    "name": "Coach and Horses",
    "city": "Norwich",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "the-royal-oak-ambleside",
-   "name": "The Royal Oak",
-   "city": "Ambleside",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -5712,14 +6016,6 @@
    "city": "Chelmsford",
    "country_code": "GB",
    "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "miss-bs-coconut-club-san-diego",
-   "name": "Miss B's Coconut Club",
-   "city": "San Diego",
-   "country_code": "US",
-   "country_name": "United States of America",
    "kind": "live"
   },
   {
@@ -5979,11 +6275,27 @@
    "kind": "live"
   },
   {
+   "slug": "vinyl-bar-bergen",
+   "name": "Vinyl Bar",
+   "city": "Bergen",
+   "country_code": "NO",
+   "country_name": "Norway",
+   "kind": "live"
+  },
+  {
    "slug": "doggetts-coat-and-badge-london",
    "name": "Doggett's Coat & Badge",
    "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "kr-ken-bar-bergen",
+   "name": "Kråken Bar",
+   "city": "Bergen",
+   "country_code": "NO",
+   "country_name": "Norway",
    "kind": "live"
   },
   {
@@ -6016,6 +6328,22 @@
    "city": "Firenze",
    "country_code": "IT",
    "country_name": "Italy",
+   "kind": "live"
+  },
+  {
+   "slug": "rbabarrab-k-benhavn",
+   "name": "Rbabarrab",
+   "city": "København",
+   "country_code": "DK",
+   "country_name": "Denmark",
+   "kind": "live"
+  },
+  {
+   "slug": "dove-street-inn-ipswich",
+   "name": "Dove Street Inn",
+   "city": "Ipswich",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -6171,9 +6499,9 @@
    "kind": "live"
   },
   {
-   "slug": "the-barrel-project-london",
-   "name": "The Barrel Project",
-   "city": "London",
+   "slug": "the-white-hart-hockley",
+   "name": "The White Hart",
+   "city": "Hockley",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -6235,6 +6563,14 @@
    "kind": "live"
   },
   {
+   "slug": "head-of-steam-birmingham-birmingham",
+   "name": "Head of Steam Birmingham",
+   "city": "Birmingham",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "hippo-bottle-and-bar-collingwood",
    "name": "Hippo Bottle & Bar",
    "city": "Collingwood",
@@ -6283,6 +6619,14 @@
    "kind": "live"
   },
   {
+   "slug": "exit-one-taproom-florida-city",
+   "name": "Exit One Taproom",
+   "city": "Florida City",
+   "country_code": "US",
+   "country_name": "United States",
+   "kind": "live"
+  },
+  {
    "slug": "the-rusty-bucket-pub-london",
    "name": "The Rusty Bucket Pub",
    "city": "London",
@@ -6299,19 +6643,19 @@
    "kind": "live"
   },
   {
-   "slug": "the-fish-inn-ringwood",
-   "name": "The Fish Inn",
-   "city": "Ringwood",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "keg-s-rm-vh-z-budapest",
    "name": "KEG Sörművház",
    "city": "Budapest",
    "country_code": "HU",
    "country_name": "Hungary",
+   "kind": "live"
+  },
+  {
+   "slug": "range-brewing-newstead",
+   "name": "Range Brewing",
+   "city": "Newstead",
+   "country_code": "AU",
+   "country_name": "Australia",
    "kind": "live"
   },
   {
@@ -6659,6 +7003,14 @@
    "kind": "live"
   },
   {
+   "slug": "the-duke-of-wellington-wellington",
+   "name": "The Duke of Wellington",
+   "city": "Wellington",
+   "country_code": "NZ",
+   "country_name": "New Zealand",
+   "kind": "live"
+  },
+  {
    "slug": "cricketers-arms-st-helens",
    "name": "Cricketers Arms",
    "city": "St Helens",
@@ -6672,6 +7024,14 @@
    "city": "Sofia",
    "country_code": "BG",
    "country_name": "Bulgaria",
+   "kind": "live"
+  },
+  {
+   "slug": "pennys-beer-garden-dickinson",
+   "name": "Penny's Beer Garden",
+   "city": "Dickinson",
+   "country_code": "US",
+   "country_name": "United States",
    "kind": "live"
   },
   {
@@ -6712,6 +7072,14 @@
    "city": "Phoenix",
    "country_code": "US",
    "country_name": "United States of America",
+   "kind": "live"
+  },
+  {
+   "slug": "creative-juices-brewing-company-rickmansworth",
+   "name": "Creative Juices Brewing Company",
+   "city": "Rickmansworth",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -6771,6 +7139,14 @@
    "kind": "live"
   },
   {
+   "slug": "fiasco-oslo",
+   "name": "Fiasco",
+   "city": "Oslo",
+   "country_code": "NO",
+   "country_name": "Norway",
+   "kind": "live"
+  },
+  {
    "slug": "the-craft-bar-scarborough",
    "name": "The Craft Bar",
    "city": "Scarborough",
@@ -6781,6 +7157,14 @@
   {
    "slug": "southwark-tavern-london",
    "name": "Southwark Tavern",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "the-toucan-london",
+   "name": "The Toucan",
    "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
@@ -7748,7 +8132,7 @@
   },
   {
    "slug": "balls-brothers-bloomfield-street-london",
-   "name": "Balls Brothers, Bloomfield Street",
+   "name": "Balls Brothers, Blomfield Street",
    "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
@@ -9139,6 +9523,14 @@
    "kind": "ghost"
   },
   {
+   "slug": "davys-creed-lane-london",
+   "name": "Davy's Creed Lane",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "ghost"
+  },
+  {
    "slug": "kill-the-cat-london",
    "name": "Kill The Cat",
    "city": "London",
@@ -9645,6 +10037,14 @@
   {
    "slug": "number-25-london",
    "name": "Number 25",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "ghost"
+  },
+  {
+   "slug": "pillars-of-hercules-london",
+   "name": "Pillars of Hercules",
    "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
@@ -12292,7 +12692,7 @@
   },
   {
    "slug": "city-pipe-london",
-   "name": "City Pipe",
+   "name": "Bottlescrue",
    "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
