@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-16",
- "count": 1628,
+ "generated_at": "2026-12-17",
+ "count": 1630,
  "venues": [
   {
    "slug": "the-queens-arms-edinburgh",
@@ -158,14 +158,6 @@
    "slug": "windsor-castle-pub-carshalton",
    "name": "Windsor Castle Pub",
    "city": "Carshalton",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "the-coopers-arms",
-   "name": "The Coopers Arms",
-   "city": "Rochester",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -1123,6 +1115,14 @@
    "kind": "live"
   },
   {
+   "slug": "forest-gate-tavern-london",
+   "name": "Forest Gate Tavern",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "the-beer-bar-london",
    "name": "The Beer Bar",
    "city": "London",
@@ -1214,6 +1214,14 @@
    "slug": "the-horniman-at-hays-london",
    "name": "The Horniman at Hays",
    "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "black-isle-bar-fort-william",
+   "name": "Black Isle Bar",
+   "city": "Fort William",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -1731,6 +1739,14 @@
    "kind": "live"
   },
   {
+   "slug": "salt-horse-edinburgh",
+   "name": "Salt Horse",
+   "city": "Edinburgh",
+   "country_code": "",
+   "country_name": "",
+   "kind": "live"
+  },
+  {
    "slug": "plumbers-arms-london",
    "name": "Plumbers Arms",
    "city": "London",
@@ -2155,14 +2171,6 @@
    "kind": "live"
   },
   {
-   "slug": "la-taverne-flamande-lille",
-   "name": "La Taverne Flamande",
-   "city": "Lille",
-   "country_code": "FR",
-   "country_name": "France",
-   "kind": "live"
-  },
-  {
    "slug": "ghostfish-brewing-company-seattle",
    "name": "Ghostfish Brewing Company",
    "city": "Seattle",
@@ -2387,6 +2395,14 @@
    "kind": "live"
   },
   {
+   "slug": "the-great-spoon-of-ilford-ilford",
+   "name": "The Great Spoon of Ilford",
+   "city": "Ilford",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "dog-and-partridge",
    "name": "Dog & Partridge",
    "city": "Sheffield",
@@ -2400,6 +2416,14 @@
    "city": "Brugge",
    "country_code": "BE",
    "country_name": "Belgium",
+   "kind": "live"
+  },
+  {
+   "slug": "the-crystal-palace",
+   "name": "The Crystal Palace",
+   "city": "Berkhamsted",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -2603,6 +2627,14 @@
    "kind": "live"
   },
   {
+   "slug": "the-voodoo-rooms",
+   "name": "The Voodoo Rooms",
+   "city": "Edinburgh",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "muchbeer-huangpu",
    "name": "MuchBeer (麦雀啤酒商店)",
    "city": "Huangpu",
@@ -2686,6 +2718,14 @@
    "slug": "plug-and-taps-preston",
    "name": "Plug & Taps",
    "city": "Preston",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "the-queens-head-116664",
+   "name": "The Queens Head",
+   "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -3032,6 +3072,14 @@
    "city": "Fresno",
    "country_code": "US",
    "country_name": "United States of America",
+   "kind": "live"
+  },
+  {
+   "slug": "madison-london",
+   "name": "Madison",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -3576,14 +3624,6 @@
    "city": "Seoul",
    "country_code": "KR",
    "country_name": "South Korea",
-   "kind": "live"
-  },
-  {
-   "slug": "porch-house-stow-on-the-wold",
-   "name": "Porch House",
-   "city": "Stow-on-the-Wold",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -5475,17 +5515,17 @@
    "kind": "live"
   },
   {
-   "slug": "east-liberty-tap-house-salt-lake-city",
-   "name": "East Liberty Tap House",
-   "city": "Salt Lake City",
-   "country_code": "US",
-   "country_name": "United States of America",
-   "kind": "live"
-  },
-  {
    "slug": "the-plough-inn-ealing",
    "name": "The Plough Inn, Ealing",
    "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "the-brewery-tap-brentwood",
+   "name": "The Brewery Tap",
+   "city": "Brentwood",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -7787,14 +7827,6 @@
    "kind": "live"
   },
   {
-   "slug": "the-swan-tavern-london",
-   "name": "The Swan Tavern",
-   "city": "London",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "red-lion-london-3",
    "name": "Red Lion",
    "city": "London",
@@ -7845,14 +7877,6 @@
   {
    "slug": "city-tavern-london",
    "name": "City Tavern",
-   "city": "London",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "ghost"
-  },
-  {
-   "slug": "mary-janes-london",
-   "name": "Mary Janes",
    "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
@@ -12741,14 +12765,6 @@
   {
    "slug": "butlers-head-london",
    "name": "Butler's Head",
-   "city": "London",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "ghost"
-  },
-  {
-   "slug": "city-pipe-london",
-   "name": "Bottlescrue",
    "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
