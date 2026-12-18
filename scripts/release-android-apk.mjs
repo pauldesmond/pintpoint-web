@@ -10,7 +10,8 @@
  * hands them the build they already have.
  *
  * Surfaces:
- *   latest-version.json      latest_version, apk_url, released_at, notes
+ *   latest-version.json      latest_version, latest_version_code, apk_url,
+ *                            released_at, notes
  *   get/android/index.html   meta refresh, fallback <a>, and the JS target
  *   download.html            #apk-version, #apk-released, #apk-size
  *
@@ -19,8 +20,16 @@
  *
  * Reads Content-Length with a HEAD request. It never downloads the APK.
  *
+ * The version code is what the app actually compares. decideUpdate in
+ * services/sideloadUpdateDecision.ts prefers the build numbers over the
+ * version strings whenever both are known, so an APK shipped under the code
+ * the last one used is offered to nobody, however the page reads. This script
+ * wrote every other field and left that one behind until 18 December 2026, a
+ * silent no-op of exactly the kind the version string hides. It is required
+ * now, and it must climb.
+ *
  *   node scripts/release-android-apk.mjs <apk-url> --version 1.16.0 \
- *     --notes "..." [--date YYYY-MM-DD] [--apply]
+ *     --version-code 198 --notes "..." [--date YYYY-MM-DD] [--apply]
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -41,6 +50,10 @@ if (!/^https:\/\/expo\.dev\/artifacts\/eas\/[A-Za-z0-9_-]+\.apk$/.test(url))
 const version = flag('version');
 if (!version) die('Pass --version (the marketing version, e.g. 1.16.0).');
 if (!/^\d+\.\d+\.\d+$/.test(version)) die(`--version should be x.y.z, got ${version}`);
+
+const versionCode = flag('version-code');
+if (!versionCode) die('Pass --version-code: expo/app.json android.versionCode of this build.');
+if (!/^\d+$/.test(versionCode)) die(`--version-code should be a whole number, got ${versionCode}`);
 
 const notes = flag('notes');
 if (!notes) die('Pass --notes: one short sentence, shown in the in-app update nudge.');
@@ -69,11 +82,16 @@ const read = (p) => readFileSync(join(ROOT, p), 'utf8');
   const p = 'latest-version.json';
   const j = JSON.parse(read(p));
   const before = { ...j };
+  const code = Number(versionCode);
+  if (Number.isFinite(before.latest_version_code) && code <= before.latest_version_code)
+    die(`--version-code ${code} is not above the ${before.latest_version_code} already published.\n` +
+        `  A phone compares the codes, so it would be offered no update at all.`);
   j.latest_version = version;
+  j.latest_version_code = code;
   j.apk_url = url;
   j.released_at = date;
   j.notes = notes;
-  for (const k of ['latest_version', 'apk_url', 'released_at', 'notes'])
+  for (const k of ['latest_version', 'latest_version_code', 'apk_url', 'released_at', 'notes'])
     if (before[k] !== j[k]) edits.push([p, k, before[k], j[k]]);
   edits.push([p, '__write', null, JSON.stringify(j, null, 2) + '\n']);
 }
