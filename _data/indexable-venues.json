@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-18",
- "count": 1647,
+ "generated_at": "2026-12-19",
+ "count": 1657,
  "venues": [
   {
    "slug": "the-queens-arms-edinburgh",
@@ -14,14 +14,6 @@
    "slug": "omearas-irish-pub-breda-breda",
    "name": "O'Mearas Irish Pub",
    "city": "Breda",
-   "country_code": "NL",
-   "country_name": "Netherlands",
-   "kind": "live"
-  },
-  {
-   "slug": "proeflokaal-de-ooievaar",
-   "name": "Proeflokaal de Ooievaar",
-   "city": "Amsterdam",
    "country_code": "NL",
    "country_name": "Netherlands",
    "kind": "live"
@@ -155,6 +147,14 @@
    "kind": "live"
   },
   {
+   "slug": "the-grange-pub",
+   "name": "The Grange Pub",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "gamma-nv-k-benhavn",
    "name": "Gamma NV",
    "city": "København",
@@ -200,6 +200,14 @@
    "city": "Carshalton",
    "country_code": "GB",
    "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "pure-project",
+   "name": "Pure Project",
+   "city": "San Diego",
+   "country_code": "US",
+   "country_name": "United States",
    "kind": "live"
   },
   {
@@ -803,17 +811,17 @@
    "kind": "live"
   },
   {
-   "slug": "the-fleshers-arms-dumfries",
-   "name": "The Fleshers Arms",
-   "city": "Dumfries",
+   "slug": "owl-and-pussycat-london",
+   "name": "Owl & Pussycat",
+   "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
   },
   {
-   "slug": "owl-and-pussycat-london",
-   "name": "Owl & Pussycat",
-   "city": "London",
+   "slug": "the-hutton-junction-hutton",
+   "name": "The Hutton Junction",
+   "city": "Hutton",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -1011,6 +1019,14 @@
    "kind": "live"
   },
   {
+   "slug": "knotty-barrel-san-diego",
+   "name": "Knotty Barrel",
+   "city": "San Diego",
+   "country_code": "US",
+   "country_name": "United States",
+   "kind": "live"
+  },
+  {
    "slug": "the-deva-tap-chester",
    "name": "The Deva Tap",
    "city": "Chester",
@@ -1096,6 +1112,14 @@
    "city": "Chester",
    "country_code": "GB",
    "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "the-brewers-tap-room-encinitas",
+   "name": "The Brewers Tap Room",
+   "city": "Encinitas",
+   "country_code": "US",
+   "country_name": "United States of America",
    "kind": "live"
   },
   {
@@ -1216,6 +1240,14 @@
    "city": "Mexico City",
    "country_code": "MX",
    "country_name": "Mexico",
+   "kind": "live"
+  },
+  {
+   "slug": "the-merchant-brentwood",
+   "name": "The Merchant Brentwood",
+   "city": "Brentwood",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -1539,6 +1571,14 @@
    "kind": "live"
   },
   {
+   "slug": "southwark-tap-and-wine-bar-london",
+   "name": "Southwark Tap & Wine Bar",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "de-garre",
    "name": "De Garre",
    "city": "Brugge",
@@ -1776,22 +1816,6 @@
    "city": "Woking",
    "country_code": "GB",
    "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "the-peoples-republic-bar",
-   "name": "The People's Republic Bar",
-   "city": "Hull",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "indie-beer-factory",
-   "name": "Indie Beer Factory",
-   "city": "Seoul",
-   "country_code": "KR",
-   "country_name": "South Korea",
    "kind": "live"
   },
   {
@@ -2179,14 +2203,6 @@
    "kind": "live"
   },
   {
-   "slug": "penderels-oak-london",
-   "name": "Penderel's Oak",
-   "city": "London",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "mash-paddle-brewery-london",
    "name": "Mash Paddle Brewery",
    "city": "London",
@@ -2216,14 +2232,6 @@
    "city": "București",
    "country_code": "RO",
    "country_name": "Romania",
-   "kind": "live"
-  },
-  {
-   "slug": "the-grapes-sheffield",
-   "name": "The Grapes",
-   "city": "Sheffield",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -2827,6 +2835,14 @@
    "kind": "live"
   },
   {
+   "slug": "swan",
+   "name": "Swan",
+   "city": "Brentwood",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "defectors-weld",
    "name": "Defectors Weld",
    "city": "London",
@@ -3304,6 +3320,14 @@
    "city": "Brugge",
    "country_code": "BE",
    "country_name": "Belgium",
+   "kind": "live"
+  },
+  {
+   "slug": "duck-foot-brewing",
+   "name": "Duck Foot Brewing",
+   "city": "San Diego",
+   "country_code": "US",
+   "country_name": "United States",
    "kind": "live"
   },
   {
@@ -3787,6 +3811,14 @@
    "kind": "live"
   },
   {
+   "slug": "norte-brewing-co-tijuana",
+   "name": "Norte Brewing Co.",
+   "city": "Tijuana",
+   "country_code": "MX",
+   "country_name": "Mexico",
+   "kind": "live"
+  },
+  {
    "slug": "mikkeller-bar-taipei-taipei",
    "name": "Mikkeller Bar Taipei",
    "city": "Taipei",
@@ -3803,16 +3835,32 @@
    "kind": "live"
   },
   {
-   "slug": "the-bell-london",
-   "name": "The Bell",
-   "city": "London",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
+   "slug": "3-punk-ales-brewing-co-tijuana",
+   "name": "3 Punk Ales Brewing Co.",
+   "city": "Chula Vista",
+   "country_code": "US",
+   "country_name": "United States",
    "kind": "live"
   },
   {
-   "slug": "spread-eagle-london-3",
-   "name": "Spread Eagle",
+   "slug": "groundswell-brewing-chula-vista-tijuana",
+   "name": "Groundswell Brewing - Chula Vista",
+   "city": "Chula Vista",
+   "country_code": "US",
+   "country_name": "United States",
+   "kind": "live"
+  },
+  {
+   "slug": "mike-hess-brewing-tijuana",
+   "name": "Mike Hess Brewing",
+   "city": "Imperial Beach",
+   "country_code": "US",
+   "country_name": "United States",
+   "kind": "live"
+  },
+  {
+   "slug": "the-bell-london",
+   "name": "The Bell",
    "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
@@ -4043,14 +4091,6 @@
    "kind": "live"
   },
   {
-   "slug": "clachaig-inn-glencoe",
-   "name": "Clachaig Inn",
-   "city": "Glencoe",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "chesham-arms-london",
    "name": "Chesham Arms",
    "city": "London",
@@ -4166,14 +4206,6 @@
    "slug": "neuadd-arms-llanwrtyd-wells",
    "name": "Neuadd Arms",
    "city": "Llanwrtyd Wells",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "the-guildford-arms-edinburgh",
-   "name": "The Guildford Arms",
-   "city": "Edinburgh",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -5747,6 +5779,14 @@
    "kind": "live"
   },
   {
+   "slug": "public-house-la-jolla-la-jolla",
+   "name": "Public House La Jolla",
+   "city": "La Jolla",
+   "country_code": "US",
+   "country_name": "United States of America",
+   "kind": "live"
+  },
+  {
    "slug": "neon-raptor-brewing-co-nottingham",
    "name": "Neon Raptor Brewing Co.",
    "city": "Nottingham",
@@ -5880,6 +5920,14 @@
    "city": "Luton",
    "country_code": "GB",
    "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "alesmith-brewing-company-san-diego",
+   "name": "AleSmith Brewing Company",
+   "city": "San Diego",
+   "country_code": "US",
+   "country_name": "United States of America",
    "kind": "live"
   },
   {
@@ -7811,6 +7859,22 @@
    "kind": "live"
   },
   {
+   "slug": "old-red-cow-london",
+   "name": "Old Red Cow",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "butchers-hook-and-cleaver-london",
+   "name": "Butchers Hook & Cleaver",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "cock-and-woolpack-london",
    "name": "Cock & Woolpack",
    "city": "London",
@@ -7891,6 +7955,14 @@
    "kind": "live"
   },
   {
+   "slug": "the-sutton-arms-london",
+   "name": "The Sutton Arms",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "the-rising-sun-london",
    "name": "The Rising Sun",
    "city": "London",
@@ -7965,6 +8037,14 @@
   {
    "slug": "gun-london",
    "name": "The Gun",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "flying-horse-london",
+   "name": "Flying Horse",
    "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
