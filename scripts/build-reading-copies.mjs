@@ -35,6 +35,7 @@ const RELEASED = new Map([
   ['six',    'everything-good-starts-at-six'],
   ['asked',  'nobody-asked-for-most-of-it'],
   ['black-country-milk', 'black-country-milk'],
+  ['rowntree', '259-red-dots'],
 ]);
 
 /* Drafts cross-link each other at the address the piece WILL have. That is a
