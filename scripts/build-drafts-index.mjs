@@ -44,7 +44,7 @@ const decode = (t) => t
   .replace(/&nbsp;/g, ' ')
   .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n))
   .replace(/&amp;/g, '&');
-const stripSuffix = (t) => decode(t).replace(/\s*[\u2013\u2014-]\s*PINtPRESS\s*$/i, '').trim();
+const stripSuffix = (t) => decode(t).replace(/\s*[\u2013\u2014|-]\s*PINtPRESS\s*$/i, '').trim();
 
 // Matching drafts to published pieces by filename alone has a blind spot, and
 // it bit twice in one day: four redirect stubs read as unpublished drafts, and
@@ -170,7 +170,7 @@ const rows = readdirSync(DRAFTS)
         const abs = join(PUBLISHED, rel);
         if (existsSync(abs)) {
           const tt = readFileSync(abs, 'utf8').match(/<title>([\s\S]*?)<\/title>/i);
-          if (tt) targetTitle = tt[1].replace(/\s*—\s*PINtPRESS\s*$/i, '').trim();
+          if (tt) targetTitle = tt[1].replace(/\s*[—|]\s*PINtPRESS\s*$/i, '').trim();
         }
       }
     }
@@ -225,7 +225,7 @@ writeFileSync(join(DRAFTS, 'index.html'), `<!DOCTYPE html>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex,nofollow" />
-  <title>Drafts — PINtPRESS</title>
+  <title>Drafts | PINtPRESS</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet" />

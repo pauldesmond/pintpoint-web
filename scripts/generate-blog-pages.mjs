@@ -445,8 +445,13 @@ function buildPage(template, cards, current, total, allCards) {
     ? 'https://pintpoint.co.uk/blog/'
     : `https://pintpoint.co.uk/blog/page-${current}.html`;
   html = html.replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${canonical}" />`);
-  const suffix = current === 1 ? '' : ` — page ${current}`;
-  html = html.replace(/<title>([^<]*?)(?: — page \d+)?<\/title>/, `<title>$1${suffix}</title>`);
+  // Pipe, not an em-dash: the site's title separator was swept to | on
+  // 21 December 2026 and this line is the one that would have grown the
+  // dashes back on the next nightly run. The strip pattern still accepts the
+  // old em-dash form so a page written before the sweep is corrected rather
+  // than given a second suffix.
+  const suffix = current === 1 ? '' : ` | page ${current}`;
+  html = html.replace(/<title>([^<]*?)(?:\s*[—|]\s*page \d+)?<\/title>/, `<title>$1${suffix}</title>`);
   // Taking the shelf out and putting it back left one blank line behind each
   // run, so the file grew by a line a night. Close the gap to the single blank
   // line the strip above expects to find next time.
@@ -498,7 +503,7 @@ function buildArchive(template, allCards) {
     `<link rel="canonical" href="https://pintpoint.co.uk/blog/${ARCHIVE}" />`);
   html = html.replace(/<meta property="og:url" content="[^"]*"\s*\/?>/,
     `<meta property="og:url" content="https://pintpoint.co.uk/blog/${ARCHIVE}" />`);
-  html = html.replace(/<title>([^<]*?)(?: — page \d+)?<\/title>/, '<title>The PINtPRESS archive</title>');
+  html = html.replace(/<title>([^<]*?)(?:\s*[—|]\s*page \d+)?<\/title>/, '<title>The PINtPRESS archive</title>');
   return html;
 }
 
