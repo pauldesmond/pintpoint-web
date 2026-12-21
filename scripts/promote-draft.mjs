@@ -156,6 +156,41 @@ else if (canonical.replace('/blog/drafts/', '/blog/') !== wanted) {
   problems.push(`canonical is ${canonical}\n     but this promotes to ${wanted}.\n     One of the two is wrong, and a canonical pointing at the wrong page is invisible.`);
 }
 
+/* NO DASHES OUT THE DOOR.
+
+   This script used to DECODE &mdash; into a real em-dash on its way to the
+   JSON-LD, which meant a draft written with dashes published with dashes and
+   the only thing the dash rule caught was the entity, not the character.
+
+   Paul, 21 December 2026, choosing the strict half on purpose: refusing is
+   safer than replacing. An auto-replace has to guess whether a dash wanted to
+   be a comma, a colon, a full stop or a rewritten sentence, and it guesses in
+   somebody else's prose. Refusing hands it back to whoever wrote it.
+
+   Raw characters AND entities, because they are the same character to a
+   reader and only one of them is greppable by eye. Numeric forms included:
+   &#8212; is an em-dash that no search for "mdash" will ever find.
+
+   The context is printed rather than just the count. Some of these will be a
+   year range, 2012–2024, where an en-dash is correct typography and a hyphen
+   would be a downgrade; the line is shown so that call is made by a person
+   looking at it rather than by this script. */
+const DASHES = /(\u2014|\u2013|&mdash;|&ndash;|&#8212;|&#8211;|&#x2014;|&#x2013;)/gi;
+{
+  const hits = [];
+  html.split('\n').forEach((line, i) => {
+    const found = line.match(DASHES);
+    if (!found) return;
+    const at = line.search(DASHES);
+    hits.push(`line ${i + 1}: ...${line.slice(Math.max(0, at - 45), at + 45).trim()}...`);
+  });
+  if (hits.length) {
+    problems.push(`${hits.length} line(s) still carry an em or en dash. Rewrite them, do not swap the character:`);
+    for (const h of hits.slice(0, 12)) problems.push(`     ${h}`);
+    if (hits.length > 12) problems.push(`     ...and ${hits.length - 12} more`);
+  }
+}
+
 if (problems.length) {
   console.error(`\n✗ ${slug} is not ready to promote:\n`);
   for (const p of problems) console.error(`   ${p}`);
