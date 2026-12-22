@@ -92,9 +92,12 @@ def main(argv):
         print(f"{page}: declares summary_large_image against a {w}x{h} image "
               f"({off:.1%} off square).")
         print("  X centre-crops that to about 1.91:1, cutting the lockup off the")
-        print("  top and the headline off the bottom. Declare summary instead,")
-        print("  or compose the artwork wide from the start. See the share-card")
-        print("  spec: never a wide crop of the square card.")
+        print("  top and the headline off the bottom.")
+        print("  HOUSE DEFAULT: twitter:card = summary. Paul, 22 December 2026,")
+        print("  after the 259 Red Dots post had to be deleted: stop cropping for")
+        print("  X, do it the way where-the-pub-crawl-got-its-name was done.")
+        print("  The only exception is a post with its own 1200x628 -x artwork,")
+        print("  composed wide from the start; 18 posts have one and pass here.")
         return 1
     return 0
 
