@@ -423,3 +423,56 @@ footer .legal { font-size: 0.68rem; margin-top: 10px; }
   h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
   blockquote, .pullquote, .quote { break-inside: avoid; page-break-inside: avoid; }
 }
+
+
+/* ---- Collection breakout -------------------------------------------------
+   A collection is not a footnote. It was going into the .also list at the foot
+   with the related posts, and Paul's ruling, 22 December 2026: "collections
+   should be a breakout dark paper, not a you may be interested in".
+
+   So it breaks out of the text column onto the dark plate palette, which was
+   already defined here and used by nothing. --amber-lit is the documented
+   on-plate amber at 8.39:1; --plate-text on --plate-card is 13.4:1. Both are
+   stated as ratios rather than described, because colour alone must never be
+   the thing carrying the meaning.
+--------------------------------------------------------------------------- */
+.collection-card,
+.collection-card:link,
+.collection-card:visited {
+  display: block; margin: 2.6em -28px; padding: 22px 28px;
+  background: var(--plate-card); color: var(--plate-text);
+  border: 0; border-left: 3px solid var(--amber-lit); border-radius: 0;
+  font-family: var(--sans); text-decoration: none;
+  transition: border-color .15s, transform .15s;
+}
+.collection-card:hover { transform: translateY(-1px); border-left-color: var(--plate-text); }
+.collection-card > b {
+  display: block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--plate-muted); margin: 0 0 8px;
+}
+.collection-card > strong {
+  display: block; font-family: var(--serif); font-size: 1.32rem; font-weight: 600;
+  line-height: 1.25; color: var(--plate-text); margin: 0 0 8px; letter-spacing: -0.2px;
+}
+.collection-card > .desc {
+  display: block; font-size: 0.86rem; line-height: 1.6; color: var(--plate-muted); margin: 0 0 12px;
+}
+.collection-card > .go {
+  display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--amber-lit);
+}
+.collection-card:hover > .go { color: var(--plate-text); }
+@media (max-width: 760px) {
+  .collection-card, .collection-card:link, .collection-card:visited {
+    margin-left: 0; margin-right: 0; padding: 18px 20px;
+  }
+}
+@media print {
+  .collection-card, .collection-card:link, .collection-card:visited {
+    background: none; color: var(--ink); border: 1px solid var(--rule); border-left-width: 3px;
+    margin-left: 0; margin-right: 0;
+  }
+  .collection-card > strong { color: var(--ink); }
+  .collection-card > .desc, .collection-card > b { color: var(--muted); }
+  .collection-card > .go { display: none; }
+}
