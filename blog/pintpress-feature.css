@@ -228,7 +228,9 @@ footer a:hover { color: var(--ink); }
   --plate-card: #221c12;
   --plate-text: #f5efe4;
   --plate-muted: #a79d8c;
-  --amber-lit: #e8a033;    /* amber on --plate only (8.39:1) */
+  --amber-lit: #e8a033;    /* amber for dark grounds. 7.65:1 on --plate-card #221c12;
+                              the 8.39 this once claimed is the ratio against the
+                              collections index card #13131f, a different surface. */
   /* Old names some page rules and scripts still use; they resolve to print values. */
   --bg: var(--paper); --text: var(--ink); --border: var(--rule); --card: transparent;
   --teal: var(--amber-ink); --accent: var(--amber-ink);
