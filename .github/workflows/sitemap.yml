@@ -64,7 +64,7 @@ jobs:
         env:
           PINTPOINT_SUPABASE_URL: ${{ secrets.PINTPOINT_SUPABASE_URL }}
           PINTPOINT_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.PINTPOINT_SUPABASE_SERVICE_ROLE_KEY }}
-        run: node scripts/generate-collections-index.mjs
+        run: node scripts/generate-collections-surfaces.mjs
 
       - name: Regenerate Oktoberfest "pouring now" list
         env:

@@ -11,6 +11,18 @@
 // that are not featured, and the venue count is the number of DISTINCT ids across
 // those regions. Counting every id in every region double counts the featured ones.
 //
+// 22 December 2026: this script now owns llms.txt's Live Collections block too.
+// That block was hand-kept and had drifted to three of thirteen collections, so
+// an agent reading the file to find out what we publish saw a quarter of it and
+// nothing added since Green Man. The index was already generated here and had
+// NOT drifted, which is the whole argument: one query, every surface that lists
+// collections, and a new collection appears in all of them on its own.
+//
+// The two hand-written entries each ended with a "Companion to <blog post>"
+// link that no column carries. Nothing is lost by dropping it: llms.txt already
+// states both directions in Recommended citations, where each essay names its
+// companion collection.
+//
 // Order is alphabetical by title, Paul's call on 7 December 2026, ignoring a
 // leading "The" so The Green Man files under G where a reader looks for it.
 // It was published_at descending until then, which put the newest first; with
@@ -31,6 +43,10 @@ if (!supabaseUrl || !serviceRoleKey) {
 const START = '<!-- COLLECTIONS-CARDS:START -->';
 const END = '<!-- COLLECTIONS-CARDS:END -->';
 const target = new URL('../collections/index.html', import.meta.url);
+
+const LLMS_START = '<!-- COLLECTIONS-LIST:START -->';
+const LLMS_END = '<!-- COLLECTIONS-LIST:END -->';
+const llmsTarget = new URL('../llms.txt', import.meta.url);
 
 const esc = (s) =>
   String(s ?? '')
@@ -110,6 +126,45 @@ if (next === html) {
 } else {
   writeFileSync(target, next);
   console.log(`collections index: ${collections.length} cards written`);
+}
+
+// llms.txt is markdown, not HTML, so it takes the raw text with markdown's own
+// escaping rules rather than the HTML escaper above. The one character that has
+// to go is a bracket, which would break the link syntax around it.
+const mdEsc = (s) => String(s ?? '').replace(/[[\]]/g, '');
+
+function llmsEntry(c) {
+  const areas = (c.regions ?? []).filter((r) => r.featured !== true);
+  const venues = new Set(areas.flatMap((r) => r.venue_ids ?? []));
+  const names = areas.map((r) => mdEsc(r.name)).filter(Boolean);
+  const url = `https://pintpoint.co.uk/collections/${c.slug}`;
+  // "N venues in M areas" then the area names said areas twice. The names are
+  // the useful half, so the count keeps the venues and the names carry the rest.
+  const where = names.length
+    ? `, grouped by area (${names.join(', ')}).`
+    : ` in ${areas.length} ${areas.length === 1 ? 'area' : 'areas'}.`;
+  return `- [/collections/${c.slug}](${url}) \u2014 ${mdEsc(c.title)}. ${mdEsc(c.description)}`
+    + ` ${venues.size} venues${where}`;
+}
+
+const llms = readFileSync(llmsTarget, 'utf8');
+const lFrom = llms.indexOf(LLMS_START);
+const lTo = llms.indexOf(LLMS_END);
+if (lFrom === -1 || lTo === -1 || lTo < lFrom) {
+  console.error(`Markers ${LLMS_START} / ${LLMS_END} not found in llms.txt`);
+  process.exit(1);
+}
+const llmsNext =
+  llms.slice(0, lFrom + LLMS_START.length) +
+  '\n' +
+  collections.map(llmsEntry).join('\n') +
+  '\n' +
+  llms.slice(lTo);
+if (llmsNext === llms) {
+  console.log(`llms.txt: ${collections.length} collections, no change`);
+} else {
+  writeFileSync(llmsTarget, llmsNext);
+  console.log(`llms.txt: ${collections.length} collections written`);
 }
 
 for (const c of collections) {
