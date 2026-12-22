@@ -131,6 +131,19 @@ if ! python3 "$(dirname "$0")/check-card-safe-zone.py" "${POST_FILE}"; then
   GUARD_FAIL=1
 fi
 
+# 4c. A square card declared as a wide one. The guard above reads the bottom of
+#     the image, which is the right test for the 1200x628 -x variant it was
+#     written for. It cannot see this: X crops a SQUARE card to about 1.91:1
+#     before drawing anything, so its bar lands across the middle of our
+#     artwork and the rows 4b reads are never rendered. 259 Red Dots went out
+#     on 22 December 2026 declaring summary_large_image with twitter:image
+#     pointing at the 1254x1254 cover, because no -x variant had been made for
+#     it. X showed the middle band: no lockup, no headline. Deleted and reposted.
+if ! python3 "$(dirname "$0")/check-card-type.py" "${POST_FILE}"; then
+  echo "❌ Card-type guard failed: see above."
+  GUARD_FAIL=1
+fi
+
 # 5. The FAQ exists twice on a page carrying one: once for the reader and once
 #    in JSON-LD. Only the visible copy is visible while you edit, so the hidden
 #    one drifts silently and keeps answering with text the page has retracted.
