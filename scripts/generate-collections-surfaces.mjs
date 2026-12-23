@@ -23,12 +23,17 @@
 // states both directions in Recommended citations, where each essay names its
 // companion collection.
 //
-// Order is alphabetical by title, Paul's call on 7 December 2026, ignoring a
-// leading "The" so The Green Man files under G where a reader looks for it.
-// It was published_at descending until then, which put the newest first; with
-// eleven collections and growing, a reader scanning for one by name beats a
-// reader being shown the latest. The trade is that a new collection no longer
-// surfaces at the top on its own.
+// Order is published_at descending, newest first, Paul's call on 23 December
+// 2026: "Collections need to be newest first like the blog and the crawls."
+// This reverses his own 7 December call for alphabetical by title, which was
+// taken when a reader scanning for one by name looked like the common case.
+// What settled it the other way is that alphabetical buries a new collection:
+// PINtPOINT's Favourite Fuller's filed under P, twelfth of fourteen, two
+// screens below the fold on a phone, on the day it went up. Newest first also
+// makes this list behave like the other two things we publish.
+//
+// The leading-article rule still stands wherever a list IS alphabetical; it
+// simply has nothing to do here.
 
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -59,15 +64,18 @@ const esc = (s) =>
 async function fetchCollections() {
   const endpoint = new URL(`${supabaseUrl}/rest/v1/collections`);
   endpoint.searchParams.set('select', 'slug,title,description,regions,noindex,published_at');
-  endpoint.searchParams.set('order', 'title.asc');
+  endpoint.searchParams.set('order', 'published_at.desc');
   const resp = await fetch(endpoint, {
     headers: { apikey: serviceRoleKey, Authorization: `Bearer ${serviceRoleKey}` },
   });
   if (!resp.ok) throw new Error(`collections: ${resp.status} ${await resp.text()}`);
-  const sortKey = (c) => String(c.title ?? '').replace(/^the\s+/i, '').toLowerCase();
+  // Sort here as well as in the query: the filter below drops rows, and a
+  // reader of this file should be able to see the order without reading the
+  // URL. Nulls cannot reach it, because the filter requires published_at.
+  const sortKey = (c) => Date.parse(c.published_at);
   return (await resp.json())
     .filter((c) => c.published_at && c.noindex !== true)
-    .sort((a, b) => sortKey(a).localeCompare(sortKey(b), 'en'));
+    .sort((a, b) => sortKey(b) - sortKey(a));
 }
 
 function card(c) {
