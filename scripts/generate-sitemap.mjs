@@ -341,6 +341,40 @@ async function fetchCollections() {
   return rows.filter((c) => c.slug && !c.noindex && c.published_at);
 }
 
+// Shared and curated crawls both render at /crawl/<id> from preset_crawls,
+// and until now the sitemap held neither. The Santa crawl went out on
+// 18 December 2026 as an indexable page nobody had told Google about: 13
+// views in its life, 2 of them from search, for an event on the 24th.
+//
+// `featured` is the opt-in, and it is not a new flag. It already decides
+// whether a crawl is in the Hall of Fame and whether it survives the 30-day
+// expiry on a user share, so it already means "ours, and kept". A crawl a
+// stranger builds in the app is written featured = false by
+// create_user_crawl_share and is therefore private by default: it keeps its
+// link, and it stays out of the index.
+//
+// Paul, 23 December 2026: "private by default, included only when marked
+// featured/curated."
+//
+// A featured crawl that ALSO has a flat /crawls/<id>.html page is left out.
+// Five do (dickens-london, ex-firkin-london, firkin-doghead, firkin-revival,
+// ripper-whitechapel), and crawl-page self-canonicalises, so submitting both
+// would be two URLs for one crawl. The flat page is the one we keep.
+async function fetchFeaturedCrawls() {
+  const endpoint = new URL('/rest/v1/preset_crawls', supabaseUrl);
+  endpoint.searchParams.set('select', 'id,updated_at,created_at');
+  endpoint.searchParams.set('featured', 'is.true');
+  endpoint.searchParams.set('deleted_at', 'is.null');
+  endpoint.searchParams.set('order', 'created_at.desc');
+  const response = await supabaseFetch(endpoint);
+  if (!response.ok) {
+    const body = await response.text();
+    throw new Error(`Supabase preset_crawls fetch failed: HTTP ${response.status} ${body.slice(0, 500)}`);
+  }
+  const rows = await response.json();
+  return rows.filter((c) => typeof c.id === 'string' && /^[a-z0-9-]+$/.test(c.id));
+}
+
 // Sitemap inclusion = "has live tap data right now". A venue qualifies
 // if it has at least MIN_LIVE_BEERS confirmed tap_list rows whose
 // last_seen is within TAP_FRESHNESS_DAYS. Beats the old
@@ -414,7 +448,7 @@ function renderUrl({ loc, lastmod, changefreq, priority }) {
   ].join('\n');
 }
 
-const [venues, liveTapCounts, curatedGhosts, crawlPages, blogPages, beerCount, collections] = await Promise.all([
+const [venues, liveTapCounts, curatedGhosts, crawlPages, blogPages, beerCount, collections, featuredCrawls] = await Promise.all([
   fetchVenues(),
   fetchLiveTapCountsByVenue(),
   fetchCuratedGhosts(),
@@ -422,6 +456,7 @@ const [venues, liveTapCounts, curatedGhosts, crawlPages, blogPages, beerCount, c
   listBlogPages(),
   fetchExactCount('beers'),
   fetchCollections(),
+  fetchFeaturedCrawls(),
 ]);
 const totalVenues = venues.length;
 
@@ -512,8 +547,22 @@ const collectionUrls = collections.map((c) => ({
   priority: '0.8',
 }));
 
+// The flat pages are the canonical copy wherever both exist, so read the
+// set that listCrawlPages actually produced rather than hard-coding the five.
+const flatCrawlIds = new Set(
+  crawlPages.map((u) => u.loc.replace(/^\/crawls\//, '').replace(/\.html$/, '')),
+);
+const sharedCrawlUrls = featuredCrawls
+  .filter((c) => !flatCrawlIds.has(c.id))
+  .map((c) => ({
+    loc: `/crawl/${c.id}`,
+    lastmod: isoDate(c.updated_at || c.created_at),
+    changefreq: 'monthly',
+    priority: '0.7',
+  }));
+
 const seen = new Set();
-const urls = [...staticUrls, ...crawlPages, ...blogPages, ...collectionUrls, ...venueUrls, ...ghostUrls].filter((url) => {
+const urls = [...staticUrls, ...crawlPages, ...sharedCrawlUrls, ...blogPages, ...collectionUrls, ...venueUrls, ...ghostUrls].filter((url) => {
   const loc = url.loc.startsWith('http') ? url.loc : `${SITE_URL}${url.loc}`;
   if (seen.has(loc)) return false;
   seen.add(loc);
@@ -531,7 +580,7 @@ const sitemap = [
 
 await import('node:fs/promises').then(({ writeFile }) => writeFile(new URL('../sitemap.xml', import.meta.url), sitemap));
 
-console.log(`Generated sitemap.xml with ${staticUrls.length} static URL(s), ${crawlPages.length} crawl-page URL(s), ${blogPages.length} blog-post URL(s), ${collectionUrls.length} collection URL(s), ${venueUrls.length} live-venue URL(s), and ${ghostUrls.length} curated ghost URL(s).`);
+console.log(`Generated sitemap.xml with ${staticUrls.length} static URL(s), ${crawlPages.length} crawl-page URL(s), ${sharedCrawlUrls.length} featured /crawl/ URL(s), ${blogPages.length} blog-post URL(s), ${collectionUrls.length} collection URL(s), ${venueUrls.length} live-venue URL(s), and ${ghostUrls.length} curated ghost URL(s).`);
 console.log(`Excluded ${totalVenues - indexableVenues.length} live venue(s) with fewer than ${MIN_LIVE_BEERS} live taps in the last ${TAP_FRESHNESS_DAYS} days (of ${totalVenues} total).`);
 const venueUrlInputTotal = venueUrls.length + ghostUrls.length;
 if (uniqueVenueUrlCount !== venueUrlInputTotal) {
