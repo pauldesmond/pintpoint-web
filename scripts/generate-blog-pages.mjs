@@ -488,8 +488,7 @@ function buildArchive(template, allCards) {
   html = html.replace(/\n\s*<h1 class="masthead">[\s\S]*?<\/h1>/,
     '\n    <p class="archive-head"><a href="./">PINtPRESS</a> <span>Archive</span></p>');
   html = html.replace(/\n\s*<p class="lede no-drop">[\s\S]*?<\/p>/, '');
-  html = html.replace(/\n\s*<p class="start-here">[\s\S]*?<\/p>/, '');
-  html = html.replace(/\n\s*<p class="rss-link">[\s\S]*?<\/p>/, '');
+  html = html.replace(/\n\s*<p class="blog-links">[\s\S]*?<\/p>/, '');
   html = html.replace(/\n\s*<nav class="pager[^"]*"[\s\S]*?<\/nav>/g, '');
   html = html.replace(/\n\s*<p class="more-posts">[\s\S]*?<\/p>/, '');
   html = html.replace(/<h2 class="list-head">[\s\S]*?<\/h2>/, 'ARCHIVEHEAD');

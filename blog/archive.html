@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="apple-itunes-app" content="app-id=6760611613">
   <title>The PINtPRESS archive</title>
-  <meta name="description" content="Long-form writing from the PINtPOINT team: local beer-mile guides, beer-recommender criticism, product thinking, and occasional historical rabbit holes." />
+  <meta name="description" content="Reporting on pubs, beer history, and what&rsquo;s actually on the bar, from the team behind PINtPOINT. Independent and unsponsored." />
   <link rel="icon" type="image/png" href="../favicon.png" />
   <link rel="canonical" href="https://pintpoint.co.uk/blog/archive.html" />
   <link rel="alternate" type="application/rss+xml" title="PINtPRESS" href="https://pintpoint.co.uk/blog/feed.xml" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pintpoint.co.uk/blog/archive.html" />
   <meta property="og:title" content="PINtPRESS" />
-  <meta property="og:description" content="Long-form writing from PINtPOINT: beer-mile guides, product thinking, occasional rabbit holes." />
+  <meta property="og:description" content="Reporting on pubs, beer history, and what&rsquo;s actually on the bar, from the team behind PINtPOINT. Independent and unsponsored." />
   <meta property="og:image" content="https://pintpoint.co.uk/share-card.jpg" />
   <meta property="og:image:alt" content="PINtPOINT share card: the wordmark PINtPOINT in mint green on a dark radar sweep, with range rings, bearing numbers and a lit arc." />
   <meta property="fb:app_id" content="1892965231402903" />
@@ -26,7 +26,7 @@
     "@context": "https://schema.org",
     "@type": "Blog",
     "name": "PINtPRESS",
-    "description": "Long-form writing from the PINtPOINT team on beer, pubs, and the tools we build.",
+    "description": "Reporting on pubs, beer history, and what's actually on the bar, from the team behind PINtPOINT. Independent and unsponsored.",
     "url": "https://pintpoint.co.uk/blog/",
     "publisher": { "@id": "https://pintpoint.co.uk/#organization" },
     "blogPost": [
@@ -131,8 +131,12 @@
     h1.masthead img { width: 100%; max-width: 140px; height: auto; }
     .subtitle { font-family: var(--serif); font-size: 1.15rem; font-style: italic; color: var(--ink-soft); text-align: center; margin: 0 0 14px; }
     p.lede { font-family: var(--sans); font-size: .95rem; color: var(--muted); line-height: 1.65; margin: 0 auto 22px; text-align: center; max-width: 54ch; }
-    .rss-link { margin: 4px 0 30px; font-family: var(--sans); font-size: .85rem; text-align: center; }
-    .start-here { margin: -22px 0 10px; font-family: var(--sans); font-size: .85rem; text-align: center; color: var(--muted); }
+    /* Links here are underlined, not just coloured: colour alone must never
+       be the only thing marking a link. --muted on --paper is 5.01:1. */
+    .blog-links { margin: 0 0 24px; font-family: var(--sans); font-size: .85rem; text-align: center; color: var(--muted); }
+    .blog-links a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+    .blog-links a:hover, .blog-links a:focus-visible { color: var(--ink); }
+    .blog-links .sep { margin: 0 .55em; }
 
     /* Covers shrink as the shelf goes back: one at four columns, four at two,
        the rest at one. Eight columns keeps those spans whole. height:auto
