@@ -1,6 +1,6 @@
 {
  "generated_at": "2026-12-23",
- "count": 1712,
+ "count": 1711,
  "venues": [
   {
    "slug": "the-queens-arms-edinburgh",
@@ -4344,14 +4344,6 @@
    "city": "서울특별시",
    "country_code": "KR",
    "country_name": "South Korea",
-   "kind": "live"
-  },
-  {
-   "slug": "amber-land-taproom",
-   "name": "Amber Land 微風松高店-Taproom酒吧",
-   "city": "信義",
-   "country_code": "TW",
-   "country_name": "Taiwan",
    "kind": "live"
   },
   {
