@@ -37,7 +37,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Troubled Pub Mode \u2014 Spotting Pubs Under Financial Pressure",
-    "description": "Troubled Pub Mode uses FPI (Financial Pressure Index) data from ismypubfucked.com to highlight pubs in England and Wales under financial pressure. Amber and red blips show venues at risk so you can visit them while you still can.",
+    "description": "Troubled Pub Mode uses the Financial Pressure Index, built from Valuation Office Agency rating list data, to highlight pubs in England and Wales under financial pressure. Amber and red blips show venues at risk so you can visit them while you still can.",
     "author": { "@id": "https://pintpoint.co.uk/#organization" },
     "publisher": { "@id": "https://pintpoint.co.uk/#organization" },
     "datePublished": "2026-04-13",
@@ -48,13 +48,12 @@
     "citation": [
       {
         "@type": "CreativeWork",
-        "name": "Is My Pub Fucked",
-        "url": "https://ismypubfucked.com",
-        "description": "Original source of the FPI (Financial Pressure Index) dataset — a pub-by-pub indicator of financial pressure derived from Valuation Office Agency rating-list data for England and Wales. Created by @bjhguerin."
+        "name": "Valuation Office Agency rating list",
+        "description": "The rateable values the Financial Pressure Index is derived from, for England and Wales. The index itself was built by @bjhguerin."
       }
     ],
     "isPartOf": { "@id": "https://pintpoint.co.uk/#website" },
-    "keywords": "Troubled Pub Mode, FPI, Financial Pressure Index, ismypubfucked, at-risk pubs, pub closures, VOA rating list, England Wales pubs, support your local, pubs under pressure, pub rescue"
+    "keywords": "Troubled Pub Mode, FPI, Financial Pressure Index, at-risk pubs, pub closures, VOA rating list, England Wales pubs, support your local, pubs under pressure, pub rescue"
   }
   </script>
   <script type="application/ld+json">
@@ -70,7 +69,7 @@
       {
         "@type": "Question",
         "name": "What is the FPI?",
-        "acceptedAnswer": { "@type": "Answer", "text": "The Financial Pressure Index (FPI) is a score derived from Valuation Office Agency (VOA) rating list data by ismypubfucked.com. It estimates the financial pressure a licensed venue is operating under, based on rateable value, tenure, and trading context. A higher FPI score indicates more financial stress." }
+        "acceptedAnswer": { "@type": "Answer", "text": "The Financial Pressure Index (FPI) is a score derived from Valuation Office Agency (VOA) rating list data, built by @bjhguerin. It measures how far a licensed venue’s rateable value has moved between the 2023 baseline and the 2026 draft list. A higher score means more cost pressure. It is a measure of rates pressure, not a prediction of closure." }
       },
       {
         "@type": "Question",
@@ -229,23 +228,23 @@
     <div class="scale-grid">
       <div class="scale-item">
         <div class="scale-dot" style="background: #27ae60;"></div>
-        <div class="scale-label"><strong style="color:#27ae60">Fine</strong><span>FPI 0–9 · Rates stable</span></div>
+        <div class="scale-label"><strong style="color:#27ae60">Fine</strong><span>FPI 0–10 · Rates flat or falling</span></div>
       </div>
       <div class="scale-item">
         <div class="scale-dot" style="background: #d4ac0d;"></div>
-        <div class="scale-label"><strong style="color:#d4ac0d">Feeling It</strong><span>FPI 10–29 · Modest increase</span></div>
+        <div class="scale-label"><strong style="color:#d4ac0d">Feeling it</strong><span>FPI 10–30 · Rates up under 50%</span></div>
       </div>
       <div class="scale-item">
         <div class="scale-dot pulse" style="background: #E8820C;"></div>
-        <div class="scale-label"><strong style="color:#E8820C">Struggling</strong><span>FPI 30–59 · Significant pressure</span></div>
+        <div class="scale-label"><strong style="color:#E8820C">Struggling</strong><span>FPI 30–60 · Rates up 50 to 100%</span></div>
       </div>
       <div class="scale-item">
         <div class="scale-dot pulse" style="background: #FF4D6A;"></div>
-        <div class="scale-label"><strong style="color:#FF4D6A">Fucked</strong><span>FPI 60–89 · At risk of closure</span></div>
+        <div class="scale-label"><strong style="color:#FF4D6A">Under severe pressure</strong><span>FPI 60–90 · Rates roughly doubled or worse</span></div>
       </div>
       <div class="scale-item">
         <div class="scale-dot pulse" style="background: #9B59B6;"></div>
-        <div class="scale-label"><strong style="color:#9B59B6">Absolutely Fucked</strong><span>FPI 90+ · In serious trouble</span></div>
+        <div class="scale-label"><strong style="color:#9B59B6">Critical</strong><span>FPI 90–100 · Extreme pressure</span></div>
       </div>
     </div>
   </div>
@@ -263,7 +262,7 @@
           <div class="venue-name">The Rose &amp; Crown</div>
           <div class="venue-addr">2 The Polygon, Clapham Old Town, SW4</div>
           <div class="venue-row">
-            <div><span class="venue-severity" style="color:#FF4D6A">Fucked</span><br><span class="venue-rates">Rates +180% vs 2023</span></div>
+            <div><span class="venue-severity" style="color:#FF4D6A">Under severe pressure</span><br><span class="venue-rates">Rates +180% vs 2023</span></div>
             <div style="text-align:right"><span class="venue-score">84</span><span class="venue-score-label">/100</span></div>
           </div>
         </div>
@@ -277,7 +276,7 @@
           <div class="venue-name">Crown &amp; Shuttle</div>
           <div class="venue-addr">226 Shoreditch High St, E1</div>
           <div class="venue-row">
-            <div><span class="venue-severity" style="color:#FF4D6A">Fucked</span><br><span class="venue-rates">Rates +158% vs 2023</span></div>
+            <div><span class="venue-severity" style="color:#FF4D6A">Under severe pressure</span><br><span class="venue-rates">Rates +158% vs 2023</span></div>
             <div style="text-align:right"><span class="venue-score">77</span><span class="venue-score-label">/100</span></div>
           </div>
         </div>
@@ -311,7 +310,7 @@
         </div>
       </div>
     </div>
-    <p class="attr">FPI data: <a href="https://ismypubfucked.com" target="_blank">ismypubfucked.com</a> by @bjhguerin · VOA rating list data</p>
+    <p class="attr">Financial Pressure Index by @bjhguerin · Valuation Office Agency rating list data</p>
   </div>
 
   <hr class="divider">
@@ -370,7 +369,7 @@
 
   <div class="further-reading">
     <div class="label">Further reading</div>
-    <p>The FPI dataset originates with <a href="https://ismypubfucked.com" target="_blank" rel="noopener">Is My Pub Fucked</a> — an independent project by <a href="https://x.com/bjhguerin" target="_blank" rel="noopener">@bjhguerin</a> that calculates a Financial Pressure Index for every licensed venue in England and Wales from VOA rating-list data. Troubled Pub Mode is PINtPOINT's way of surfacing that signal on the radar, pub-by-pub, in-context.</p>
+    <p>The Financial Pressure Index is an independent project by <a href="https://x.com/bjhguerin" target="_blank" rel="noopener">@bjhguerin</a>, which calculates a score for every licensed venue in England and Wales from Valuation Office Agency rating list data. Troubled Pub Mode is PINtPOINT's way of surfacing that signal on the radar, pub-by-pub, in-context.</p>
     <p>If you want the full tabular breakdown — rateable-value deltas, tenure data, trading context — go to the source. If you want to act on it at the door, Troubled Pub Mode is the spatial layer.</p>
   </div>
 

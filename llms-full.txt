@@ -48,9 +48,9 @@ In one paragraph
 What is PINtPOINT?
 
 PINtPOINT is a beer-first pub discovery app that shows you what is actually on tap before you arrive. A live radar ranks nearby venues by what they are pouring right now, filterable by beer style, so every suggestion is already relevant to the kind of pint you want next. Less bimble, more pint. Currently tracking
-8,900+ venues across
+9,000+ venues across
 82 countries, with
-36,000+ beers matched to tap lists.
+36,600+ beers matched to tap lists.
 
 Most beer apps help you remember what you drank. PINtPOINT helps you decide what to drink next.
 
@@ -90,7 +90,7 @@ Filter by what you actually drink — West Coast IPA, Bitter, Hazy Pale — so e
 
 Ghost Pubs
 
-847 pubs that called last orders for good, many with the photograph and the story of what happened. Build a crawl from the 1983 CAMRA guide and walk what's left.
+861 pubs that called last orders for good, many with the photograph and the story of what happened. Build a crawl from the 1983 CAMRA guide and walk what's left.
 
 🗺️
 
@@ -116,11 +116,11 @@ Coverage
 
 Europe Barcelona, Berlin, London, Prague
 
-7,200+ venues · 26,200+ beers
+7,300+ venues · 26,600+ beers
 
 North America Nashville, New York, San Diego
 
-800+ venues · 7,700+ beers
+800+ venues · 7,800+ beers
 
 Oceania Christchurch, Melbourne
 
@@ -130,7 +130,7 @@ Asia Singapore, Tokyo
 
 300+ venues · 900+ beers
 
-36,000+ Beers · 8,900+ Venues · 82 Countries and growing
+36,600+ Beers · 9,000+ Venues · 82 Countries and growing
 
 Browse recent venues →
 
@@ -166,7 +166,7 @@ Source: https://pintpoint.co.uk/about-pintpoint.html
 
 The History and Origin of PINtPOINT
 
-PINtPOINT is a beer-first pub discovery app that helps you find pubs by live tap lists, beer style, and location. It runs on iPhone and Android, covers 8,900+ venues across 82 countries, and is built and operated by a small UK team under the PINtPOINT name.
+PINtPOINT is a beer-first pub discovery app that helps you find pubs by live tap lists, beer style, and location. It runs on iPhone and Android, covers 9,000+ venues across 82 countries, and is built and operated by a small UK team under the PINtPOINT name.
 
 A craft beer radar.
 Built to answer one question: where should I go?
@@ -181,7 +181,7 @@ It was built to answer that question with real data, live accuracy, and a radar 
 
 What PINtPOINT is
 
-PINtPOINT is an independent craft beer discovery platform. It specialises in live tap list data and radar navigation — tracking 8,900+ venues across 82 countries.
+PINtPOINT is an independent craft beer discovery platform. It specialises in live tap list data and radar navigation — tracking 9,000+ venues across 82 countries.
 
 Core features include:
 
@@ -795,17 +795,17 @@ Troubled Pubs
 
 ›
 
-Some pubs need your support before it's too late. PINtPOINT uses FPI (Financial Pressure Index) data from ismypubfucked.com to highlight venues under financial strain — from "Feeling It" to "Absolutely F**ked". Visit them while you still can.
+Some pubs need your support before it’s too late. PINtPOINT carries a Financial Pressure Index, built by @bjhguerin from Valuation Office Agency rating list data. It measures how far a pub’s rateable value has moved between the 2023 baseline and the 2026 draft list, which is a measure of cost pressure rather than a prediction of closure. Visit them while you still can.
 
 Fine — rates flat
 
-Feeling It — FPI 1–29
+Feeling it — FPI 1–29
 
 Struggling — FPI 30–59
 
-F**ked — FPI 60–99
+Under severe pressure — FPI 60–99
 
-Absolutely F**ked — FPI 100+
+Critical — FPI 100+
 
 At Risk of Closure
 
@@ -813,7 +813,7 @@ The Rose and Crown
 
 2 The Polygon, Clapham Old Town, SW4
 
-F**ked Rates +180.0% vs 2023
+Under severe pressure Rates +180.0% vs 2023
 
 84 /100 FPI
 
@@ -823,7 +823,7 @@ Crown & Shuttle
 
 226 Shoreditch High St, E1
 
-F**ked Rates +158.0% vs 2023
+Under severe pressure Rates +158.0% vs 2023
 
 77 /100 FPI
 
@@ -857,7 +857,7 @@ Tap an amber blip — the compass needle turns amber and a flickering warning ap
 
 📊 Venue FPI Card
 
-Every troubled pub page shows FPI score, severity label, and rate change vs 2023 — credited to ismypubfucked.com · VOA data.
+Every troubled pub page shows its FPI score, its band and the rate change against 2023, over Valuation Office Agency rating list data.
 
 🕯️ Full Troubled Pubs story →
 
@@ -993,7 +993,7 @@ Is PINtPOINT available on Android?
 The app runs on iPhone via the App Store, and on Android as a direct sideload download from pintpoint.co.uk/download. Both platforms run on the same £3.99/year subscription with a 7-day free trial.
 
 What cities does PINtPOINT cover?
-The radar covers 8,900+ venues across 82 countries. Whether you're hitting the taprooms of Brooklyn, scouting the bars of Barcelona, or looking for a real ale in Bristol, the data is the same everywhere. Ghost Hunter focuses on London. Troubled Pub Mode covers England and Wales using VOA rating list data.
+The radar covers 9,000+ venues across 82 countries. Whether you're hitting the taprooms of Brooklyn, scouting the bars of Barcelona, or looking for a real ale in Bristol, the data is the same everywhere. Ghost Hunter focuses on London. Troubled Pub Mode covers England and Wales using VOA rating list data.
 
 Can I hide pubs I don't want to see?
 Yes. If a venue isn't relevant to you, mark it as BARRED. It will still appear in the Venues list with a BARRED stamp, but it will be hidden from the radar and excluded from crawls. Use Favourites for pubs you want more of, and BARRED for the ones you want less of.
@@ -1012,7 +1012,7 @@ The rest of this page is the practical breakdown: what to use, what to check, an
 
 The short answer
 
-Use a beer-first pub finder, check what is on tap, and decide before you leave the house. PINtPOINT is built around that loop: live tap lists from 8,900+ venues across 82 countries, a radar that ranks pubs by the beer they are pouring now, and beer-style filters.
+Use a beer-first pub finder, check what is on tap, and decide before you leave the house. PINtPOINT is built around that loop: live tap lists from 9,000+ venues across 82 countries, a radar that ranks pubs by the beer they are pouring now, and beer-style filters.
 
 Download PINtPOINT on iOS
 
@@ -1066,7 +1066,7 @@ Many drinkers use more than one. Here is what each one does.
 
 PINtPOINT
 
-Beer-first pub discovery: a radar of nearby pubs ranked by what they are pouring, beer-style filters, Create-a-Crawl, Beer Alerts and PINtDEXTER recommendations, across 8,900+ venues in 82 countries. Tap lists are built from each venue’s Untappd activity and from beers people log themselves, and a beer counts as on tap if it has been seen in the last seven days. Seven-day free trial, then £3.99 a year. See how it compares with Untappd and Real Ale Finder.
+Beer-first pub discovery: a radar of nearby pubs ranked by what they are pouring, beer-style filters, Create-a-Crawl, Beer Alerts and PINtDEXTER recommendations, across 9,000+ venues in 82 countries. Tap lists are built from each venue’s Untappd activity and from beers people log themselves, and a beer counts as on tap if it has been seen in the last seven days. Seven-day free trial, then £3.99 a year. See how it compares with Untappd and Real Ale Finder.
 
 Untappd
 
@@ -1138,7 +1138,7 @@ Why don't standard map apps work well for finding beer?
 Map apps rank venues by distance, popularity and review count, which say nothing about what is on tap today. A beer-first tool ranks by what is pouring and by how well it matches the styles you have told it you like.
 
 How do I find beer near me abroad?
-PINtPOINT currently tracks over 8,900 venues across 82 countries, from London to Tokyo and Melbourne to Oslo, with the same tap list and radar view everywhere. Untappd’s global footprint is also strong for check-in data. Pairing the two works well when you do not know the city.
+PINtPOINT currently tracks over 9,000 venues across 82 countries, from London to Tokyo and Melbourne to Oslo, with the same tap list and radar view everywhere. Untappd’s global footprint is also strong for check-in data. Pairing the two works well when you do not know the city.
 
 Related reading
 
@@ -1181,7 +1181,7 @@ Use Real Ale Finder if cask is the only thing you drink and the UK is the only p
 
 Who should use PINtPOINT
 
-Use PINtPOINT if your drinking is broader than cask alone or if you sometimes drink outside the UK. It covers cask alongside keg, craft, lager, sour, and stout, with live tap lists across 8,900+ venues in 82 countries, a radar that ranks pubs by what's actually pouring, filters by style, and Create-a-Crawl for planned sessions. Same utility at home and abroad.
+Use PINtPOINT if your drinking is broader than cask alone or if you sometimes drink outside the UK. It covers cask alongside keg, craft, lager, sour, and stout, with live tap lists across 9,000+ venues in 82 countries, a radar that ranks pubs by what's actually pouring, filters by style, and Create-a-Crawl for planned sessions. Same utility at home and abroad.
 
 Where Real Ale Finder is better
 
@@ -1233,7 +1233,7 @@ International Coverage
 
 UK only
 
-82 countries, 8,900+ venues
+82 countries, 9,000+ venues
 
 Live Tap List Data
 
@@ -1309,7 +1309,7 @@ Is Real Ale Finder better than PINtPOINT?
 For UK cask-only drinking, Real Ale Finder is a tight, purpose-built tool. For anyone who also drinks craft keg, lager, sours, or international beer — or who travels abroad — PINtPOINT is more useful because it covers the full tap list and works globally.
 
 Does PINtPOINT work outside the UK?
-Yes. PINtPOINT currently tracks 8,900+ venues across 82 countries, with the same live radar and tap list view in Tokyo, Oslo, Barcelona or Brooklyn as in London. Real Ale Finder is UK-only by design.
+Yes. PINtPOINT currently tracks 9,000+ venues across 82 countries, with the same live radar and tap list view in Tokyo, Oslo, Barcelona or Brooklyn as in London. Real Ale Finder is UK-only by design.
 
 Can I find cask beer on PINtPOINT?
 Yes. Where a venue publishes its cask handpulls, they appear in the tap list alongside keg and packaged beer. The app doesn't filter out cask — it treats it as one style category among many.
@@ -1458,15 +1458,15 @@ PINtPOINT highlights pubs under financial pressure using real business rates dat
 
 The FPI Scale — Financial Pressure Index
 
-Fine FPI 0–9 · Rates stable
+Fine FPI 0–10 · Rates flat or falling
 
-Feeling It FPI 10–29 · Modest increase
+Feeling it FPI 10–30 · Rates up under 50%
 
-Struggling FPI 30–59 · Significant pressure
+Struggling FPI 30–60 · Rates up 50 to 100%
 
-Fucked FPI 60–89 · At risk of closure
+Under severe pressure FPI 60–90 · Rates roughly doubled or worse
 
-Absolutely Fucked FPI 90+ · In serious trouble
+Critical FPI 90–100 · Extreme pressure
 
 Real London Pubs Under Pressure
 
@@ -1476,7 +1476,7 @@ The Rose & Crown
 
 2 The Polygon, Clapham Old Town, SW4
 
-Fucked
+Under severe pressure
 Rates +180% vs 2023
 
 84 /100
@@ -1487,7 +1487,7 @@ Crown & Shuttle
 
 226 Shoreditch High St, E1
 
-Fucked
+Under severe pressure
 Rates +158% vs 2023
 
 77 /100
@@ -1514,7 +1514,7 @@ Rates +71% vs 2023
 
 42 /100
 
-FPI data: ismypubfucked.com by @bjhguerin · VOA rating list data
+Financial Pressure Index by @bjhguerin · Valuation Office Agency rating list data
 
 How it works in PINtPOINT
 
@@ -1574,7 +1574,7 @@ VOA-sourced data
 
 Further reading
 
-The FPI dataset originates with Is My Pub Fucked — an independent project by @bjhguerin that calculates a Financial Pressure Index for every licensed venue in England and Wales from VOA rating-list data. Troubled Pub Mode is PINtPOINT's way of surfacing that signal on the radar, pub-by-pub, in-context.
+The Financial Pressure Index is an independent project by @bjhguerin, which calculates a score for every licensed venue in England and Wales from Valuation Office Agency rating list data. Troubled Pub Mode is PINtPOINT's way of surfacing that signal on the radar, pub-by-pub, in-context.
 
 If you want the full tabular breakdown — rateable-value deltas, tenure data, trading context — go to the source. If you want to act on it at the door, Troubled Pub Mode is the spatial layer.
 
@@ -1673,11 +1673,11 @@ Source: https://pintpoint.co.uk/pubs/
 
 Every venue with beer on the board
 
-PINtPOINT holds 8,988 open venues across 82 countries, and every one of them has a page. Listed below are the 1,686 with beer logged on them in the last month, grouped by town and newest first. Pubs marked closed have a page for what was there.
+PINtPOINT holds 9,051 open venues across 82 countries, and every one of them has a page. Listed below are the 1,711 with beer logged on them in the last month, grouped by town and newest first. Pubs marked closed have a page for what was there.
 
-United Kingdom 1,286
+United Kingdom 1,309
 
-London 895
+London 916
 
 - 57closed
 
@@ -1693,7 +1693,7 @@ London 895
 
 - Adam & Eveclosed
 
-- Admiral Duncan
+- The Admiralty
 
 - The Albatross Pub
 
@@ -1731,7 +1731,7 @@ London 895
 
 - Arch Oneclosed
 
-- The Artillery Arms
+- Argyll Arms
 
 - The Artisan Of Clerkenwellclosed
 
@@ -1746,8 +1746,6 @@ London 895
 - The Astronomer
 
 - The Aubergineclosed
-
-- The Audley
 
 - Backstageclosed
 
@@ -1806,6 +1804,8 @@ London 895
 - Be at Oneclosed
 
 - Beaconsfield Armsclosed
+
+- The Bear and Staff
 
 - Beaufoy Barclosed
 
@@ -2095,8 +2095,6 @@ London 895
 
 - Coach and Horsesclosed
 
-- Coach House At The George
-
 - Coatesclosed
 
 - Coates, Cowcross Streetclosed
@@ -2150,6 +2148,8 @@ London 895
 - Cross Keysclosed
 
 - Crosse Keys
+
+- The Crown
 
 - The Crown
 
@@ -2371,9 +2371,15 @@ London 895
 
 - The Gableclosed
 
+- The Ganton Arms
+
 - The Garden Gate
 
 - Gardeners' Armsclosed
+
+- Garrick Arms
+
+- The George
 
 - Georgeclosed
 
@@ -2399,6 +2405,10 @@ London 895
 
 - Golden Lion
 
+- The Golden Lion
+
+- Golden Lionclosed
+
 - Golden Lionclosed
 
 - The Goldengrove - JD Wetherspoon
@@ -2410,6 +2420,8 @@ London 895
 - The Grange Pub
 
 - Grange Tavernclosed
+
+- Grapesclosed
 
 - Grapesclosed
 
@@ -2454,6 +2466,8 @@ London 895
 - Hackney Brewery & High Hill Taproomclosed
 
 - Hackney Tapclosed
+
+- Halfway 2 Heaven
 
 - Haloclosed
 
@@ -2513,8 +2527,6 @@ London 895
 
 - Hoop & Grapes
 
-- Hoop & Grapes
-
 - Hop Kingdomclosed
 
 - Horn Tavernclosed
@@ -2537,6 +2549,8 @@ London 895
 
 - Imbibeclosed
 
+- The Imperial
+
 - Inn of Courtclosed
 
 - Intrepid Foxclosed
@@ -2546,8 +2560,6 @@ London 895
 - The Iron Duke
 
 - It Ain't Much If It Ain't Dutch Taproom
-
-- The Ivy House
 
 - J Barclosed
 
@@ -2603,7 +2615,11 @@ London 895
 
 - Kings Armsclosed
 
+- Kings Armsclosed
+
 - Kings Arms London
+
+- Kings Headclosed
 
 - Kings Headclosed
 
@@ -2703,11 +2719,15 @@ London 895
 
 - Manor Tavernclosed
 
+- Maple Leaf
+
 - Mar Azulclosed
 
 - Market Porter
 
 - Markham Armsclosed
+
+- Marlborough Head
 
 - The Marquis Cornwallis
 
@@ -2784,6 +2804,8 @@ London 895
 - Narrow Boatclosed
 
 - Nell of Old Drury
+
+- The Nellie Dean
 
 - Neoclosed
 
@@ -2877,6 +2899,8 @@ London 895
 
 - Piccadillyclosed
 
+- Piccadilly Hall (Wetherspoon)
+
 - Pickwicksclosed
 
 - The Pig and Butcher
@@ -2908,6 +2932,8 @@ London 895
 - Pope's Head Tavernclosed
 
 - Poppinjayclosed
+
+- The Porcupine
 
 - Porters Lodgeclosed
 
@@ -2944,6 +2970,8 @@ London 895
 - Prince William Henryclosed
 
 - Prince's Headclosed
+
+- Prince's Tavernclosed
 
 - Princess of Prussia
 
@@ -3047,6 +3075,8 @@ London 895
 
 - Rossetticlosed
 
+- The Round House, Covent Garden
+
 - The Round Table
 
 - Roxyclosed
@@ -3079,7 +3109,7 @@ London 895
 
 - The Saintclosed
 
-- SALT Deptford
+- The Salisbury
 
 - Samson's Castleclosed
 
@@ -3106,6 +3136,8 @@ London 895
 - Shadesclosed
 
 - The Shakespeare
+
+- Shakespeare's Head
 
 - Shaws Booksellers
 
@@ -3173,6 +3205,8 @@ London 895
 
 - Spatzclosed
 
+- The Spice of Life
+
 - Sports Academyclosed
 
 - Sportsmanclosed
@@ -3226,6 +3260,8 @@ London 895
 - Stone Mini Market
 
 - Stormbird
+
+- The Stranded
 
 - Suchardclosed
 
@@ -3285,6 +3321,8 @@ London 895
 
 - Three Greyhounds
 
+- The Three Lanterns
+
 - Three Tuns
 
 - Three Tunsclosed
@@ -3319,9 +3357,13 @@ London 895
 
 - Turnmillsclosed
 
+- Two Brewers
+
 - Two Brewersclosed
 
 - Two Chairmenclosed
+
+- Two Shipsclosed
 
 - Udder Placeclosed
 
@@ -3369,11 +3411,11 @@ London 895
 
 - Waterloo Bar and Kitchenclosed
 
+- Waxy's Little Sister
+
 - We are Barclosed
 
 - Weavers Armsclosed
-
-- Well & Bucket
 
 - Werewolf Beer Ltd
 
@@ -3541,7 +3583,7 @@ Chelmsford 35
 
 - Yates'sclosed
 
-Edinburgh 16
+Edinburgh 15
 
 - Albanach
 
@@ -3573,11 +3615,7 @@ Edinburgh 16
 
 - Salt Horse
 
-- The Voodoo Rooms
-
-Manchester 16
-
-- Balance Taproom
+Manchester 15
 
 - Café Beermoth
 
@@ -3609,6 +3647,32 @@ Manchester 16
 
 - Unit 9 Cloudwater Taproom
 
+Bristol 12
+
+- The Apple
+
+- Bristol Beer Factory - Tap Room
+
+- The Christmas Steps
+
+- The Commercial Rooms
+
+- The Cornubia
+
+- The Famous Royal Navy Volunteer
+
+- The Good Measure
+
+- Hole In The Wall Bristol
+
+- The Orchard Inn
+
+- The Pump House
+
+- Sidney & Eden Portishead
+
+- The Spotted Cow
+
 Portsmouth 9
 
 - The Brewers Tap
@@ -3629,26 +3693,6 @@ Portsmouth 9
 
 - The Spice Island Inn
 
-Romford 9
-
-- The Bearclosed
-
-- The Bow & Arrowclosed
-
-- The Duckwood Innclosed
-
-- Gidea Park Micropub
-
-- Golden Lion
-
-- The Moon and Stars - JD Wetherspoon
-
-- The Ploughclosed
-
-- The Pompadoursclosed
-
-- William the Conquerorclosed
-
 Newcastle upon Tyne 8
 
 - The Beehive
@@ -3667,39 +3711,23 @@ Newcastle upon Tyne 8
 
 - The Wobbly Duck
 
-Sheffield 8
+Romford 8
 
-- The Bessemer
+- The Bearclosed
 
-- Dog & Partridge
+- The Bow & Arrowclosed
 
-- The Fat Cat
+- The Duckwood Innclosed
 
-- Kapital
+- Gidea Park Micropub
 
-- The Old Shoe
+- The Moon and Stars - JD Wetherspoon
 
-- The Roebuck Tavern
+- The Ploughclosed
 
-- Sheffield Tap
+- The Pompadoursclosed
 
-- Triple Point Brewing
-
-Bristol 7
-
-- The Apple
-
-- The Christmas Steps
-
-- The Commercial Rooms
-
-- The Cornubia
-
-- The Famous Royal Navy Volunteer
-
-- The Good Measure
-
-- Sidney & Eden Portishead
+- William the Conquerorclosed
 
 Chester 7
 
@@ -3717,7 +3745,23 @@ Chester 7
 
 - The Old Harkers Arms
 
-Inverness 7
+Sheffield 7
+
+- Dog & Partridge
+
+- The Fat Cat
+
+- Kapital
+
+- The Old Shoe
+
+- The Roebuck Tavern
+
+- Sheffield Tap
+
+- Triple Point Brewing
+
+Inverness 6
 
 - Black Isle Bar & Rooms
 
@@ -3728,8 +3772,6 @@ Inverness 7
 - Hootananny
 
 - MacGregor's
-
-- Platform 8
 
 - Scotch & Rye
 
@@ -3760,6 +3802,18 @@ Swindon 6
 - The Sir Daniel Arms
 
 - The Tuppenny
+
+Bath 5
+
+- The Bath Cider House
+
+- The Black Fox
+
+- The Botanist Bath
+
+- The Grapes
+
+- The Huntsman, Bath
 
 Birmingham 5
 
@@ -3835,22 +3889,6 @@ Amersham 3
 
 - The Wellers Entire
 
-Bath 3
-
-- The Black Fox
-
-- The Grapes
-
-- The Huntsman, Bath
-
-Brecon 3
-
-- The Brecon Tap
-
-- Hop In Beer and Gin House
-
-- Royal Oak
-
 Gravesend 3
 
 - The Compass Alehouse
@@ -3858,6 +3896,14 @@ Gravesend 3
 - Crown & Thistleclosed
 
 - The Robert Pocock - JD Wetherspoon
+
+Hereford 3
+
+- The Barrels
+
+- Hereford Beer House
+
+- Imperial Inn Hereford
 
 Ilkley 3
 
@@ -3867,6 +3913,14 @@ Ilkley 3
 
 - The Ilkley Tap
 
+Ipswich 3
+
+- Arcade Street Tavern
+
+- The Bildeston Crown
+
+- Dove Street Inn
+
 Liverpool 3
 
 - The Dead Crafty Beer Company
@@ -3874,14 +3928,6 @@ Liverpool 3
 - Lanigans Irish Bar
 
 - Pogue Mahone
-
-Scarborough 3
-
-- The Craft Bar
-
-- North Riding Brew Pub
-
-- Scholar's Bar
 
 Southampton 3
 
@@ -3939,6 +3985,12 @@ Bournemouth 2
 
 - Dancing Duck
 
+Brecon 2
+
+- The Brecon Tap
+
+- Hop In Beer and Gin House
+
 Brigg 2
 
 - The Hop Inn - Brigg
@@ -3950,12 +4002,6 @@ Cheltenham 2
 - The Strand
 
 - The Vine
-
-Chesterfield 2
-
-- The Portland Hotel
-
-- Ye Royal Oak
 
 Daventry 2
 
@@ -3981,12 +4027,6 @@ Fort William 2
 
 - Black Isle Bar
 
-Gosport 2
-
-- The Junction Tavern
-
-- The Powder Monkey
-
 Hope Valley 2
 
 - The Old Nags Head
@@ -3998,12 +4038,6 @@ Huddersfield 2
 - The Grove
 
 - The Sportsman
-
-Ipswich 2
-
-- Arcade Street Tavern
-
-- Dove Street Inn
 
 Lewes 2
 
@@ -4065,6 +4099,12 @@ Rochdale 2
 
 - Twisted Mule Brewery and Tap House
 
+Scarborough 2
+
+- The Craft Bar
+
+- Scholar's Bar
+
 Shipley 2
 
 - The Beehive
@@ -4101,17 +4141,17 @@ Stockport 2
 
 - The White Lion Coaching House
 
+Stowmarket 2
+
+- Fred's Bar and Vinyl
+
+- The Gladstone Arms
+
 Uxbridge 2
 
 - The Good Yarn
 
 - Miller's Tap, Uxbridgeclosed
-
-Wantage 2
-
-- The Kings Arms
-
-- The Shoulder
 
 Warwick 2
 
@@ -4221,9 +4261,9 @@ Burford 1
 
 - The Golden Pheasant Inn
 
-Burnsall 1
+Bury Saint Edmunds 1
 
-- The Red Lion Hotel & Manor House
+- The Dove
 
 Bury St Edmunds 1
 
@@ -4257,6 +4297,10 @@ Caversham 1
 
 - The Fox and Hounds Beer House
 
+Chesterfield 1
+
+- The Portland Hotel
+
 Chinley 1
 
 - The Old Hall Inn
@@ -4272,10 +4316,6 @@ Chipping Sodbury 1
 Chobham 1
 
 - The White Hart
-
-Crawley 1
-
-- The Jubilee Oak
 
 Crewe 1
 
@@ -4308,6 +4348,10 @@ Danbury 1
 Dedham 1
 
 - The Sun Inn
+
+Diss 1
+
+- Ampersand Brew Tap
 
 Dunfermline 1
 
@@ -4345,6 +4389,10 @@ Godalming 1
 
 - The Antelope
 
+Gosport 1
+
+- The Powder Monkey
+
 Great Baddow 1
 
 - Chelmsford Brewing Company
@@ -4377,10 +4425,6 @@ Hastings 1
 
 - Brewing Brothers At Source Park
 
-Heathfield 1
-
-- Gun Brewery & Taproom
-
 Hemel Hempstead 1
 
 - The Hop Tap
@@ -4388,10 +4432,6 @@ Hemel Hempstead 1
 Henley-in-Arden 1
 
 - Henley Mile Brewery & Tap Room
-
-Hereford 1
-
-- The Barrels
 
 Hertford 1
 
@@ -4481,6 +4521,10 @@ Llanon 1
 
 - Rhos yr Hafod Inn
 
+Lydney 1
+
+- The Forest Brewery
+
 Maidenhead 1
 
 - Moogbrew
@@ -4501,10 +4545,6 @@ Newton-le-Willows 1
 
 - The Firkin
 
-Nottingham 1
-
-- Neon Raptor Brewing Co.
-
 Oswestry 1
 
 - The Bailey Head
@@ -4520,6 +4560,10 @@ Park St Maidenhead 1
 Poole 1
 
 - The Barking Cat Ale House
+
+Ross-on-Wye 1
+
+- The Mail Rooms
 
 Runcorn 1
 
@@ -4604,6 +4648,10 @@ Tunbridge Wells 1
 Wallasey 1
 
 - Hawkwinds & Jokerman Micro Pub
+
+Wantage 1
+
+- The Shoulder
 
 Warrington 1
 
@@ -4909,7 +4957,7 @@ Weymouth 1
 
 - Union Brewhouse
 
-Australia 37
+Australia 36
 
 Melbourne 6
 
@@ -4932,14 +4980,6 @@ Adelaide 3
 - The Golden Wattle
 
 - the little PUB
-
-Surfers Paradise 3
-
-- Fig 'N' Fox
-
-- House of Brews
-
-- Surfers Paradise Beergarden
 
 Brisbane 2
 
@@ -4964,6 +5004,12 @@ Southbank 2
 - Belgian Beer Cafe Melbourne
 
 - Hopscotch
+
+Surfers Paradise 2
+
+- Fig 'N' Fox
+
+- House of Brews
 
 Albany Creek 1
 
@@ -5129,7 +5175,7 @@ Wijk bij Duurstede 1
 
 - Cafe Pub de MalleMolen
 
-New Zealand 28
+New Zealand 27
 
 Auckland 17
 
@@ -5167,15 +5213,13 @@ Auckland 17
 
 - Urbanaut
 
-Christchurch 6
+Christchurch 5
 
 - Canterbury Brewers Collective
 
 - Cassels & Sons Brewery
 
 - The Church Pub
-
-- The Little Fiddle
 
 - Moon Under Water
 
@@ -5589,26 +5633,6 @@ Lillehammer 1
 
 - Heim Lillehammer
 
-Romania 7
-
-București 4
-
-- Delta House - Craft Beer Taproom
-
-- Hop Hooligans Taproom
-
-- Zaganu Romanian Craft Beer Bar
-
-- Zăganu Taproom @Obor
-
-Brașov 3
-
-- Aftăr Stube
-
-- Berăria Mustață
-
-- Brauhaus Czell
-
 Spain 7
 
 Granada 2
@@ -5651,6 +5675,24 @@ Stockholm 7
 
 - Omnipollos hatt
 
+Romania 6
+
+Brașov 3
+
+- Aftăr Stube
+
+- Berăria Mustață
+
+- Brauhaus Czell
+
+București 3
+
+- Hop Hooligans Taproom
+
+- Zaganu Romanian Craft Beer Bar
+
+- Zăganu Taproom @Obor
+
 Hungary 5
 
 Budapest 4
@@ -5666,6 +5708,20 @@ Budapest 4
 Bartók Béla út 32 1
 
 - The Tap Burger & Beer
+
+Austria 4
+
+Wien 3
+
+- 7Stern Bräu
+
+- BeerLovers Craft Beer Store
+
+- Hanf & Hopfen
+
+Salzburg 1
+
+- Murphy's Law Irish Pub
 
 Estonia 4
 
@@ -5809,6 +5865,14 @@ Hamburg 2
 
 - Craft Bier Bar Hamburg
 
+Kazakhstan 2
+
+Almaty 2
+
+- Hoper’s Craft Beer & Grill Bar
+
+- Phantom
+
 Mexico 2
 
 Mexico City 1
@@ -5826,16 +5890,6 @@ Gdańsk 2
 - Labeerynt
 
 - Pułapka Craft Beer & Pizza
-
-Taiwan 2
-
-Taipei 1
-
-- Mikkeller Bar Taipei
-
-信義 1
-
-- Amber Land 微風松高店-Taproom酒吧
 
 Ukraine 2
 
@@ -5888,6 +5942,12 @@ Slovakia 1
 Bratislava 1
 
 - Žil Verne Craft Beer Bar
+
+Taiwan 1
+
+Taipei 1
+
+- Mikkeller Bar Taipei
 
 Vietnam 1
 
