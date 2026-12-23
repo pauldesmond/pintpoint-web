@@ -92,15 +92,21 @@
   </url>
   <url>
     <loc>https://pintpoint.co.uk/blog/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://pintpoint.co.uk/blog/the-harp-stays-sharp.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://pintpoint.co.uk/blog/259-red-dots.html</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://pintpoint.co.uk/blog/black-country-milk.html</loc>
@@ -112,7 +118,7 @@
     <loc>https://pintpoint.co.uk/blog/the-crawl-that-outlived-its-pubs.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://pintpoint.co.uk/blog/where-the-pub-crawl-got-its-name.html</loc>
