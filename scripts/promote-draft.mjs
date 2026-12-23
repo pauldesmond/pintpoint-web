@@ -216,9 +216,19 @@ edit('robots noindex removed', h => h.replace(/\s*<meta name="robots"[^>]*noinde
 edit('favicon path', h => h.replace(/(<link rel="icon"[^>]*href=")\.\.\/\.\.\/(favicon\.png")/, '$1/$2'));
 
 // 3. A canonical still pointing into blog/drafts/ tells Google the real page
-//    lives behind Cloudflare Access.
-edit('canonical de-drafted', h => h.replace(
-  /(<link rel="canonical" href="https:\/\/pintpoint\.co\.uk\/blog\/)drafts\/([^"]*")/, '$1$2'));
+//    lives behind Cloudflare Access. It is never the only one: the Harp draft
+//    (23 December 2026) carried the same URL four times, in the canonical, in
+//    og:url, and in the JSON-LD's url and mainEntityOfPage, and this step only
+//    knew about the first. The script got as far as the leftovers check and
+//    refused, correctly, which is the whole reason that check runs after.
+//    Four of the nine drafts carry the shape, so rewrite every one of them.
+//
+//    Only this slug's own URL moves. A link to ANOTHER draft is a link to a
+//    page behind Access, and de-drafting it would quietly invent a /blog/ URL
+//    that does not exist; the leftovers check below is meant to stop it, and
+//    stripping it is a decision for whoever is publishing.
+edit('self URLs de-drafted', h =>
+  h.split(`${SITE}/blog/drafts/${slug}.html`).join(`${SITE}/blog/${slug}.html`));
 
 // 4. og:url, which the drafts never carry because a draft has no public url.
 edit('og:url added', h => /og:url/.test(h) ? h : h.replace(
