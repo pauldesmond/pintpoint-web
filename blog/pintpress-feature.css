@@ -464,8 +464,45 @@ footer .legal { font-size: 0.68rem; margin-top: 10px; }
   text-transform: uppercase; color: var(--amber-lit);
 }
 .collection-card:hover > .go { color: var(--plate-text); }
+/* A set is one plate holding more than one collection, for a piece that ends
+   with two of them. Two .collection-card stacked repeat the eyebrow and read as
+   two separate offers; the brewery history ends with the pubs beside the sites
+   AND the houses that have gone, which is one offer in two halves. The eyebrow
+   prints once and each half stays its own link. The split between them is a
+   1px rule, so it survives without colour doing the work. */
+.collection-set {
+  display: block; margin: 2.6em -28px; padding: 22px 28px;
+  background: var(--plate-card); color: var(--plate-text);
+  border: 0; border-left: 3px solid var(--amber-lit); border-radius: 0;
+  font-family: var(--sans);
+}
+.collection-set > b {
+  display: block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--plate-muted); margin: 0 0 8px;
+}
+.collection-set-item,
+.collection-set-item:link,
+.collection-set-item:visited {
+  display: block; text-decoration: none; color: var(--plate-text);
+  border-top: 1px solid #4a4337; margin-top: 18px; padding-top: 18px;
+  transition: opacity .15s;
+}
+.collection-set-item:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+.collection-set-item > strong {
+  display: block; font-family: var(--serif); font-size: 1.32rem; font-weight: 600;
+  line-height: 1.25; color: var(--plate-text); margin: 0 0 8px; letter-spacing: -0.2px;
+}
+.collection-set-item > .desc {
+  display: block; font-size: 0.86rem; line-height: 1.6; color: var(--plate-muted); margin: 0 0 12px;
+}
+.collection-set-item > .go {
+  display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--amber-lit);
+}
+.collection-set-item:hover > .go { color: var(--plate-text); }
 @media (max-width: 760px) {
-  .collection-card, .collection-card:link, .collection-card:visited {
+  .collection-card, .collection-card:link, .collection-card:visited,
+  .collection-set {
     margin-left: 0; margin-right: 0; padding: 18px 20px;
   }
 }
@@ -474,7 +511,13 @@ footer .legal { font-size: 0.68rem; margin-top: 10px; }
     background: none; color: var(--ink); border: 1px solid var(--rule); border-left-width: 3px;
     margin-left: 0; margin-right: 0;
   }
-  .collection-card > strong { color: var(--ink); }
-  .collection-card > .desc, .collection-card > b { color: var(--muted); }
-  .collection-card > .go { display: none; }
+  .collection-set {
+    background: none; color: var(--ink); border: 1px solid var(--rule); border-left-width: 3px;
+    margin-left: 0; margin-right: 0;
+  }
+  .collection-card > strong, .collection-set-item > strong { color: var(--ink); }
+  .collection-card > .desc, .collection-card > b,
+  .collection-set-item > .desc, .collection-set > b { color: var(--muted); }
+  .collection-card > .go, .collection-set-item > .go { display: none; }
+  .collection-set-item { border-top-color: var(--rule); }
 }
