@@ -768,7 +768,7 @@ export default {
       // Pull venue coords for the collection from the DB via PostgREST
       // (service-role read). Same origin as edge functions.
       const postgrest = 'https://rvokskoevmcekkgiglpa.supabase.co/rest/v1';
-      const colResp = await fetch(`${postgrest}/collections?slug=eq.${encodeURIComponent(slug)}&select=regions&limit=1`, {
+      const colResp = await fetch(`${postgrest}/collections?slug=eq.${encodeURIComponent(slug)}&select=regions,map_sections&limit=1`, {
         headers: { 'apikey': env.SUPABASE_SERVICE_ROLE_KEY, 'Authorization': `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` },
       });
       if (!colResp.ok) return cacheable404(ctx, mapCache, mapCacheKey, 'Map unavailable', COLLECTIONS_CACHE_VERSION);
@@ -795,7 +795,66 @@ export default {
         && (!goneOnly || v.closed_down === true));
       if (pins.length === 0) return cacheable404(ctx, mapCache, mapCacheKey, 'No pins', COLLECTIONS_CACHE_VERSION);
 
-      const markers = pins.map((v) => `color:0x9B59B6|${v.latitude},${v.longitude}`).join('&markers=');
+      // BANDED PINS, and why this is opt-in.
+      //
+      // Every collection map drew one purple until 28 December 2026. A
+      // collection that wants its pins banded says so in map_sections.bands,
+      // an array of { color, label } read positionally against regions: band
+      // 0 styles region 0 and so on. A collection without it takes the old
+      // single purple, which is why the other ten maps are untouched by this.
+      //
+      // The label is not decoration. Three hues alone would put the whole
+      // legend on colour, which this file's own header says never to do, and
+      // which the person who reads these maps cannot see. Static Maps gives
+      // one character per marker, so each band carries its initial and the
+      // colour is the second signal rather than the only one.
+      //
+      // Grouping is also what makes the map fit. One style per pin costs 43
+      // characters and caps a map at 186; declaring the style once per band
+      // and appending coordinates costs 20 each and lifts that to about 438
+      // against the 8,192-character URL limit. Five decimal places rather
+      // than six is worth 2 characters a pin and is 1.1m on the ground,
+      // invisible at 800x400.
+      // Bands are matched against allRegions, never against `chosen`.
+      // `chosen` is already narrowed by ?area=N, so testing its length would
+      // turn banding off on exactly the view that drills into one band, and
+      // the gold fifteen would come back purple and unlabelled with nothing
+      // reporting it. Caught in review before this shipped.
+      const bands = Array.isArray(col.map_sections?.bands)
+        && col.map_sections.bands.length === allRegions.length
+        ? col.map_sections.bands : null;
+      const coord = (v) => `${Number(v.latitude).toFixed(5)},${Number(v.longitude).toFixed(5)}`;
+      const MAX_URL = 8000; // 8,192 with headroom for the key and encoding
+      let omitted = 0;
+      let fallback = '';
+      let markers;
+      if (bands) {
+        // A venue can sit in more than one region, so first region wins and
+        // the pin is drawn once. Gold is region 0 by construction, which is
+        // what makes "gold beats purple" fall out rather than need a rule.
+        const bandOf = new Map();
+        allRegions.forEach((r, i) => (r.venue_ids || []).forEach((id) => {
+          if (!bandOf.has(id)) bandOf.set(id, i);
+        }));
+        const build = (keep) => keep
+          .map(({ band, group }) => `color:0x${band.color}|label:${band.label}|${group.map(coord).join('|')}`)
+          .join('&markers=');
+        let groups = bands
+          .map((band, i) => ({ band, group: pins.filter((v) => bandOf.get(v.id) === i) }))
+          .filter((g) => g.group.length > 0);
+        markers = build(groups);
+        if (markers.length > MAX_URL) {
+          // Over budget, so draw the first band whole rather than truncate a
+          // list silently. The page's caption carries what is not shown; a
+          // static image cannot say so itself.
+          omitted = groups.slice(1).reduce((n, g) => n + g.group.length, 0);
+          fallback = 'first-band-only';
+          groups = groups.slice(0, 1);
+          markers = build(groups);
+        }
+      } else {
+        markers = pins.map((v) => `color:0x9B59B6|${coord(v)}`).join('&markers=');
+      }
       const staticUrl = `https://maps.googleapis.com/maps/api/staticmap?size=800x400&scale=2&maptype=roadmap&${POI_LABELS_OFF}&markers=${markers}&key=${env.GOOGLE_STATIC_MAPS_KEY}`;
       const gResp = await fetch(staticUrl);
       if (!gResp.ok) return cacheable404(ctx, mapCache, mapCacheKey, 'Static map error', COLLECTIONS_CACHE_VERSION);
@@ -808,6 +867,9 @@ export default {
           'Cache-Control': 'public, max-age=604800, s-maxage=2592000, immutable',
           'X-Rendered-By': 'pintpoint-collection-map-worker',
           'X-Cache-Version': COLLECTIONS_CACHE_VERSION,
+          // Observability for the fallback above: a map that quietly dropped
+          // two thirds of its pins should be visible from a HEAD request.
+          ...(fallback ? { 'X-Map-Fallback': fallback, 'X-Pins-Omitted': String(omitted) } : {}),
         },
       });
       ctx.waitUntil(mapCache.put(mapCacheKey, out.clone()));
