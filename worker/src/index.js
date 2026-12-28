@@ -855,7 +855,20 @@ export default {
       } else {
         markers = pins.map((v) => `color:0x9B59B6|${coord(v)}`).join('&markers=');
       }
-      const staticUrl = `https://maps.googleapis.com/maps/api/staticmap?size=800x400&scale=2&maptype=roadmap&${POI_LABELS_OFF}&markers=${markers}&key=${env.GOOGLE_STATIC_MAPS_KEY}`;
+      // A FIXED FRAME, when the collection asks for one.
+      //
+      // Static Maps auto-fits to the markers, which is right for a collection
+      // whose pins sit together and wrong for one that spans a city. Three
+      // pubs at Enfield, Barnet and Hounslow are enough to pull a London map
+      // out to Luton and Chelmsford, and the middle, where almost every pin
+      // is, collapses into an unreadable clump. A collection that knows its
+      // own shape sets map_sections.frame and the outliers fall off the edge
+      // instead, which the list and the per-band views still carry.
+      const frame = bands && col.map_sections?.frame;
+      const framing = frame?.center && frame?.zoom
+        ? `&center=${encodeURIComponent(frame.center)}&zoom=${encodeURIComponent(String(frame.zoom))}`
+        : '';
+      const staticUrl = `https://maps.googleapis.com/maps/api/staticmap?size=800x400&scale=2&maptype=roadmap${framing}&${POI_LABELS_OFF}&markers=${markers}&key=${env.GOOGLE_STATIC_MAPS_KEY}`;
       const gResp = await fetch(staticUrl);
       if (!gResp.ok) return cacheable404(ctx, mapCache, mapCacheKey, 'Static map error', COLLECTIONS_CACHE_VERSION);
       const buf = await gResp.arrayBuffer();
