@@ -384,6 +384,25 @@ function cacheable301(ctx, cache, cacheKey, location, version) {
   return resp;
 }
 
+// A share card costs a Supabase render of about 170 KB, and it exists to be
+// drawn under a link somebody posts. On 27-28 December 2026 image crawlers
+// took 182 of the 204 MB of cards served in a day, nearly all of them new
+// renders, which was most of the Functions egress on the bill.
+//
+// So a crawler gets the site's static card unless the real one is already
+// cached. Anything that calls itself a bot counts as a crawler EXCEPT the ones
+// named here: link previews, and the search engines that send readers. A new
+// crawler is therefore cheap by default. A new preview service needs adding.
+const STATIC_SHARE_CARD = 'https://pintpoint.co.uk/share-card.jpg';
+// (?<!cu): Cubot is an Android phone maker, not a crawler.
+const CRAWLER_UA = /(?<!cu)bot(?![a-z])|crawl|spider|slurp|scrap/i;
+const REAL_CARD_UA = /facebookexternalhit|facebot|twitterbot|whatsapp|slackbot|slack-imgproxy|discordbot|telegrambot|linkedinbot|pinterest|redditbot|skypeuripreview|bluesky|cardyb|mastodon|iframely|embedly|googlebot|bingbot|applebot|duckduckbot/i;
+
+function getsStaticShareCard(request) {
+  const ua = request.headers.get('User-Agent') || '';
+  return CRAWLER_UA.test(ua) && !REAL_CARD_UA.test(ua);
+}
+
 // Shared proxy for the OG share-image routes (/og/venue/, /og/beer/). Both
 // render a PNG card via an edge function with identical cache/validate/proxy
 // logic — only the path prefix and upstream fn differ. Kept as one function
@@ -412,6 +431,13 @@ async function serveOgImage(request, ctx, prefix, fnUrl) {
   const ogCache = caches.default;
   const cached = await ogCache.match(cacheKey);
   if (cached && cached.headers.get('X-Cache-Version') === CACHE_VERSION) return cached;
+
+  if (getsStaticShareCard(request)) {
+    return new Response(null, {
+      status: 302,
+      headers: { 'Location': STATIC_SHARE_CARD, 'Cache-Control': 'private, no-store', 'X-Rendered-By': 'pintpoint-og-worker' },
+    });
+  }
 
   const upstream = new URL(fnUrl);
   upstream.searchParams.set('slug', slug);
