@@ -836,16 +836,27 @@ export default {
         allRegions.forEach((r, i) => (r.venue_ids || []).forEach((id) => {
           if (!bandOf.has(id)) bandOf.set(id, i);
         }));
-        // DRAWN LAST IS DRAWN ON TOP. Static Maps paints marker groups in the
-        // order they appear in the URL, so the first band was ending up at the
-        // bottom of the pile: on the all view the fifteen gold pins, the whole
-        // point of the map, sat under two hundred teal and purple ones. The
-        // URL is built back to front so the first band is painted last. Band
-        // order itself is untouched, because the fallback below and the
-        // colour-to-region mapping both depend on it.
+        // THE FIRST BAND IS DRAWN FULL SIZE, THE REST A STEP SMALLER.
+        //
+        // On the combined view the fifteen six-book pins, the point of the
+        // map, were buried under two hundred others. Reordering the URL does
+        // not fix it: Static Maps paints by latitude, not URL order, so
+        // building the markers back to front changed nothing on the rendered
+        // image. Measured, not assumed.
+        //
+        // So the later bands shrink instead. `mid` is the only size below the
+        // default that still draws a label -- `small` and `tiny` silently drop
+        // it, which would leave teal and purple separated by colour alone.
+        // They keep their letters, and the first band stands out by size as
+        // well as by hue.
+        //
+        // Only when more than one band is on screen. A per-band view is not
+        // competing with anything, so it draws full size.
         const build = (keep) => keep
-          .slice().reverse()
-          .map(({ band, group }) => `color:0x${band.color}|label:${band.label}|${group.map(coord).join('|')}`)
+          .map(({ band, group }, i) => {
+            const size = keep.length > 1 && i > 0 ? 'size:mid|' : '';
+            return `${size}color:0x${band.color}|label:${band.label}|${group.map(coord).join('|')}`;
+          })
           .join('&markers=');
         let groups = bands
           .map((band, i) => ({ band, group: pins.filter((v) => bandOf.get(v.id) === i) }))
