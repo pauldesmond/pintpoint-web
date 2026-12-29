@@ -751,6 +751,13 @@ export default {
       // filter the cards and leave the map showing every pin, which is the
       // disagreement the comment above exists to prevent.
       const goneOnly = url.searchParams.get('gone') === '1';
+      // ?year=1949 narrows to the pubs one of the collection's books named,
+      // read from map_sections.years rather than from the line printed under
+      // each pub: that line is written for a reader and may be reworded, and
+      // a filter that parses it would break silently when somebody does.
+      // Validated against the stored labels, so an invented year draws the
+      // whole collection rather than an empty map.
+      const yearParam = url.searchParams.get('year') || '';
       // ?area=N narrows the map to one of the collection's regions, so an
       // opened area can show its own pins instead of all ten areas at once.
       // Out of range or not a number means the whole collection.
@@ -776,6 +783,11 @@ export default {
       const col = cols?.[0];
       if (!col?.regions) return cacheable404(ctx, mapCache, mapCacheKey, 'Collection not found', COLLECTIONS_CACHE_VERSION);
       const allRegions = col.regions || [];
+      const yearEntry = yearParam && Array.isArray(col.map_sections?.years)
+        ? col.map_sections.years.find((y) => y && y.label === yearParam)
+        : null;
+      const yearIds = yearEntry && Array.isArray(yearEntry.venue_ids)
+        ? new Set(yearEntry.venue_ids) : null;
       const chosen = areaOnly > 0 && areaOnly <= allRegions.length
         ? [allRegions[areaOnly - 1]]
         : allRegions;
@@ -792,7 +804,8 @@ export default {
       // never placed on the map.
       const pins = venues.filter((v) => v.latitude != null && v.longitude != null && v.map_pin === true
         && (!tradingOnly || v.closed_down !== true)
-        && (!goneOnly || v.closed_down === true));
+        && (!goneOnly || v.closed_down === true)
+        && (!yearIds || yearIds.has(v.id)));
       if (pins.length === 0) return cacheable404(ctx, mapCache, mapCacheKey, 'No pins', COLLECTIONS_CACHE_VERSION);
 
       // BANDED PINS, and why this is opt-in.
