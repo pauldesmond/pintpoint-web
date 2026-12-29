@@ -836,7 +836,15 @@ export default {
         allRegions.forEach((r, i) => (r.venue_ids || []).forEach((id) => {
           if (!bandOf.has(id)) bandOf.set(id, i);
         }));
+        // DRAWN LAST IS DRAWN ON TOP. Static Maps paints marker groups in the
+        // order they appear in the URL, so the first band was ending up at the
+        // bottom of the pile: on the all view the fifteen gold pins, the whole
+        // point of the map, sat under two hundred teal and purple ones. The
+        // URL is built back to front so the first band is painted last. Band
+        // order itself is untouched, because the fallback below and the
+        // colour-to-region mapping both depend on it.
         const build = (keep) => keep
+          .slice().reverse()
           .map(({ band, group }) => `color:0x${band.color}|label:${band.label}|${group.map(coord).join('|')}`)
           .join('&markers=');
         let groups = bands
