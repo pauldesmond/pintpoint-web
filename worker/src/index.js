@@ -820,9 +820,21 @@ export default {
       // turn banding off on exactly the view that drills into one band, and
       // the gold fifteen would come back purple and unlabelled with nothing
       // reporting it. Caught in review before this shipped.
-      const bands = Array.isArray(col.map_sections?.bands)
-        && col.map_sections.bands.length === allRegions.length
-        ? col.map_sections.bands : null;
+      //
+      // A BAND MAY ALSO NAME ITS OWN PINS, and then the list is free.
+      // Matching bands to regions positionally tied the map's colours to the
+      // list's shape: three colours meant three regions, and nothing else.
+      // A collection that groups its list by how many guides a pub appears in
+      // has five groups and still wants three colours, because "which group
+      // does this pub belong in" and "what colour is its pin" are different
+      // questions about the same pub. So a band carrying venue_ids colours
+      // exactly those pins and the regions are left alone. Without venue_ids
+      // the positional rule stands, so every other collection is untouched.
+      const rawBands = Array.isArray(col.map_sections?.bands) ? col.map_sections.bands : null;
+      const bandsOwnPins = !!rawBands && rawBands.length > 0
+        && rawBands.every((b) => Array.isArray(b.venue_ids));
+      const bands = rawBands && (bandsOwnPins || rawBands.length === allRegions.length)
+        ? rawBands : null;
       const coord = (v) => `${Number(v.latitude).toFixed(5)},${Number(v.longitude).toFixed(5)}`;
       const MAX_URL = 8000; // 8,192 with headroom for the key and encoding
       let omitted = 0;
@@ -833,7 +845,8 @@ export default {
         // the pin is drawn once. Gold is region 0 by construction, which is
         // what makes "gold beats purple" fall out rather than need a rule.
         const bandOf = new Map();
-        allRegions.forEach((r, i) => (r.venue_ids || []).forEach((id) => {
+        const bandSource = bandsOwnPins ? bands : allRegions;
+        bandSource.forEach((r, i) => (r.venue_ids || []).forEach((id) => {
           if (!bandOf.has(id)) bandOf.set(id, i);
         }));
         // THE FIRST BAND IS DRAWN FULL SIZE, THE REST A STEP SMALLER.
