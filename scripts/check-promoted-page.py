@@ -50,6 +50,24 @@ def check(path: Path) -> list:
     elif not (ROOT / 'js' / 'pageview.js').is_file():
         fails.append('js/pageview.js is missing from the repo')
 
+    # 1b. NO DRAFT FURNITURE. A draft's byline carries the word Draft and the
+    #     words "Not for publication"; promotion is supposed to replace both
+    #     with the kind of piece and the publication date. Nothing did, and
+    #     nothing here looked, so a piece published on 29 December 2026 told
+    #     its readers for two hours that it was not for publication. A reader
+    #     found it. This is the check that should have.
+    #
+    #     It tests ONLY for draft furniture. A first version also demanded a
+    #     <p class="meta"> line carrying a year, and seven published pieces
+    #     failed it: three use a different byline structure and one keeps its
+    #     date elsewhere. None of them was faulty. A guard that asserts a
+    #     house style the house does not actually keep is a guard that gets
+    #     switched off, so it asserts the fault instead of the format.
+    if re.search(r'<span class="category[^"]*">\s*Draft\s*</span>', src):
+        fails.append('byline still says Draft')
+    if re.search(r'not for publication', src, re.I):
+        fails.append('"Not for publication" is still on the page')
+
     # 2. Cloudflare beacon, with its token.
     beacon = [s for s in scripts if 'static.cloudflareinsights.com' in s.get('src', '')]
     if not beacon:

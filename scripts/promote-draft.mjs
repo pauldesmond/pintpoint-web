@@ -260,6 +260,23 @@ edit('twitter:title', h => {
     `  <meta name="twitter:description" content="${description.replace(/"/g, '&quot;')}" />\n`);
 });
 
+// 6b. THE BYLINE LINE, which nothing rewrote until now.
+//     A draft reads  <span class="category">Draft</span>December 2026 &middot; Pub
+//     history &middot; Not for publication. Promotion left every word of that
+//     in place, so a published piece went on telling its readers it was not
+//     for publication. Found on a live page two hours after it went out, by
+//     somebody reading it rather than by anything here.
+//     Keep the subject words the draft chose, swap the kind, put the real
+//     date in front, and drop the disclaimer.
+edit('byline line', h => h.replace(
+  /(<p class="meta">.*?<span class="category">)Draft(<\/span>)([^<]*)(<\/p>)/s,
+  (_m, head, close, tail, end) => {
+    const parts = tail.split('&middot;').map(x => x.trim()).filter(Boolean);
+    parts.shift();                                     // the draft's "Month Year"
+    const kept = parts.filter(x => !/not for publication/i.test(x));
+    return head + 'Essay' + close + [human, ...kept].join(' &middot; ') + end;
+  }));
+
 // 7. The draft-note styles go with the block they style.
 edit('draft-note CSS', h => h
   .replace(/\s*\/\* Draft only[\s\S]*?\*\/\s*/, '\n')
