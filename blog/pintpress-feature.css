@@ -521,3 +521,26 @@ footer .legal { font-size: 0.68rem; margin-top: 10px; }
   .collection-card > .go, .collection-set-item > .go { display: none; }
   .collection-set-item { border-top-color: var(--rule); }
 }
+
+/* 26c. The collection panel.
+   Section 26b's blanket rule gives this box its deeper paper and nothing
+   else, so until now each piece carrying one wrote the border, padding and
+   button itself. Three did. The fourth did not, and shipped as a tinted
+   block with no edge and its text flush against the prose around it.
+   A component copied by hand into every piece that uses it is a component
+   waiting to be forgotten, so it lives here once.
+   The three pieces that carry their own copy keep it: their <style> block
+   follows this file in the cascade at equal specificity, so nothing about
+   them moves. */
+.collection-cta { margin: 36px 0 20px; padding: 22px 22px 20px;
+  border: 1px solid var(--rule); border-radius: 0; }
+.cta-label { text-transform: uppercase; letter-spacing: 1.4px; font-size: 0.72rem;
+  font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.cta-title { font-size: 1.22rem; font-weight: 800; color: var(--ink);
+  margin-bottom: 10px; letter-spacing: -0.3px; }
+.cta-body { color: var(--ink); font-size: 0.98rem; margin-bottom: 14px; }
+.cta-body a { color: var(--ink); }
+.cta-btn { display: inline-block; padding: 10px 18px; border-radius: 0; font-weight: 700;
+  text-decoration: none; letter-spacing: 0.2px; background: transparent;
+  color: var(--ink); border: 1px solid var(--ink); }
+.cta-btn:hover { background: transparent; }
