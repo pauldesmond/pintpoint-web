@@ -222,7 +222,25 @@ async function listBlogPages() {
   const blogDir = new URL('../blog/', import.meta.url);
   let entries;
   try {
-    entries = await readdir(blogDir);
+    // ONE LEVEL DOWN, NOT JUST THE TOP. This used to be a flat readdir, which
+    // silently excluded every post living in a subdirectory of /blog/. The
+    // seventeen World Cup stadium guides under blog/world-cup-venues/ were
+    // invisible to the sitemap from the day they shipped: all of them carry
+    // robots index,follow and their own canonical, and the only route to any
+    // of them was a link from one post. A flat read cannot report that as a
+    // problem, because nothing is missing from what it looked at.
+    //
+    // blog/drafts/ stays out: the repo is public and those pages are noindex
+    // at the edge, so listing them would be asking Google to crawl exactly
+    // what the edge is telling it to ignore.
+    const dirents = await readdir(blogDir, { withFileTypes: true });
+    entries = [];
+    for (const d of dirents) {
+      if (d.isFile()) { entries.push(d.name); continue; }
+      if (!d.isDirectory() || d.name === 'drafts') continue;
+      const sub = await readdir(new URL(`${d.name}/`, blogDir));
+      for (const f of sub) if (f.endsWith('.html')) entries.push(`${d.name}/${f}`);
+    }
   } catch (e) {
     console.warn(`[blog] readdir failed (${e.code}); skipping blog-post section`);
     return [];
@@ -259,7 +277,13 @@ async function listBlogPages() {
     }
 
     const [changefreq, priority] = BLOG_PRIORITY[file] || ['monthly', '0.85'];
-    out.push({ loc: `/blog/${file}`, lastmod, changefreq, priority });
+    // A subdirectory's index.html is served at the directory URL, and that is
+    // what its own canonical points at. Submit the canonical form, not the
+    // file, or the sitemap and the page disagree about the page's address.
+    const loc = file.endsWith('/index.html')
+      ? `/blog/${file.slice(0, -'index.html'.length)}`
+      : `/blog/${file}`;
+    out.push({ loc, lastmod, changefreq, priority });
   }
   return out;
 }
