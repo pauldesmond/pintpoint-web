@@ -271,10 +271,42 @@ echo "→ Syncing JSON-LD dateModified from git history..."
 node "$(dirname "$0")/sync-date-modified.mjs"
 echo
 
-# 6. Show diff stat
-echo "→ Working-tree changes:"
+# 6. Show what will actually be committed.
+#
+# This printed `git diff --stat` until 30 December 2026, and then staged with
+# `git add -A`. Those two do not describe the same set: diff --stat shows
+# tracked changes only, add -A stages untracked files as well. So every
+# untracked file in the tree was published without ever appearing in the
+# confirmation the operator said yes to.
+#
+# On the morning this was changed the tree held an unfinished blog draft, six
+# tile images deliberately left uncommitted, and a scratch copy of a page.
+# A publish would have pushed all eight to a public repo and shown none of
+# them. Nothing here is published behind anyone's back, and a prompt that
+# hides half of what it is asking about does exactly that.
+echo "→ Working-tree changes (tracked):"
 git diff --stat
+UNTRACKED="$(git ls-files --others --exclude-standard)"
+if [[ -n "${UNTRACKED}" ]]; then
+  echo
+  echo "→ UNTRACKED files, which \`git add -A\` below will also publish:"
+  printf '%s\n' "${UNTRACKED}" | sed 's/^/    /'
+fi
 echo
+
+# 6b. A draft is never published by accident.
+#
+# Drafts live at /blog/drafts/ and that directory is served from a public
+# repo, so an untracked draft swept up by add -A is a draft published. The
+# post being published has already had its own draft-meta guard above; this
+# is about every OTHER draft sitting in the tree.
+DRAFTS_UNTRACKED="$(printf '%s\n' "${UNTRACKED}" | grep '^blog/drafts/' || true)"
+if [[ -n "${DRAFTS_UNTRACKED}" ]]; then
+  echo "❌ Refusing: untracked files under blog/drafts/ would be published:"
+  printf '%s\n' "${DRAFTS_UNTRACKED}" | sed 's/^/    /'
+  echo "   Commit them deliberately, delete them, or move them out of the tree."
+  exit 1
+fi
 
 # 7. Confirmation
 read -r -p "Commit + push + IndexNow ping for this post? [y/N] " ANSWER
