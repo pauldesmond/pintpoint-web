@@ -818,7 +818,12 @@ export default {
       const colResp = await fetch(`${postgrest}/collections?slug=eq.${encodeURIComponent(slug)}&select=regions,map_sections&limit=1`, {
         headers: { 'apikey': env.SUPABASE_SERVICE_ROLE_KEY, 'Authorization': `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` },
       });
-      if (!colResp.ok) return cacheable404(ctx, mapCache, mapCacheKey, 'Map unavailable', COLLECTIONS_CACHE_VERSION);
+      if (colResp.status === 404) return cacheable404(ctx, mapCache, mapCacheKey, 'Map unavailable', COLLECTIONS_CACHE_VERSION);
+      // A collection that does not exist comes back as 200 and an empty
+      // array, and is caught by the !col?.regions test below. Anything else
+      // non-OK is an upstream failure, so say so instead of printing a
+      // gravestone over it for an hour.
+      if (!colResp.ok) return new Response('Upstream error', { status: 502 });
       const cols = await colResp.json();
       const col = cols?.[0];
       if (!col?.regions) return cacheable404(ctx, mapCache, mapCacheKey, 'Collection not found', COLLECTIONS_CACHE_VERSION);
@@ -837,7 +842,8 @@ export default {
       const vResp = await fetch(`${postgrest}/venues?id=in.(${encodeURIComponent(inList)})&select=id,latitude,longitude,map_pin,closed_down`, {
         headers: { 'apikey': env.SUPABASE_SERVICE_ROLE_KEY, 'Authorization': `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` },
       });
-      if (!vResp.ok) return cacheable404(ctx, mapCache, mapCacheKey, 'Venues fetch failed', COLLECTIONS_CACHE_VERSION);
+      if (vResp.status === 404) return cacheable404(ctx, mapCache, mapCacheKey, 'Venues fetch failed', COLLECTIONS_CACHE_VERSION);
+      if (!vResp.ok) return new Response('Upstream error', { status: 502 });
       const venues = await vResp.json();
       // map_pin = false means the coordinates are a placeholder (a street
       // midpoint, where the source gives no house number). Listed on the page,
@@ -955,7 +961,9 @@ export default {
         : '';
       const staticUrl = `https://maps.googleapis.com/maps/api/staticmap?size=800x400&scale=2&maptype=roadmap${framing}&${POI_LABELS_OFF}&markers=${markers}&key=${env.GOOGLE_STATIC_MAPS_KEY}`;
       const gResp = await fetch(staticUrl);
-      if (!gResp.ok) return cacheable404(ctx, mapCache, mapCacheKey, 'Static map error', COLLECTIONS_CACHE_VERSION);
+      // Google refusing us is never a missing page. A quota or key problem
+      // cached as a 404 hides the real fault and keeps hiding it.
+      if (!gResp.ok) return new Response('Upstream error', { status: 502 });
       const buf = await gResp.arrayBuffer();
       const out = new Response(buf, {
         status: 200,
@@ -1135,7 +1143,9 @@ export default {
         '&select=position,venues(latitude,longitude,map_pin)&order=position.asc&limit=100',
         { headers: { 'apikey': env.SUPABASE_SERVICE_ROLE_KEY, 'Authorization': `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` } },
       );
-      if (!sResp.ok) return cacheable404(ctx, cmCache, cmKey, 'Map unavailable', CRAWL_MAP_VERSION);
+      if (sResp.status === 404) return cacheable404(ctx, cmCache, cmKey, 'Map unavailable', CRAWL_MAP_VERSION);
+      // An empty crawl is caught by the pts.length test below.
+      if (!sResp.ok) return new Response('Upstream error', { status: 502 });
       const rows = await sResp.json();
       const pts = (rows || [])
         .map((r) => r.venues)
@@ -1155,7 +1165,7 @@ export default {
         `https://maps.googleapis.com/maps/api/staticmap?size=800x400&scale=2&maptype=roadmap` +
         `&${POI_LABELS_OFF}&${path}&${markers}&key=${env.GOOGLE_STATIC_MAPS_KEY}`;
       const gResp = await fetch(staticUrl);
-      if (!gResp.ok) return cacheable404(ctx, cmCache, cmKey, 'Static map error', CRAWL_MAP_VERSION);
+      if (!gResp.ok) return new Response('Upstream error', { status: 502 });
       const out = new Response(await gResp.arrayBuffer(), {
         status: 200,
         headers: {
