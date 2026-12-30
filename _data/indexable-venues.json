@@ -1,6 +1,6 @@
 {
  "generated_at": "2026-12-30",
- "count": 1732,
+ "count": 1736,
  "venues": [
   {
    "slug": "the-queens-arms-edinburgh",
@@ -325,6 +325,14 @@
   {
    "slug": "the-round-house-covent-garden-london",
    "name": "The Round House, Covent Garden",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
+   "slug": "assembly-house-london",
+   "name": "Assembly House",
    "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
@@ -1707,6 +1715,14 @@
    "kind": "live"
   },
   {
+   "slug": "bar-soho-london",
+   "name": "Bar Soho",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "live"
+  },
+  {
    "slug": "full-circle-brew-co-taproom-newcastle-upon-tyne",
    "name": "Full Circle Brew Co Taproom",
    "city": "Newcastle upon Tyne",
@@ -2136,6 +2152,14 @@
    "city": "Brașov",
    "country_code": "RO",
    "country_name": "Romania",
+   "kind": "live"
+  },
+  {
+   "slug": "anglesea-arms-london",
+   "name": "Anglesea Arms",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
@@ -7456,6 +7480,14 @@
    "city": "Docklands",
    "country_code": "AU",
    "country_name": "Australia",
+   "kind": "live"
+  },
+  {
+   "slug": "sutton-arms-london",
+   "name": "Sutton Arms",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
    "kind": "live"
   },
   {
