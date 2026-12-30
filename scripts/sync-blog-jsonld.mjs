@@ -114,6 +114,12 @@ export function auditAll(root = '.') {
   return PAGES.map((f) => auditPage(blogDir, f)).filter(Boolean);
 }
 
+export function syncAll(root = '.') {
+  const drifted = auditAll(root).filter((a) => !a.inSync);
+  for (const a of drifted) writeBack(a);
+  return drifted.map((a) => `${a.file} ${a.have.length}->${a.want.length}`);
+}
+
 function writeBack(a) {
   // Re-serialise only the blogPost value, leaving the rest of the block's own
   // formatting alone. Rewriting the whole object would reflow every line and
