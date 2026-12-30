@@ -4,10 +4,10 @@
 // the same afternoon: it carried a description the collection no longer used and
 // a venue count four short. The cards are data, so they are generated here.
 //
-// The count and the area count have to follow the SAME rule the renderer uses, or
+// The count and the group count have to follow the SAME rule the renderer uses, or
 // the index will disagree with the page it links to. A region marked featured is
 // never drawn as a block; it only supplies the ids behind the featured toggle, and
-// its ids are repeated in the regions that are drawn. So: areas are the regions
+// its ids are repeated in the regions that are drawn. So: groups are the regions
 // that are not featured, and the venue count is the number of DISTINCT ids across
 // those regions. Counting every id in every region double counts the featured ones.
 //
@@ -85,7 +85,7 @@ function card(c) {
     `        <a class="col-card" href="/collections/${c.slug}">`,
     `          <h2>${esc(c.title)}</h2>`,
     `          <p class="col-desc">${esc(c.description)}</p>`,
-    `          <p class="col-meta"><span class="count">${venues.size}</span> venues &middot; ${areas.length} ${areas.length === 1 ? 'area' : 'areas'}</p>`,
+    `          <p class="col-meta"><span class="count">${venues.size}</span> venues &middot; ${areas.length} ${areas.length === 1 ? 'group' : 'groups'}</p>`,
     '          <span class="col-go">Open the collection &rarr;</span>',
     '        </a>',
   ].join('\n');
@@ -146,11 +146,18 @@ function llmsEntry(c) {
   const venues = new Set(areas.flatMap((r) => r.venue_ids ?? []));
   const names = areas.map((r) => mdEsc(r.name)).filter(Boolean);
   const url = `https://pintpoint.co.uk/collections/${c.slug}`;
-  // "N venues in M areas" then the area names said areas twice. The names are
-  // the useful half, so the count keeps the venues and the names carry the rest.
+  // "N venues in M areas" then the names said areas twice. The names are the
+  // useful half, so the count keeps the venues and the names carry the rest.
+  //
+  // GROUPS, NOT AREAS. A region is only sometimes a place. london-pub-books
+  // groups by how many guides a pub appears in, national-pub-of-the-year by
+  // year, screen-pubs by what was filmed there; calling those "areas" states
+  // something false about the collection on a surface written to be read by
+  // machines. "Grouped as" carries the geography anyway wherever the groups
+  // really are places, because their own names say so.
   const where = names.length
-    ? `, grouped by area (${names.join(', ')}).`
-    : ` in ${areas.length} ${areas.length === 1 ? 'area' : 'areas'}.`;
+    ? `, grouped as ${names.join(', ')}.`
+    : ` in ${areas.length} ${areas.length === 1 ? 'group' : 'groups'}.`;
   return `- [/collections/${c.slug}](${url}) \u2014 ${mdEsc(c.title)}. ${mdEsc(c.description)}`
     + ` ${venues.size} venues${where}`;
 }
@@ -178,5 +185,5 @@ if (llmsNext === llms) {
 for (const c of collections) {
   const areas = (c.regions ?? []).filter((r) => r.featured !== true);
   const venues = new Set(areas.flatMap((r) => r.venue_ids ?? []));
-  console.log(`  ${c.slug.padEnd(26)} ${String(venues.size).padStart(3)} venues  ${areas.length} areas`);
+  console.log(`  ${c.slug.padEnd(26)} ${String(venues.size).padStart(3)} venues  ${areas.length} groups`);
 }
