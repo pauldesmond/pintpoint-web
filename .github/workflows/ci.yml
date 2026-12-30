@@ -1,0 +1,53 @@
+name: CI
+
+# Runs the site's deterministic HTML, JSON-LD, editorial-layout and
+# retired-string guards on every push and pull request.
+#
+# Until now these only ran at the tail of the nightly sitemap workflow (or
+# inside publish-blog.sh), so an edit pushed outside that script — or a PR
+# opened on a branch — had no automated check until 03:17 UTC the next morning,
+# and check-editorial-layout.mjs did not run in CI at all.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.event.pull_request.head.ref || github.ref_name }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate structured data (JSON-LD)
+        run: node scripts/check-structured-data.mjs
+
+      - name: Check FAQ JSON-LD matches page copy
+        run: node scripts/sync-faq-jsonld.mjs --check
+
+      - name: Check HowTo JSON-LD matches page copy
+        run: node scripts/sync-howto-jsonld.mjs --check .
+
+      - name: Check no retired strings have returned
+        run: node scripts/check-corrections.mjs
+
+      - name: Check no undated catalogue figures in blog posts
+        run: node scripts/check-blog-counts.mjs
+
+      - name: Check editorial layout and companion symmetry
+        run: node scripts/check-editorial-layout.mjs
