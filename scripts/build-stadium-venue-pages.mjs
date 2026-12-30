@@ -289,6 +289,7 @@ ${venues.length === 0
     <p style="font-size:0.75rem;color:#555;margin-top:12px">"FIFA" and "World Cup" are trademarks of FIFA. This page is independent editorial, not affiliated with FIFA, national football teams, breweries, or any official partner.</p>
     <p>&copy; 2026 PINtPOINT</p>
   </footer>
+  <script defer src="../../js/pageview.js"></script>
 </body>
 </html>
 `;
@@ -365,6 +366,7 @@ ${STADIUMS.map((s) => `      <a class="row" href="/blog/world-cup-venues/${s.slu
     <p style="margin-top: 32px; font-size: 0.88rem;">← <a href="/blog/world-cup-stadium-beer-map.html">Back to the Stadium Beer Map</a></p>
   </article>
   <footer><p>&copy; 2026 PINtPOINT</p></footer>
+  <script defer src="../../js/pageview.js"></script>
 </body>
 </html>
 `;
