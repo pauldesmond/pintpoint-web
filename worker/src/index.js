@@ -242,6 +242,46 @@ const ABOUT_CANONICAL = 'https://pintpoint.co.uk/about-pintpoint.html';
 // through this Worker so repeat fetches hit the colo cache instead.
 // Photos are effectively immutable once uploaded (enrichment replaces
 // the file under a NEW name), so the TTL is long.
+// A cache key is the URL, and a URL carries whatever a sharer pasted. A link
+// posted on X arrives as ?s=20&t=<id>, a newsletter link as ?utm_source=...,
+// a Facebook one as ?fbclid=... None of those change a single byte of the
+// response, but each one is a different cache key, so each is a full miss:
+// a fresh render billed to us, and on the two map routes a billed Google
+// Static Maps call with it. The photos route already stripped the query for
+// exactly this reason; nothing else did.
+//
+// This is a deny-list rather than an allow-list on purpose. An allow-list
+// (keep only the params we read) caches better, but the day someone adds a
+// route parameter and forgets to list it, two different responses silently
+// share one key and the wrong page gets served. A deny-list fails the other
+// way: an unknown tracking parameter costs a cache miss, which is only money.
+const TRACKING_PARAMS = new Set([
+  'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id',
+  'gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid', 'twclid', 'yclid', 'ttclid',
+  'igshid', 'mc_cid', 'mc_eid', 'ref_src', 'ref_url', '_branch_match_id',
+  's', 't', // X's share links: ?s=20&t=<share id>
+]);
+
+// The query parameters this worker actually reads. Anything named here is
+// kept even if it collides with a tracking name above, so adding a route
+// parameter can never quietly make two responses share a cache key. Keep it
+// in step with url.searchParams.get() calls below.
+const MEANINGFUL_PARAMS = new Set(['trading', 'gone', 'year', 'area']);
+
+// Build the cache key: drop tracking parameters, keep the rest, and sort
+// them, so ?year=1962&area=3 and ?area=3&year=1962 are one entry rather
+// than two renders of the same map.
+function cacheKeyFor(request) {
+  const u = new URL(request.url);
+  if (!u.search) return new Request(u.toString(), { method: 'GET' });
+  const keep = [...u.searchParams.entries()]
+    .filter(([k]) => MEANINGFUL_PARAMS.has(k) || !TRACKING_PARAMS.has(k))
+    .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+  u.search = '';
+  for (const [k, v] of keep) u.searchParams.append(k, v);
+  return new Request(u.toString(), { method: 'GET' });
+}
+
 const STORAGE_PHOTOS = 'https://rvokskoevmcekkgiglpa.supabase.co/storage/v1/object/public/venue-photos/';
 const PHOTO_CACHE_CONTROL = 'public, max-age=604800, s-maxage=2592000, immutable';
 
@@ -427,7 +467,7 @@ async function serveOgImage(request, ctx, prefix, fnUrl) {
   // and in the same words: a bare-URL key is what a dashboard purge removes,
   // and a stored copy whose version no longer matches is ignored and
   // re-fetched, so a renderer bump still clears every card by itself.
-  const cacheKey = new Request(request.url, { method: 'GET' });
+  const cacheKey = cacheKeyFor(request);
   const ogCache = caches.default;
   const cached = await ogCache.match(cacheKey);
   if (cached && cached.headers.get('X-Cache-Version') === CACHE_VERSION) return cached;
@@ -703,7 +743,7 @@ export default {
       // `?_cv=<version>` as part of the key meant nothing was ever written
       // at the address "Purge by URL" takes, so every hand purge of this
       // route silently missed.
-      const beerCacheKey = new Request(request.url, { method: 'GET' });
+      const beerCacheKey = cacheKeyFor(request);
       const beerCache = caches.default;
       const cachedBeer = await beerCache.match(beerCacheKey);
       if (cachedBeer && cachedBeer.headers.get('X-Cache-Version') === CACHE_VERSION) return cachedBeer;
@@ -767,7 +807,7 @@ export default {
       // The ?area= parameter stays in the key, because it genuinely selects a
       // different picture; only the synthetic ?_cv= is gone, and with it the
       // reason a hand purge of this map could never land.
-      const mapCacheKey = new Request(request.url, { method: 'GET' });
+      const mapCacheKey = cacheKeyFor(request);
       const mapCache = caches.default;
       const cached = await mapCache.match(mapCacheKey);
       if (cached && cached.headers.get('X-Cache-Version') === COLLECTIONS_CACHE_VERSION) return cached;
@@ -1038,7 +1078,7 @@ export default {
       // colRowVersion above and clears the page by itself. The trigger is gated
       // on that column list precisely so the churn described above, 248 of the
       // 665 venues in a collection touched in a day, does not reach this key.
-      const colCacheKey = new Request(request.url, { method: 'GET' });
+      const colCacheKey = cacheKeyFor(request);
       const colCache = caches.default;
       const cachedCol = await colCache.match(colCacheKey);
       if (cachedCol && cachedCol.headers.get('X-Cache-Version') === colWantVersion) return cachedCol;
@@ -1084,7 +1124,7 @@ export default {
       const crawlId = pathname.slice('/crawl/'.length, -'/map.png'.length);
       if (!/^[a-z0-9-]+$/i.test(crawlId)) return new Response('Bad request', { status: 400 });
       // Bare-URL key, version on the stored response — see serveOgImage.
-      const cmKey = new Request(request.url, { method: 'GET' });
+      const cmKey = cacheKeyFor(request);
       const cmCache = caches.default;
       const hit = await cmCache.match(cmKey);
       if (hit && hit.headers.get('X-Cache-Version') === CRAWL_MAP_VERSION) return hit;
@@ -1147,7 +1187,7 @@ export default {
       // `?_cv=<version>` as part of the key meant nothing was ever written
       // at the address "Purge by URL" takes, so every hand purge of this
       // route silently missed.
-      const crawlCacheKey = new Request(request.url, { method: 'GET' });
+      const crawlCacheKey = cacheKeyFor(request);
       const crawlCache = caches.default;
       const cached = await crawlCache.match(crawlCacheKey);
       if (cached && cached.headers.get('X-Cache-Version') === CACHE_VERSION) return cached;
@@ -1227,7 +1267,7 @@ export default {
     // below, and the 301 and 404 helpers. One that does not is ignored on
     // read and re-fetched every time, which would turn a cached page into a
     // database hit on each request.
-    const cacheKey = new Request(request.url, { method: 'GET' });
+    const cacheKey = cacheKeyFor(request);
     const cache = caches.default;
 
     let response = await cache.match(cacheKey);
