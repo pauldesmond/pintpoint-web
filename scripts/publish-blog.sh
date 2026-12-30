@@ -4,7 +4,10 @@
 # Run after you've:
 #   1. Written /blog/<slug>.html
 #   2. Added the <item> to /blog/feed.xml
-#   3. Added the visible <li> + JSON-LD blogPost entry to /blog/index.html
+#   3. Added the visible <li> to /blog/index.html
+#      (the JSON-LD blogPost entry is NOT your job any more: this script
+#       runs sync-blog-jsonld.mjs, which builds it from the posts the page
+#       links. It used to be a manual step here and it drifted five months.)
 #   4. Removed the Augustiner-style "Coming next" entry if relevant
 #
 # Then: ./scripts/publish-blog.sh
@@ -12,6 +15,7 @@
 # Does:
 #   - Verifies feed.xml is dirty (otherwise nothing to publish)
 #   - Runs sync-from-feed.mjs (regenerates ItemList + sitemap)
+#   - Runs sync-blog-jsonld.mjs (rebuilds every Blog page's blogPost array)
 #   - Shows the working-tree diff for sanity check
 #   - Asks for a commit message (defaults to "blog: publish <newest slug>")
 #   - git add -A && commit && push
@@ -36,6 +40,7 @@ fi
 # 2. Sync downstream artifacts
 echo "→ Syncing index.html ItemList + sitemap.xml from feed.xml..."
 node scripts/sync-from-feed.mjs
+node scripts/sync-blog-jsonld.mjs
 echo
 
 # 2b. Rebuild llms-full.txt from the curated list in llms.txt.

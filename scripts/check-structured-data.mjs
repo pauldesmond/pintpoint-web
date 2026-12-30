@@ -20,6 +20,7 @@
  * Usage: node scripts/check-structured-data.mjs [rootDir]
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { auditAll } from './sync-blog-jsonld.mjs';
 import { join, relative } from 'node:path';
 
 const ROOT = process.argv[2] ?? '.';
@@ -62,12 +63,36 @@ for (const file of files) {
   }
 }
 
+// Parsing is not the same as being right. The Blog pages' blogPost arrays sat
+// five months stale while this script reported "All parse." every night, which
+// is the house failure mode: a check that reads one representation and cannot
+// tell the state you want from the state you have. So the contents get read
+// too, by the script that owns that comparison.
+const blogAudits = auditAll(ROOT);
+const blogPagesChecked = blogAudits.length;
+const blogDrift = blogAudits.filter((a) => !a.inSync);
+
 console.log(`Checked ${blocks} JSON-LD blocks across ${files.length} HTML files.`);
+
 for (const w of warnings) console.log(`  warning: ${w}`);
-if (errors.length === 0) {
-  console.log('All parse.');
+const parseErrors = errors;
+if (parseErrors.length === 0 && blogDrift.length === 0) {
+  console.log(`All parse, and ${blogPagesChecked} Blog page(s) declare exactly the posts they link.`);
   process.exit(0);
 }
-console.error(`\n${errors.length} unparsable JSON-LD block(s) — Search Console treats this as critical:`);
-for (const e of errors) console.error(`  ${e}`);
+// Two different faults, reported as two different things. A block that will
+// not parse is invisible to Search Console; a block that parses but describes
+// the wrong posts is worse, because it is confidently wrong and nothing
+// upstream complains.
+if (parseErrors.length) {
+  console.error(`\n${parseErrors.length} unparsable JSON-LD block(s) — Search Console treats this as critical:`);
+  for (const e of parseErrors) console.error(`  ${e}`);
+}
+if (blogDrift.length) {
+  console.error(`\n${blogDrift.length} Blog page(s) whose blogPost array does not match the posts the page links:`);
+  for (const a of blogDrift) {
+    console.error(`  blog/${a.file}  declares ${a.have.length}, links ${a.want.length}`);
+  }
+  console.error('  Fix: node scripts/sync-blog-jsonld.mjs');
+}
 process.exit(1);
