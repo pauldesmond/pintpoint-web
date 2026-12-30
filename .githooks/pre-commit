@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# pre-commit — refuse to commit assets that are deliberately parked.
+#
+# publish-blog.sh grew a guard against publishing an untracked draft, but it
+# only runs when a commit goes through that script. On 30 December 2026 a
+# `git add blog/images/` by hand swept the six parked beer-faults tiles into a
+# commit, outside the script, where the guard could not see them. The tiles
+# were caught and pulled back out before the push.
+#
+# A hook runs however the commit is made, which is the point.
+#
+# Enable it with:  git config core.hooksPath .githooks
+#
+# To publish something listed here, delete its line. That is a deliberate
+# edit in its own commit, which is exactly the review this is asking for.
+set -euo pipefail
+
+PARKED=(
+  'blog/images/tiles/beer-faults-drinkers-list-'   # the piece is parked; see CLAUDE.md
+)
+
+staged="$(git diff --cached --name-only --diff-filter=ACMR)"
+[ -z "${staged}" ] && exit 0
+
+found=''
+for pattern in "${PARKED[@]}"; do
+  hits="$(printf '%s\n' "${staged}" | grep -F "${pattern}" || true)"
+  [ -n "${hits}" ] && found="${found}${hits}"$'\n'
+done
+
+if [ -n "${found}" ]; then
+  echo "REFUSED: these files are deliberately parked and must not be committed:" >&2
+  printf '%s' "${found}" | sed '/^$/d; s/^/    /' >&2
+  echo >&2
+  echo "Unstage them with:" >&2
+  printf '%s' "${found}" | sed '/^$/d; s/^/    git restore --staged /' >&2
+  echo >&2
+  echo "If one is genuinely ready to publish, remove its line from" >&2
+  echo ".githooks/pre-commit in its own commit first." >&2
+  exit 1
+fi
+exit 0
