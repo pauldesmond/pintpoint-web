@@ -25,6 +25,10 @@
 // JSON-LD, and nothing here generates a share card.
 import { readFileSync, writeFileSync } from 'node:fs';
 
+// The footer year comes from the run, never the source: a typed year goes
+// stale at midnight on 1 January and nothing complains.
+const COPYRIGHT_YEAR = String(new Date().getFullYear());
+
 const [, , draftPath, ...rest] = process.argv;
 if (!draftPath) { console.error('usage: build-book-guide-page.mjs <draft.txt> [--date YYYY-MM-DD]'); process.exit(1); }
 const dateArg = rest.includes('--date') ? rest[rest.indexOf('--date') + 1] : null;
@@ -159,7 +163,7 @@ ${out.join('\n\n')}
       <a href="https://pintpoint.co.uk/blog/">Blog</a>
       <a href="https://pintpoint.co.uk/collections/">Collections</a>
     </div>
-    <p>&copy; 2026 PINtPOINT</p>
+    <p>&copy; ${COPYRIGHT_YEAR} PINtPOINT</p>
   </footer>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon='{"token": "6971c676a791477aa5c33ef62298efc0"}'></script>

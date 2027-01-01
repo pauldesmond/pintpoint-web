@@ -18,6 +18,10 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
+// The footer year comes from the run, never the source: a typed year goes
+// stale at midnight on 1 January and nothing complains.
+const COPYRIGHT_YEAR = String(new Date().getFullYear());
+
 const URL = process.env.PINTPOINT_SUPABASE_URL ?? 'https://rvokskoevmcekkgiglpa.supabase.co';
 const KEY = process.env.PINTPOINT_SUPABASE_SERVICE_ROLE_KEY;
 if (!KEY) { console.error('Set PINTPOINT_SUPABASE_SERVICE_ROLE_KEY'); process.exit(1); }
@@ -287,7 +291,7 @@ ${venues.length === 0
       <a href="mailto:hello@pintpoint.co.uk">Contact</a>
     </div>
     <p style="font-size:0.75rem;color:#555;margin-top:12px">"FIFA" and "World Cup" are trademarks of FIFA. This page is independent editorial, not affiliated with FIFA, national football teams, breweries, or any official partner.</p>
-    <p>&copy; 2026 PINtPOINT</p>
+    <p>&copy; ${COPYRIGHT_YEAR} PINtPOINT</p>
   </footer>
   <script defer src="../../js/pageview.js"></script>
 </body>
@@ -365,7 +369,7 @@ ${STADIUMS.map((s) => `      <a class="row" href="/blog/world-cup-venues/${s.slu
     </div>
     <p style="margin-top: 32px; font-size: 0.88rem;">← <a href="/blog/world-cup-stadium-beer-map.html">Back to the Stadium Beer Map</a></p>
   </article>
-  <footer><p>&copy; 2026 PINtPOINT</p></footer>
+  <footer><p>&copy; ${COPYRIGHT_YEAR} PINtPOINT</p></footer>
   <script defer src="../../js/pageview.js"></script>
 </body>
 </html>
