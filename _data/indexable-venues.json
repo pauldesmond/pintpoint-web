@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-31",
- "count": 1780,
+ "generated_at": "2027-01-01",
+ "count": 1784,
  "venues": [
   {
    "slug": "the-greene-man-london",
@@ -424,14 +424,6 @@
    "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "the-occidental-auckland",
-   "name": "The Occidental",
-   "city": "Auckland",
-   "country_code": "NZ",
-   "country_name": "New Zealand",
    "kind": "live"
   },
   {
@@ -1787,22 +1779,6 @@
    "kind": "live"
   },
   {
-   "slug": "southwark-brewing-co-london",
-   "name": "Southwark Brewing Co.",
-   "city": "London",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "the-bridge-tavern-portsmouth",
-   "name": "The Bridge Tavern",
-   "city": "Portsmouth",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "mad-squirrel-berkhamsted",
    "name": "Mad Squirrel Berkhamsted",
    "city": "Berkhamsted",
@@ -2539,14 +2515,6 @@
    "kind": "live"
   },
   {
-   "slug": "the-carpenters-arms-london-2",
-   "name": "The Carpenters Arms",
-   "city": "London",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "dargett-craft-brewery-yerevan",
    "name": "Dargett Craft Brewery",
    "city": "Yerevan",
@@ -2595,14 +2563,6 @@
    "kind": "live"
   },
   {
-   "slug": "imperial-inn-hereford",
-   "name": "Imperial Inn Hereford",
-   "city": "Hereford",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "the-shakespeare-inn",
    "name": "The Shakespeare Inn",
    "city": "Bridgnorth",
@@ -2624,14 +2584,6 @@
    "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "de-apr-s-skihut-rotterdam",
-   "name": "De Après Skihut",
-   "city": "Rotterdam",
-   "country_code": "NL",
-   "country_name": "Netherlands",
    "kind": "live"
   },
   {
@@ -3008,14 +2960,6 @@
    "city": "Hornsea",
    "country_code": "GB",
    "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "tap-that",
-   "name": "Tap That",
-   "city": "上海市",
-   "country_code": "CN",
-   "country_name": "China",
    "kind": "live"
   },
   {
@@ -3675,14 +3619,6 @@
    "kind": "live"
   },
   {
-   "slug": "the-flask-highgate",
-   "name": "The Flask, Highgate",
-   "city": "London",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
    "slug": "russian-river-brewing-company-santa-rosa",
    "name": "Russian River Brewing Company",
    "city": "Santa Rosa",
@@ -3971,14 +3907,6 @@
    "kind": "live"
   },
   {
-   "slug": "cambrinus-brugge",
-   "name": "Café Cambrinus",
-   "city": "Brugge",
-   "country_code": "BE",
-   "country_name": "Belgium",
-   "kind": "live"
-  },
-  {
    "slug": "costa-rica-beer-factory-inc-san-jose",
    "name": "Costa Rica Beer Factory Inc.",
    "city": "San José",
@@ -4235,25 +4163,9 @@
    "kind": "live"
   },
   {
-   "slug": "duvelorium-grand-beer-cafe-brugge",
-   "name": "Duvelorium Grand Beer Café",
-   "city": "Brugge",
-   "country_code": "BE",
-   "country_name": "Belgium",
-   "kind": "live"
-  },
-  {
    "slug": "the-old-joint-stock-pub-and-theatre-birmingham-birmingham",
    "name": "The Old Joint Stock Pub & Theatre, Birmingham",
    "city": "Birmingham",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "flight-club-shoreditch",
-   "name": "Flight Club Shoreditch",
-   "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -4326,14 +4238,6 @@
    "slug": "the-miller",
    "name": "The Miller",
    "city": "London",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "lakes-brew-co-tap-ambleside",
-   "name": "Lakes Brew Co Tap",
-   "city": "Ambleside",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "live"
@@ -4499,6 +4403,14 @@
    "kind": "live"
   },
   {
+   "slug": "engkanto-taps-taguig-city",
+   "name": "Engkanto Taps",
+   "city": "Taguig City",
+   "country_code": "PH",
+   "country_name": "Philippines",
+   "kind": "live"
+  },
+  {
    "slug": "ruf",
    "name": "Ruf",
    "city": "서울특별시",
@@ -4605,14 +4517,6 @@
   {
    "slug": "the-gun-london",
    "name": "The Gun",
-   "city": "London",
-   "country_code": "GB",
-   "country_name": "United Kingdom",
-   "kind": "live"
-  },
-  {
-   "slug": "the-shakespeare-london-2",
-   "name": "The Shakespeare",
    "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
@@ -8315,6 +8219,14 @@
    "kind": "ghost"
   },
   {
+   "slug": "the-rose-and-crown-dorset-rise",
+   "name": "The Rose and Crown",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "ghost"
+  },
+  {
    "slug": "the-prince-edward-london",
    "name": "The Prince Edward",
    "city": "London",
@@ -8355,6 +8267,14 @@
    "kind": "ghost"
   },
   {
+   "slug": "the-tournament-london",
+   "name": "The Tournament",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "ghost"
+  },
+  {
    "slug": "simpsons-tavern-london",
    "name": "Simpson’s Tavern",
    "city": "London",
@@ -8365,6 +8285,14 @@
   {
    "slug": "city-tavern-london",
    "name": "City Tavern",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "ghost"
+  },
+  {
+   "slug": "the-leconfield-london",
+   "name": "The Leconfield",
    "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
@@ -8403,6 +8331,14 @@
    "kind": "ghost"
   },
   {
+   "slug": "ticket-porter-london",
+   "name": "Ticket Porter",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "ghost"
+  },
+  {
    "slug": "the-castle-london",
    "name": "The Castle",
    "city": "London",
@@ -8427,6 +8363,22 @@
    "kind": "ghost"
   },
   {
+   "slug": "last-and-first-london",
+   "name": "Last & First",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "ghost"
+  },
+  {
+   "slug": "fontaines-london",
+   "name": "Fontaine's",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "ghost"
+  },
+  {
    "slug": "brewdog-camden-london",
    "name": "BrewDog Camden",
    "city": "London",
@@ -8446,6 +8398,22 @@
    "slug": "hopsters-beer-store-chelmsford",
    "name": "Hopsters Beer Store",
    "city": "Chelmsford",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "ghost"
+  },
+  {
+   "slug": "the-grapes-india-street",
+   "name": "The Grapes",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "ghost"
+  },
+  {
+   "slug": "moorgate-oriental-london",
+   "name": "Moorgate Oriental",
+   "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
    "kind": "ghost"
@@ -8587,6 +8555,14 @@
    "kind": "ghost"
   },
   {
+   "slug": "the-victoria-london-2",
+   "name": "The Victoria",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "ghost"
+  },
+  {
    "slug": "old-street-brewery-london",
    "name": "Old Street Brewery",
    "city": "London",
@@ -8597,6 +8573,22 @@
   {
    "slug": "deviant-and-dandy-brewery-london",
    "name": "Deviant & Dandy Brewery",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "ghost"
+  },
+  {
+   "slug": "the-clarendon-pimlico",
+   "name": "The Clarendon",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "ghost"
+  },
+  {
+   "slug": "the-british-queen-camberwell",
+   "name": "British Queen",
    "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
@@ -9412,7 +9404,7 @@
   },
   {
    "slug": "clanger-london",
-   "name": "Clanger",
+   "name": "Drum & Monkey",
    "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
@@ -9971,6 +9963,22 @@
    "kind": "ghost"
   },
   {
+   "slug": "baron-of-beef-carey-lane-london",
+   "name": "The Baron of Beef",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "ghost"
+  },
+  {
+   "slug": "bodega-bar-bucklersbury-london",
+   "name": "The Bodega Bar",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "ghost"
+  },
+  {
    "slug": "the-city-pride-bishopsgate-london",
    "name": "The City Pride",
    "city": "London",
@@ -10043,6 +10051,14 @@
    "kind": "ghost"
   },
   {
+   "slug": "sir-christopher-wren-london",
+   "name": "The Sir Christopher Wren",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "ghost"
+  },
+  {
    "slug": "the-skinners-arms-cannon-street-london",
    "name": "The Skinner's Arms",
    "city": "London",
@@ -10053,6 +10069,22 @@
   {
    "slug": "the-st-james-tavern-creechurch-lane-london",
    "name": "The St James's Tavern",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "ghost"
+  },
+  {
+   "slug": "the-falstaff-bar-london",
+   "name": "The Falstaff Bar",
+   "city": "London",
+   "country_code": "GB",
+   "country_name": "United Kingdom",
+   "kind": "ghost"
+  },
+  {
+   "slug": "the-george-fenchurch-street-london",
+   "name": "The George",
    "city": "London",
    "country_code": "GB",
    "country_name": "United Kingdom",
