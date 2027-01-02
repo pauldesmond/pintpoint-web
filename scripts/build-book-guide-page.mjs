@@ -30,9 +30,20 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const COPYRIGHT_YEAR = String(new Date().getFullYear());
 
 const [, , draftPath, ...rest] = process.argv;
-if (!draftPath) { console.error('usage: build-book-guide-page.mjs <draft.txt> [--date YYYY-MM-DD]'); process.exit(1); }
+if (!draftPath) { console.error('usage: build-book-guide-page.mjs <draft.txt> [--date YYYY-MM-DD] [--modified YYYY-MM-DD]'); process.exit(1); }
 const dateArg = rest.includes('--date') ? rest[rest.indexOf('--date') + 1] : null;
 const DATE = dateArg || new Date().toISOString().slice(0, 10);
+// A page published once and corrected later has two dates, and until now this
+// script could only write one. That is why the 1968 page was hand-patched
+// three times rather than rebuilt: rebuilding would have reset dateModified
+// to the publication date and quietly unsaid the corrections. --modified
+// defaults to --date, so a first build is unchanged.
+const modifiedArg = rest.includes('--modified') ? rest[rest.indexOf('--modified') + 1] : null;
+const MODIFIED = modifiedArg || DATE;
+for (const [flag, value] of [['--date', DATE], ['--modified', MODIFIED]]) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) throw new Error(`${flag} must be YYYY-MM-DD, got "${value}"`);
+}
+if (MODIFIED < DATE) throw new Error('--modified cannot be earlier than --date');
 const LONG = new Date(`${DATE}T12:00:00Z`).toLocaleDateString('en-GB',
   { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
@@ -128,7 +139,7 @@ const page = `<!DOCTYPE html>
       "@id": "https://pintpoint.co.uk/#organization"
     },
     "datePublished": "${DATE}",
-    "dateModified": "${DATE}",
+    "dateModified": "${MODIFIED}",
     "url": "${url}",
     "mainEntityOfPage": "${url}"
   }
